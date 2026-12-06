@@ -22,6 +22,10 @@ class Portuguese extends Stem
      */
     public function stem($word)
     {
+        if (preg_match('//u', $word) !== 1) {
+            return $word;
+        }
+
         $this->word = StringHelper::strtolower($word);
 
         $this->word = str_replace(array('ã', 'õ'), array('a~', 'o~'), $this->word);

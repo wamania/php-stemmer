@@ -22,6 +22,10 @@ class French extends Stem
      */
     public function stem($word)
     {
+        if (preg_match('//u', $word) !== 1) {
+            return $word;
+        }
+
         $this->word = StringHelper::strtolower($word);
 
         $this->plainVowels = implode('', self::$vowels);

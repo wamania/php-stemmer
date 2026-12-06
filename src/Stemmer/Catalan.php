@@ -86,6 +86,10 @@ class Catalan extends Stem
      */
     public function stem($word)
     {
+        if (preg_match('//u', $word) !== 1) {
+            return $word;
+        }
+
         $this->word = StringHelper::strtolower($word);
 
         // Catalan stemmer does not use Rv

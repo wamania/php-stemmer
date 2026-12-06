@@ -22,6 +22,10 @@ class Italian extends Stem
      */
     public function stem($word)
     {
+        if (preg_match('//u', $word) !== 1) {
+            return $word;
+        }
+
         $this->plainVowels = implode('', self::$vowels);
 
         $this->word = StringHelper::strtolower($word);

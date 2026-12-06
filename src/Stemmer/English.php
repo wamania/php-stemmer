@@ -27,6 +27,10 @@ class English extends Stem
      */
     public function stem($word)
     {
+        if (preg_match('//u', $word) !== 1) {
+            return $word;
+        }
+
         if (StringHelper::strlen($word) < 3) {
             return $word;
         }
