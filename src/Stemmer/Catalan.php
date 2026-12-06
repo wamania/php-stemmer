@@ -134,6 +134,19 @@ class Catalan extends Stem
      */
     private function step1a()
     {
+        // Run step 1a.5 first, since it overlaps with 1a.1 on `íssim`, `íssima`, `íssims`, `íssimes`, `ims`, `ima`
+        // and `imes`. If `quíssim...` is not in R1, nothing is removed here and step 1b runs (as in Snowball).
+        //
+        // Step 1a.5.
+        // quíssims quíssimes quíssima quíssim
+        //      replace with c if in R1
+        if (($position = $this->search(['quíssima', 'quíssims', 'quíssimes', 'quíssim'])) !== false) {
+            if ($this->inR1($position)) {
+                $this->word = preg_replace('#(quíssima|quíssims|quíssimes|quíssim)$#u', 'c', $this->word);
+            }
+            return true;
+        }
+
         // Run step 1a.2 before 1a.1, since they overlap on `cions` (1a.1) and `acions` (1a.2)
         //
         // Step 1a.2.
@@ -186,16 +199,6 @@ class Catalan extends Stem
         if (($position = $this->search(['ics', 'ica', 'iques', 'ic'])) !== false) {
             if ($this->inR2($position)) {
                 $this->word = preg_replace('#(ics|ica|iques|ic)$#u', 'ic', $this->word);
-            }
-            return true;
-        }
-
-        // Step 1a.5.
-        // quíssims quíssimes quíssima quíssim
-        //      replace with c if in R1
-        if (($position = $this->search(['quíssima', 'quíssims', 'quíssimes', 'quíssim'])) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(quíssima|quíssims|quíssimes|quíssim)$#u', 'c', $this->word);
             }
             return true;
         }
