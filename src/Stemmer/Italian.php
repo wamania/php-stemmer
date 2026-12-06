@@ -20,8 +20,6 @@ class Italian extends Stem
      */
     public function stem($word)
     {
-        $this->plainVowels = implode('', self::$vowels);
-
         $this->word = mb_strtolower($word, 'UTF-8');
 
         // First, replace all acute accents by grave accents.

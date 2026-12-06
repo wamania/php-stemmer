@@ -69,6 +69,7 @@ abstract class Stem implements Stemmer
     public function __construct()
     {
         $this->vowelSet = array_flip(static::$vowels);
+        $this->plainVowels = implode('', static::$vowels);
     }
 
     protected function inRv($position)

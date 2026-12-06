@@ -24,8 +24,6 @@ class German extends Stem
      */
     public function stem($word)
     {
-        $this->plainVowels = implode('', self::$vowels);
-
         $this->word = mb_strtolower($word, 'UTF-8');
 
         // First, replace ß by ss

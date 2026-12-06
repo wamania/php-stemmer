@@ -22,8 +22,6 @@ class French extends Stem
     {
         $this->word = mb_strtolower($word, 'UTF-8');
 
-        $this->plainVowels = implode('', self::$vowels);
-
         $this->step0();
 
         $this->rv();

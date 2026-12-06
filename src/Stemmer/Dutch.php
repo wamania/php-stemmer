@@ -28,8 +28,6 @@ class Dutch extends Stem
             array('a', 'e', 'i', 'o', 'u', 'a', 'e', 'i', 'o', 'u'),
             $this->word);
 
-        $this->plainVowels = implode('', self::$vowels);
-
         // Put initial y, y after a vowel, and i between vowels into upper case.
         $this->word = preg_replace('#^y#u', 'Y', $this->word);
         $this->word = preg_replace('#(['.$this->plainVowels.'])y#u', '$1Y', $this->word);

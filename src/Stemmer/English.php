@@ -37,8 +37,6 @@ class English extends Stem
         }
 
 
-        $this->plainVowels = implode('', self::$vowels);
-
         // Remove initial ', if present.
         $first = mb_substr($this->word, 0, 1, 'UTF-8');
         if ($first == "'") {

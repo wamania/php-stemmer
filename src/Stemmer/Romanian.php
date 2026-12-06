@@ -22,8 +22,6 @@ class Romanian extends Stem
     {
         $this->word = mb_strtolower($word, 'UTF-8');
 
-        $this->plainVowels = implode('', self::$vowels);
-
         //  First, i and u between vowels are put into upper case (so that they are treated as consonants).
         $this->word = preg_replace('#(['.$this->plainVowels.'])u(['.$this->plainVowels.'])#u', '$1U$2', $this->word);
         $this->word = preg_replace('#(['.$this->plainVowels.'])i(['.$this->plainVowels.'])#u', '$1I$2', $this->word);
