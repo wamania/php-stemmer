@@ -33,9 +33,19 @@ class German extends Stem
         // First, replace ß by ss
         $this->word = str_replace('ß', 'ss', $this->word);
 
-        // put u and y between vowels into upper case
-        $this->word = preg_replace('#(['.$this->plainVowels.'])y(['.$this->plainVowels.'])#u', '$1Y$2', $this->word);
-        $this->word = preg_replace('#(['.$this->plainVowels.'])u(['.$this->plainVowels.'])#u', '$1U$2', $this->word);
+        // put u and y between vowels into upper case, in one left-to-right pass:
+        // mark the leftmost candidate, then search again (a marked letter is no longer a vowel)
+        do {
+            $this->word = preg_replace_callback(
+                '#(['.$this->plainVowels.'])([uy])(?=['.$this->plainVowels.'])#u',
+                function ($matches) {
+                    return $matches[1].strtoupper($matches[2]);
+                },
+                $this->word,
+                1,
+                $count
+            );
+        } while ($count > 0);
 
         //  R1 and R2 are first set up in the standard way
         $this->r1();
