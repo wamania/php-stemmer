@@ -97,8 +97,12 @@ abstract class Stem implements Stemmer
             return false;
         }
         foreach ($suffixes as $suffixe) {
-            if ( (($position = mb_strrpos($this->word, $suffixe, $offset, 'UTF-8')) !== false) && ((mb_strlen($suffixe, 'UTF-8')+$position) == $length) ) {
-                return $position;
+            // byte-wise suffix check is safe for valid UTF-8
+            if (str_ends_with($this->word, $suffixe)) {
+                $position = $length - mb_strlen($suffixe, 'UTF-8');
+                if ($position >= $offset) {
+                    return $position;
+                }
             }
         }
 

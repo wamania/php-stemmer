@@ -80,8 +80,7 @@ class Dutch extends Stem
             return false;
         }
 
-        $threeLastLetters = mb_substr($word, -3, 3, 'UTF-8');
-        if ($threeLastLetters == 'gem') {
+        if (str_ends_with($word, 'gem')) {
             return false;
         }
         return true;

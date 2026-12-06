@@ -467,15 +467,15 @@ class English extends Stem
 
     private function exceptionR1()
     {
-        if (mb_strpos($this->word, 'gener', 0, 'UTF-8') === 0) {
+        if (str_starts_with($this->word, 'gener')) {
             $this->r1 = mb_substr($this->word, 5, null, 'UTF-8');
             $this->r1Index = 5;
 
-        } elseif (mb_strpos($this->word, 'commun', 0, 'UTF-8') === 0) {
+        } elseif (str_starts_with($this->word, 'commun')) {
             $this->r1 = mb_substr($this->word, 6, null, 'UTF-8');
             $this->r1Index = 6;
 
-        } elseif (mb_strpos($this->word, 'arsen', 0, 'UTF-8') === 0) {
+        } elseif (str_starts_with($this->word, 'arsen')) {
             $this->r1 = mb_substr($this->word, 5, null, 'UTF-8');
             $this->r1Index = 5;
         }

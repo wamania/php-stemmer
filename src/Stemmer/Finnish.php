@@ -410,8 +410,7 @@ class Finnish extends Stem
 
         // c) If R1 ends oj or uj
         // delete the last letter
-        $twoLastLetters = mb_substr($this->r1, -2, 2, 'UTF-8');
-        if (in_array($twoLastLetters, array('oj', 'uj'))) {
+        if (str_ends_with($this->r1, 'oj') || str_ends_with($this->r1, 'uj')) {
             $this->word = mb_substr($this->word, 0, -1, 'UTF-8');
             $this->r1();
             $this->r2();
@@ -419,8 +418,7 @@ class Finnish extends Stem
 
         // d) If R1 ends jo
         // delete the last letter
-        $twoLastLetters = mb_substr($this->r1, -2, 2, 'UTF-8');
-        if ($twoLastLetters === 'jo') {
+        if (str_ends_with($this->r1, 'jo')) {
             $this->word = mb_substr($this->word, 0, -1, 'UTF-8');
             $this->r1();
             $this->r2();
