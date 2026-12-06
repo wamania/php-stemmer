@@ -58,6 +58,9 @@ class Russian extends Stem
     {
         $this->word = StringHelper::strtolower($word);
 
+        // normalise ё to е, as the algorithm assumes
+        $this->word = str_replace('ё', 'е', $this->word);
+
         // R2 is not used: R1 is defined in the same way as in the German stemmer
         $this->r1();
         $this->r2();
