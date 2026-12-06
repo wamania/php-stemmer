@@ -257,6 +257,8 @@ class Finnish extends Stem
                 $this->r2();
                 return true;
             }
+
+            return false;
         }
 
         // ta  tä  ssa  ssä  sta  stä  lla  llä  lta  ltä  lle  na  nä  ksi  ine
