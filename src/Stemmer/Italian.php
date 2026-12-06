@@ -31,8 +31,17 @@ class Italian extends Stem
 
         //And, as in French, put u after q, and u, i between vowels into upper case. (See note on vowel marking.) The vowels are then
         $this->word = preg_replace('#([q])u#u', '$1U', $this->word);
-        $this->word = preg_replace('#(['.$this->plainVowels.'])u(['.$this->plainVowels.'])#u', '$1U$2', $this->word);
-        $this->word = preg_replace('#(['.$this->plainVowels.'])i(['.$this->plainVowels.'])#u', '$1I$2', $this->word);
+
+        // One pass from left to right: a vowel can be the right neighbour of one marked letter and the left neighbour of the next
+        $letters = preg_split('//u', $this->word, -1, PREG_SPLIT_NO_EMPTY);
+        $length = count($letters);
+        for ($i = 0; $i < ($length - 2); $i++) {
+            $next = $letters[$i + 1];
+            if ( in_array($letters[$i], self::$vowels) && (($next == 'u') || ($next == 'i')) && in_array($letters[$i + 2], self::$vowels) ) {
+                $letters[$i + 1] = strtoupper($next);
+            }
+        }
+        $this->word = implode('', $letters);
 
         $this->rv();
         $this->r1();
