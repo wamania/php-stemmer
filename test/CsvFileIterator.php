@@ -9,9 +9,12 @@ class CsvFileIterator implements \Iterator
 
     public function __construct($file)
     {
-        if (! ($this->file = fopen($file, 'r'))) {
-            die('Can\'t open file '.$this->file)."\n";
+        $handle = @fopen($file, 'r');
+        if ($handle === false) {
+            throw new \RuntimeException(sprintf('Can\'t open file %s', $file));
         }
+
+        $this->file = $handle;
     }
 
     public function __destruct()
