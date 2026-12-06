@@ -73,10 +73,29 @@ class French extends Stem
     private function step0()
     {
         $this->word = preg_replace('#([q])u#u', '$1U', $this->word);
-        $this->word = preg_replace('#(['.$this->plainVowels.'])y#u', '$1Y', $this->word);
-        $this->word = preg_replace('#y(['.$this->plainVowels.'])#u', 'Y$1', $this->word);
-        $this->word = preg_replace('#(['.$this->plainVowels.'])u(['.$this->plainVowels.'])#u', '$1U$2', $this->word);
-        $this->word = preg_replace('#(['.$this->plainVowels.'])i(['.$this->plainVowels.'])#u', '$1I$2', $this->word);
+
+        // One pass from left to right: a vowel can be the right neighbour of one marked letter and the left neighbour of the next
+        $letters = preg_split('//u', $this->word, -1, PREG_SPLIT_NO_EMPTY);
+        $length = count($letters);
+        for ($i = 0; $i < ($length - 1); $i++) {
+            $next = $letters[$i + 1];
+
+            if (in_array($letters[$i], self::$vowels)) {
+                if ( (($next == 'u') || ($next == 'i')) && ($i + 2 < $length) && in_array($letters[$i + 2], self::$vowels) ) {
+                    $letters[$i + 1] = strtoupper($next);
+                    continue;
+                }
+                if ($next == 'y') {
+                    $letters[$i + 1] = 'Y';
+                    continue;
+                }
+            }
+
+            if ( ($letters[$i] == 'y') && in_array($next, self::$vowels) ) {
+                $letters[$i] = 'Y';
+            }
+        }
+        $this->word = implode('', $letters);
     }
 
     /**
