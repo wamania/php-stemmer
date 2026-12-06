@@ -66,20 +66,20 @@ class Portuguese extends Stem
             return true;
         }
 
-        // logía   logías
+        // logia   logias
         //      replace with log if in R2
-        if ( ($position = $this->search(array('logías', 'logía'))) !== false) {
+        if ( ($position = $this->search(array('logias', 'logia'))) !== false) {
             if ($this->inR2($position)) {
-                $this->word = preg_replace('#(logías|logía)$#u', 'log', $this->word);
+                $this->word = preg_replace('#(logias|logia)$#u', 'log', $this->word);
             }
             return true;
         }
 
-        // ución   uciones
+        // ução   uções
         //      replace with u if in R2
-        if ( ($position = $this->search(array('uciones', 'ución'))) !== false) {
+        if ( ($position = $this->search(array('uço~es', 'uça~o'))) !== false) {
             if ($this->inR2($position)) {
-                $this->word = preg_replace('#(uciones|ución)$#u', 'u', $this->word);
+                $this->word = preg_replace('#(uço~es|uça~o)$#u', 'u', $this->word);
             }
             return true;
         }
