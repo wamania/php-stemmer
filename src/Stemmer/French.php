@@ -142,7 +142,7 @@ class French extends Stem
 
         // issement   issements
         //      delete if in R1 and preceded by a non-vowel
-        if ( ($position = $this->search(array('issements', 'issement'))) != false) {
+        if ( ($position = $this->search(array('issements', 'issement'))) !== false) {
             if ($this->inR1($position)) {
                 $before = $position - 1;
                 $letter = StringHelper::substr($this->word, $before, 1);
@@ -302,7 +302,7 @@ class French extends Stem
 
         // ment   ments
         //      delete if preceded by a vowel in RV
-        if ( ($position = $this->search(array('ments', 'ment'))) != false) {
+        if ( ($position = $this->search(array('ments', 'ment'))) !== false) {
             $before = $position - 1;
             $letter = StringHelper::substr($this->word, $before, 1);
             if ( $this->inRv($before) && (in_array($letter, self::$vowels)) ) {

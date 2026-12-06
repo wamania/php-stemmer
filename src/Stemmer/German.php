@@ -168,7 +168,7 @@ class German extends Stem
         // lich   heit
         //      delete if in R2
         //      if preceded by er or en, delete if in R1
-        if ( ($position = $this->search(array('lich', 'heit'))) != false) {
+        if ( ($position = $this->search(array('lich', 'heit'))) !== false) {
             if ($this->inR2($position)) {
                 $this->word = StringHelper::substr($this->word, 0, $position);
             }
@@ -184,7 +184,7 @@ class German extends Stem
         // keit
         //      delete if in R2
         //      if preceded by lich or ig, delete if in R2
-        if ( ($position = $this->search(array('keit'))) != false) {
+        if ( ($position = $this->search(array('keit'))) !== false) {
             if ($this->inR2($position)) {
                 $this->word = StringHelper::substr($this->word, 0, $position);
             }

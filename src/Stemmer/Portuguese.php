@@ -129,7 +129,7 @@ class Portuguese extends Stem
             }
 
             // if preceded by ante, avel or ível, delete if in R2
-            if ( ($position2 = $this->searchIfInR2(array('ante', 'avel', 'ível'))) != false) {
+            if ( ($position2 = $this->searchIfInR2(array('ante', 'avel', 'ível'))) !== false) {
                 $this->word = StringHelper::substr($this->word, 0, $position2);
             }
             return true;

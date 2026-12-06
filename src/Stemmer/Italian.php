@@ -118,7 +118,7 @@ class Italian extends Stem
                 }
 
                 // if preceded by os, ic or ad, delete if in R2
-            } elseif ( ($position4 = $this->searchIfInR2(array('os', 'ic', 'abil'))) != false) {
+            } elseif ( ($position4 = $this->searchIfInR2(array('os', 'ic', 'abil'))) !== false) {
                 $this->word = StringHelper::substr($this->word, 0, $position4);
             }
             return true;
@@ -197,7 +197,7 @@ class Italian extends Stem
                 $this->word = StringHelper::substr($this->word, 0, $position);
             }
 
-            if ( ($position2 = $this->searchIfInR2(array('abil', 'ic', 'iv'))) != false) {
+            if ( ($position2 = $this->searchIfInR2(array('abil', 'ic', 'iv'))) !== false) {
                 $this->word = StringHelper::substr($this->word, 0, $position2);
             }
             return true;
