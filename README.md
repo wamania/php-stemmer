@@ -11,7 +11,7 @@ Accept only UTF-8
 
 Languages
 ------------
-Available : 
+Available:
 - Catalan (by Orestes Sanchez Benavente orestes@estotienearreglo.es)
 - Danish
 - Dutch
@@ -30,42 +30,37 @@ Available :
 Installation
 ------------
 
-For PHP5, use 1.3
 ```
-composer require wamania/php-stemmer "^1.3"
-```
-
-For PHP7 use 2.x (branch 2.x is backward compatible with 1.x)
-```
-composer require wamania/php-stemmer "^2.0"
+composer require wamania/php-stemmer
 ```
 
-For PHP^7.3 and PHP^8.0 use 3.x (backward compatible, but phpunit^9 don't work with php < 7.3)
-```
-composer require wamania/php-stemmer "^3.0"
-```
+The current version (4.x) requires PHP 7.3 or newer. Older versions:
 
-For PHP^8.4 use 4.x (avoid deprecated by switching from voku utf8 to [joomla/string](https://github.com/joomla-framework/string) )
-```
-composer require wamania/php-stemmer "^4.0"
-```
+| Version | PHP    | Notes                                                              |
+|---------|--------|--------------------------------------------------------------------|
+| 4.x     | >= 7.3 | current version                                                    |
+| 3.x     | >= 7.3 | uses voku/portable-utf8, which triggers deprecations on PHP 8.4    |
+| 2.x     | >= 7.0 | backward compatible with 1.x                                       |
+| 1.3     | >= 5.3 | no factory, instantiate the stemmer classes directly (see below)   |
 
 Usage
 -----
 
-For 2.x ~ 4.x, you should use the factory
+Since 2.x, use the factory:
 ```php
 use Wamania\Snowball\StemmerFactory;
 
-// use ISO_639 (2 or 3 letters) or language name in english
+// ISO 639-1 (2 letters) or ISO 639-2 (3 letters) code, or the English language name (case-insensitive)
 $stemmer = StemmerFactory::create('fr');
-$stemmer = StemmerFactory::create ('spanish');
+$stemmer = StemmerFactory::create('spanish');
 
-// then 
+// then
 $stem = $stemmer->stem('automóvil');
 ```
 
-Or the manager
+An unknown language throws a `Wamania\Snowball\NotFoundException`.
+
+Or the manager, which creates each stemmer once and reuses it:
 ```php
 use Wamania\Snowball\StemmerManager;
 
@@ -73,7 +68,7 @@ $manager = new StemmerManager();
 $stem = $manager->stem('automóvil', 'es');
 ```
 
-In 1.3, you must instantiate manually
+In 1.3, you must instantiate manually:
 
 ```php
 use Wamania\Snowball\French;
