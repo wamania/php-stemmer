@@ -23,20 +23,14 @@ class CsvFileIterator implements \Iterator
     public function rewind()
     {
         rewind($this->file);
-        //$this->current = fgetcsv($this->file, null, "\t");
-        $line = fgets($this->file);
-        $current = explode(' ', $line);
-        $current = array_filter($current);
-        $current = array_values($current);
-        $current = array_map('trim', $current);
-        $this->current = $current;
+        $this->current = $this->readRow();
         $this->key = 0;
     }
 
     #[\ReturnTypeWillChange]
     public function valid()
     {
-        return !feof($this->file);
+        return $this->current !== null;
     }
 
     #[\ReturnTypeWillChange]
@@ -54,12 +48,25 @@ class CsvFileIterator implements \Iterator
     #[\ReturnTypeWillChange]
     public function next()
     {
+        $this->current = $this->readRow();
+        $this->key++;
+    }
+
+    /**
+     * Reads the next "word stem" row, or returns null at the end of the file.
+     * Checking the read result instead of feof() also handles a last line without trailing newline.
+     */
+    private function readRow()
+    {
         $line = fgets($this->file);
+        if ($line === false) {
+            return null;
+        }
+
         $current = explode(' ', $line);
         $current = array_filter($current);
         $current = array_values($current);
-        $current = array_map('trim', $current);
-        $this->current = $current;
-        $this->key++;
+
+        return array_map('trim', $current);
     }
 }
