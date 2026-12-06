@@ -15,8 +15,8 @@ class FinnishTest extends StemmingTest
 
         // "taloissa" removes a case ending in step 3; that must not change
         // how the next word is stemmed by the same instance.
-        $this->assertEquals('talo', $o->stem('taloissa'));
-        $this->assertEquals('aago', $o->stem('aagot'));
-        $this->assertEquals('haalar', $o->stem('haalarit'));
+        $this->assertSame('talo', $o->stem('taloissa'));
+        $this->assertSame('aago', $o->stem('aagot'));
+        $this->assertSame('haalar', $o->stem('haalarit'));
     }
 }

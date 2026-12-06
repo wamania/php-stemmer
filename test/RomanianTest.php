@@ -16,7 +16,7 @@ class RomanianTest extends StemmingTest
     {
         $o = new Romanian();
 
-        $this->assertEquals($stem, $o->stem($word));
+        $this->assertSame($stem, $o->stem($word));
     }
 
     public function icatorProvider()
