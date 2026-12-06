@@ -11,6 +11,6 @@ class ManagerTest extends TestCase
     {
         $stemmerManager = new StemmerManager();
 
-        $this->assertEquals('anticonstitutionnel', $stemmerManager->stem('anticonstitutionnelement', 'fr'));
+        $this->assertSame('anticonstitutionnel', $stemmerManager->stem('anticonstitutionnellement', 'fr'));
     }
 }
