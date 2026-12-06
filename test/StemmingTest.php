@@ -14,7 +14,7 @@ abstract class StemmingTest extends TestCase
 
         $snowballStem = $o->stem($word);
 
-        $this->assertEquals($stem, $snowballStem);
+        $this->assertSame($stem, $snowballStem);
     }
 
     public function load()
