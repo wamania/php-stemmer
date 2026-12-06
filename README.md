@@ -3,7 +3,7 @@
 PHP native implementation of Snowball stemmer
 https://snowballstem.org/
 
-Accept only UTF-8
+Accept only UTF-8: input that is not valid UTF-8 is returned unchanged
 
 * [Languages](#languages)
 * [Installation](#installation)

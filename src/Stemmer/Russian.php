@@ -56,6 +56,10 @@ class Russian extends Stem
      */
     public function stem($word)
     {
+        if (preg_match('//u', $word) !== 1) {
+            return $word;
+        }
+
         $this->word = StringHelper::strtolower($word);
 
         // R2 is not used: R1 is defined in the same way as in the German stemmer
