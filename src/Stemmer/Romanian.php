@@ -115,7 +115,7 @@ class Romanian extends Stem
 
         // atei
         //      replace with at
-        if ( ($position = $this->search(array('atei'))) != false) {
+        if ( ($position = $this->search(array('atei'))) !== false) {
             if ($this->inR1($position)) {
                 $this->word = preg_replace('#(atei)$#u', 'at', $this->word);
             }
