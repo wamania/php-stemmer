@@ -118,7 +118,7 @@ class English extends Stem
             for ($i=0; $i<$position-1; $i++) {
                 $letter = mb_substr($this->word, $i, 1, 'UTF-8');
 
-                if (in_array($letter, self::$vowels)) {
+                if (isset($this->vowelSet[$letter])) {
                     $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
                     return true;
                 }
@@ -152,7 +152,7 @@ class English extends Stem
             for ($i=0; $i<$position; $i++) {
                 $letter = mb_substr($this->word, $i, 1, 'UTF-8');
 
-                if (in_array($letter, self::$vowels)) {
+                if (isset($this->vowelSet[$letter])) {
                     $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
 
                     if ($this->search(array('at', 'bl', 'iz')) !== false) {
@@ -191,7 +191,7 @@ class English extends Stem
             $before = $position - 1;
             $letter = mb_substr($this->word, $before, 1, 'UTF-8');
 
-            if (! in_array($letter, self::$vowels)) {
+            if (! isset($this->vowelSet[$letter])) {
                 $this->word = preg_replace('#(y|Y)$#u', 'i', $this->word);
             }
 
@@ -578,15 +578,15 @@ class English extends Stem
         $second = mb_substr($this->word, ($from+1), 1, 'UTF-8');
 
         if ($nbLetters == 2) {
-            if ( (in_array($first, self::$vowels)) && (!in_array($second, self::$vowels)) ) {
+            if ( (isset($this->vowelSet[$first])) && (!isset($this->vowelSet[$second])) ) {
                 return true;
             }
         }
 
         $third = mb_substr($this->word, ($from+2), 1, 'UTF-8');
 
-        if ( (!in_array($first, self::$vowels)) && (in_array($second, self::$vowels))
-            && (!in_array($third, array_merge(self::$vowels, array('x', 'Y', 'w'))))) {
+        if ( (!isset($this->vowelSet[$first])) && (isset($this->vowelSet[$second]))
+            && !isset($this->vowelSet[$third]) && !in_array($third, array('x', 'Y', 'w'), true)) {
                 return true;
             }
 

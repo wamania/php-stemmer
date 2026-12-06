@@ -13,6 +13,12 @@ abstract class Stem implements Stemmer
     protected $plainVowels;
 
     /**
+     * The vowels of the language as array keys, for fast isset() lookups
+     * @var array<string, int>
+     */
+    protected $vowelSet;
+
+    /**
      * The word we are stemming
      * @var string
      */
@@ -59,6 +65,11 @@ abstract class Stem implements Stemmer
      * @var int
      */
     protected $r2Index;
+
+    public function __construct()
+    {
+        $this->vowelSet = array_flip(static::$vowels);
+    }
 
     protected function inRv($position)
     {
@@ -147,7 +158,7 @@ abstract class Stem implements Stemmer
         $vowels = array();
         for ($i=0; $i<$length; $i++) {
             $letter = $letters[$i];
-            if (in_array($letter, static::$vowels)) {
+            if (isset($this->vowelSet[$letter])) {
                 $vowels[] = $i;
             }
         }
@@ -157,7 +168,7 @@ abstract class Stem implements Stemmer
             $after = $position + 1;
             $letter = isset($letters[$after]) ? $letters[$after] : '';
 
-            if (! in_array($letter, static::$vowels)) {
+            if (! isset($this->vowelSet[$letter])) {
                 $index = $after + 1;
                 $value = mb_substr($in, ($after+1), null, 'UTF-8');
 
@@ -192,10 +203,10 @@ abstract class Stem implements Stemmer
         $second = $letters[1];
 
         // If the second letter is a consonant, RV is the region after the next following vowel,
-        if (!in_array($second, static::$vowels)) {
+        if (!isset($this->vowelSet[$second])) {
             for ($i=2; $i<$length; $i++) {
                 $letter = $letters[$i];
-                if (in_array($letter, static::$vowels)) {
+                if (isset($this->vowelSet[$letter])) {
                     $this->rvIndex = $i + 1;
                     $this->rv = mb_substr($this->word, ($i+1), null, 'UTF-8');
                     return true;
@@ -204,10 +215,10 @@ abstract class Stem implements Stemmer
         }
 
         // or if the first two letters are vowels, RV is the region after the next consonant,
-        if ( (in_array($first, static::$vowels)) && (in_array($second, static::$vowels)) ) {
+        if ( (isset($this->vowelSet[$first])) && (isset($this->vowelSet[$second])) ) {
             for ($i=2; $i<$length; $i++) {
                 $letter = $letters[$i];
-                if (! in_array($letter, static::$vowels)) {
+                if (! isset($this->vowelSet[$letter])) {
                     $this->rvIndex = $i + 1;
                     $this->rv = mb_substr($this->word, ($i+1), null, 'UTF-8');
                     return true;
@@ -216,7 +227,7 @@ abstract class Stem implements Stemmer
         }
 
         // and otherwise (consonant-vowel case) RV is the region after the third letter.
-        if ( (! in_array($first, static::$vowels)) && (in_array($second, static::$vowels)) ) {
+        if ( (! isset($this->vowelSet[$first])) && (isset($this->vowelSet[$second])) ) {
             $this->rv = mb_substr($this->word, 3, null, 'UTF-8');
             $this->rvIndex = 3;
             return true;

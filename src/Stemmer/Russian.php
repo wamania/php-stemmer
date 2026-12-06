@@ -213,7 +213,7 @@ class Russian extends Stem
 
         for ($i=0; $i<$length; $i++) {
             $letter = mb_substr($this->word, $i, 1, 'UTF-8');
-            if (in_array($letter, self::$vowels)) {
+            if (isset($this->vowelSet[$letter])) {
                 $this->rv = mb_substr($this->word, ($i+1), null, 'UTF-8');
                 $this->rvIndex = $i + 1;
                 return true;

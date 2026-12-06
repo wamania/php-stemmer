@@ -70,7 +70,7 @@ class Finnish extends Stem
         if (($position = $this->searchIfInR1(array('kaan', 'kään', 'kin', 'han', 'hän', 'ko', 'kö', 'pa', 'pä'))) !== false) {
             $lastLetter = mb_substr($this->word, ($position-1), 1, 'UTF-8');
 
-            if (in_array($lastLetter, array_merge(['t', 'n'], self::$vowels))) {
+            if (isset($this->vowelSet[$lastLetter]) || $lastLetter === 't' || $lastLetter === 'n') {
                 $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
                 $this->r1();
                 $this->r2();
@@ -273,7 +273,7 @@ class Finnish extends Stem
             $lastLetter = mb_substr($this->word, ($position-1), 1, 'UTF-8');
             $nextLastLetter = mb_substr($this->word, ($position-2), 1, 'UTF-8');
 
-            if (in_array($lastLetter, self::$vowels, true) && in_array($nextLastLetter, self::$consonants, true)) {
+            if (isset($this->vowelSet[$lastLetter]) && in_array($nextLastLetter, self::$consonants, true)) {
                 $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
                 $this->_removedInStep3 = true;
                 $this->r1();
@@ -357,7 +357,7 @@ class Finnish extends Stem
         } else {
             if (($position = $this->searchIfInR1(array('t'))) !== false) {
                 $lastLetter = mb_substr($this->word, ($position-1), 1, 'UTF-8');
-                if (in_array($lastLetter, self::$vowels, true)) {
+                if (isset($this->vowelSet[$lastLetter])) {
                     $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
                     $this->r1();
                     $this->r2();
@@ -430,7 +430,7 @@ class Finnish extends Stem
         $endVowels = '';
         for ($i = mb_strlen($this->word, 'UTF-8') - 1; $i > 0; $i--) {
             $letter = mb_substr($this->word, $i, 1, 'UTF-8');
-            if (in_array($letter, self::$vowels, true)) {
+            if (isset($this->vowelSet[$letter])) {
                 $endVowels = $letter . $endVowels;
             } else {
                 // check for double consonant

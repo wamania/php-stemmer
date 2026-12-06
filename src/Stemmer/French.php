@@ -144,7 +144,7 @@ class French extends Stem
             if ($this->inR1($position)) {
                 $before = $position - 1;
                 $letter = mb_substr($this->word, $before, 1, 'UTF-8');
-                if (! in_array($letter, self::$vowels)) {
+                if (! isset($this->vowelSet[$letter])) {
                     $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
                 }
             }
@@ -303,7 +303,7 @@ class French extends Stem
         if ( ($position = $this->search(array('ments', 'ment'))) != false) {
             $before = $position - 1;
             $letter = mb_substr($this->word, $before, 1, 'UTF-8');
-            if ( $this->inRv($before) && (in_array($letter, self::$vowels)) ) {
+            if ( $this->inRv($before) && (isset($this->vowelSet[$letter])) ) {
                 $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
             }
 
@@ -331,7 +331,7 @@ class French extends Stem
 
             $before = $position - 1;
             $letter = mb_substr($this->word, $before, 1, 'UTF-8');
-            if ( $this->inRv($before) && (!in_array($letter, self::$vowels)) ) {
+            if ( $this->inRv($before) && (!isset($this->vowelSet[$letter])) ) {
                 $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
 
                 return true;
@@ -497,7 +497,7 @@ class French extends Stem
         $first = mb_substr($this->word, 0, 1, 'UTF-8');
         $second = mb_substr($this->word, 1, 1, 'UTF-8');
 
-        if ( (in_array($first, self::$vowels)) && (in_array($second, self::$vowels)) ) {
+        if ( (isset($this->vowelSet[$first])) && (isset($this->vowelSet[$second])) ) {
             $this->rv = mb_substr($this->word, 3, null, 'UTF-8');
             $this->rvIndex = 3;
             return true;
@@ -514,7 +514,7 @@ class French extends Stem
         //  otherwise the region after the first vowel not at the beginning of the word,
         for ($i=1; $i<$length; $i++) {
             $letter = mb_substr($this->word, $i, 1, 'UTF-8');
-            if (in_array($letter, self::$vowels)) {
+            if (isset($this->vowelSet[$letter])) {
                 $this->rv = mb_substr($this->word, ($i + 1), null, 'UTF-8');
                 $this->rvIndex = $i + 1;
                 return true;

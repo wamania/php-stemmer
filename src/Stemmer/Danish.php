@@ -132,7 +132,7 @@ class Danish extends Stem
         }
 
         $lastLetter = mb_substr($this->word, -1, 1, 'UTF-8');
-        if (in_array($lastLetter, self::$vowels)) {
+        if (isset($this->vowelSet[$lastLetter])) {
             return false;
         }
         $beforeLastLetter = mb_substr($this->word, -2, 1, 'UTF-8');

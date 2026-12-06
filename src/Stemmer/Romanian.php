@@ -277,7 +277,7 @@ class Romanian extends Stem
                 if ($this->inRv($before)) {
                     $letter = mb_substr($this->word, $before, 1, 'UTF-8');
 
-                    if ( (!in_array($letter, self::$vowels)) || ($letter == 'u') ) {
+                    if ( (!isset($this->vowelSet[$letter])) || ($letter == 'u') ) {
                         $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
                     }
                 }

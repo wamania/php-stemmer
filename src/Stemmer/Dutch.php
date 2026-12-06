@@ -65,7 +65,7 @@ class Dutch extends Stem
     private function hasValidSEnding($word)
     {
         $lastLetter = mb_substr($word, -1, 1, 'UTF-8');
-        return !in_array($lastLetter, array_merge(self::$vowels, array('j')));
+        return !isset($this->vowelSet[$lastLetter]) && $lastLetter !== 'j';
     }
 
     /**
@@ -76,7 +76,7 @@ class Dutch extends Stem
     private function hasValidEnEnding($word)
     {
         $lastLetter = mb_substr($word, -1, 1, 'UTF-8');
-        if (in_array($lastLetter, self::$vowels)) {
+        if (isset($this->vowelSet[$lastLetter])) {
             return false;
         }
 
@@ -148,7 +148,7 @@ class Dutch extends Stem
         if ( ($position = $this->search(array('e'))) !== false) {
             if ($this->inR1($position)) {
                 $letter = mb_substr($this->word, -2, 1, 'UTF-8');
-                if (!in_array($letter, self::$vowels)) {
+                if (!isset($this->vowelSet[$letter])) {
                     $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
                     $this->unDoubling();
 
@@ -266,7 +266,7 @@ class Dutch extends Stem
     {
         // D is a non-vowel other than I
         $d = mb_substr($this->word, -1, 1, 'UTF-8');
-        if (in_array($d, array_merge(self::$vowels, array('I')))) {
+        if (isset($this->vowelSet[$d]) || $d === 'I') {
             return false;
         }
 
@@ -279,7 +279,7 @@ class Dutch extends Stem
 
         // C is a non-vowel
         $c = mb_substr($this->word, -4, 1, 'UTF-8');
-        if (in_array($c, self::$vowels)) {
+        if (isset($this->vowelSet[$c])) {
             return false;
         }
 

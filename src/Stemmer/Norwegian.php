@@ -55,7 +55,7 @@ class Norwegian extends Stem
         }
         if ($lastLetter == 'k') {
             $beforeLetter = mb_substr($word, -2, 1, 'UTF-8');
-            if (!in_array($beforeLetter, self::$vowels)) {
+            if (!isset($this->vowelSet[$beforeLetter])) {
                 return true;
             }
         }
