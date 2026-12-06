@@ -3,6 +3,9 @@
 namespace Wamania\Snowball\Tests;
 
 use PHPUnit\Framework\TestCase;
+use Wamania\Snowball\NotFoundException;
+use Wamania\Snowball\Stemmer\French;
+use Wamania\Snowball\Stemmer\German;
 use Wamania\Snowball\StemmerFactory;
 
 class FactoryTest extends TestCase
@@ -60,5 +63,30 @@ class FactoryTest extends TestCase
 
             $this->assertTrue($stemmer instanceof $classname);
         }
+    }
+
+    public function testFactoryIsCaseInsensitive()
+    {
+        $this->assertInstanceOf(French::class, StemmerFactory::create('FR'));
+        $this->assertInstanceOf(German::class, StemmerFactory::create('German'));
+    }
+
+    /**
+     * @dataProvider unknownCodeProvider
+     */
+    public function testFactoryThrowsForUnknownCode($code)
+    {
+        $this->expectException(NotFoundException::class);
+
+        StemmerFactory::create($code);
+    }
+
+    public function unknownCodeProvider()
+    {
+        return [
+            ['xx'],
+            ['klingon'],
+            [''],
+        ];
     }
 }
