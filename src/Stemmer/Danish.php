@@ -18,6 +18,12 @@ class Danish extends Stem
     protected static $vowels = array('a', 'e', 'i', 'o', 'u', 'y', 'æ', 'å', 'ø');
 
     /**
+     * Consonants that may be undoubled in step 4
+     */
+    protected static $consonants = array('b', 'c', 'd', 'f', 'g', 'h', 'j',
+    'k', 'l', 'm', 'n', 'p', 'q', 'r', 's', 't', 'v', 'w', 'x', 'z');
+
+    /**
      * {@inheritdoc}
      */
     public function stem($word): string
@@ -134,7 +140,7 @@ class Danish extends Stem
         }
 
         $lastLetter = StringHelper::substr($this->word, -1, 1);
-        if (in_array($lastLetter, self::$vowels)) {
+        if (!in_array($lastLetter, self::$consonants, true)) {
             return false;
         }
         $beforeLastLetter = StringHelper::substr($this->word, -2, 1);

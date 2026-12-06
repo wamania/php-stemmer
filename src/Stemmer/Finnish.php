@@ -439,7 +439,7 @@ class Finnish extends Stem
             } else {
                 // check for double consonant
                 $prevLetter = StringHelper::substr($this->word, $i-1, 1);
-                if ($prevLetter === $letter) {
+                if ($prevLetter === $letter && in_array($letter, self::$consonants, true)) {
                     $this->word = StringHelper::substr($this->word, 0, $i) . $endVowels;
                 }
                 break;
