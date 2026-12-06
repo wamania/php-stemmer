@@ -24,11 +24,19 @@ class Romanian extends Stem
     {
         $this->word = StringHelper::strtolower($word);
 
-        $this->plainVowels = implode('', self::$vowels);
-
         //  First, i and u between vowels are put into upper case (so that they are treated as consonants).
-        $this->word = preg_replace('#(['.$this->plainVowels.'])u(['.$this->plainVowels.'])#u', '$1U$2', $this->word);
-        $this->word = preg_replace('#(['.$this->plainVowels.'])i(['.$this->plainVowels.'])#u', '$1I$2', $this->word);
+        //  This is one left-to-right pass: a vowel can be the right neighbour of one marked letter and the left
+        //  neighbour of the next, and an already marked letter is no longer a vowel.
+        $chars = preg_split('//u', $this->word, -1, PREG_SPLIT_NO_EMPTY);
+        $count = count($chars);
+        for ($i = 1; $i < $count - 1; $i++) {
+            if (($chars[$i] == 'u' || $chars[$i] == 'i')
+                && in_array($chars[$i - 1], self::$vowels, true)
+                && in_array($chars[$i + 1], self::$vowels, true)) {
+                $chars[$i] = ($chars[$i] == 'u') ? 'U' : 'I';
+            }
+        }
+        $this->word = implode('', $chars);
 
         $this->rv();
         $this->r1();
