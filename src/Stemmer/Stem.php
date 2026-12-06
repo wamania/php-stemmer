@@ -152,6 +152,9 @@ abstract class Stem implements Stemmer
         // search the non-vowel following a vowel
         foreach ($vowels as $position) {
             $after = $position + 1;
+            if ($after >= $length) {
+                break;
+            }
             $letter = StringHelper::substr($in, $after, 1);
 
             if (! in_array($letter, static::$vowels)) {
