@@ -34,8 +34,19 @@ class Dutch extends Stem
 
         // Put initial y, y after a vowel, and i between vowels into upper case.
         $this->word = preg_replace('#^y#u', 'Y', $this->word);
-        $this->word = preg_replace('#(['.$this->plainVowels.'])y#u', '$1Y', $this->word);
-        $this->word = preg_replace('#(['.$this->plainVowels.'])i(['.$this->plainVowels.'])#u', '$1I$2', $this->word);
+        // y after a vowel and i between vowels are marked in one left-to-right pass:
+        // mark the leftmost candidate, then search again (a marked letter is no longer a vowel)
+        do {
+            $this->word = preg_replace_callback(
+                '#(['.$this->plainVowels.'])(i(?=['.$this->plainVowels.'])|y)#u',
+                function ($matches) {
+                    return $matches[1].strtoupper($matches[2]);
+                },
+                $this->word,
+                1,
+                $count
+            );
+        } while ($count > 0);
 
         // R1 and R2 (see the note on R1 and R2) are then defined as in German.
         // R1 and R2 are first set up in the standard way
