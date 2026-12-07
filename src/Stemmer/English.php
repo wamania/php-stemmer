@@ -45,6 +45,7 @@ class English extends Stem
         $first = StringHelper::substr($this->word, 0, 1);
         if ($first == "'") {
             $this->word = StringHelper::substr($this->word, 1);
+            $first = mb_substr($this->word, 0, 1, 'UTF-8');
         }
 
         // Set initial y, or y after a vowel, to Y
