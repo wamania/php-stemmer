@@ -313,6 +313,15 @@ class Finnish extends Stem
      */
     private function step4()
     {
+        // impi   impa   impä   immi   imma   immä   eja   ejä
+        // delete
+        if (($position = $this->searchIfInR2(array('impi', 'impa', 'impä', 'immi', 'imma', 'immä', 'eja', 'ejä'))) !== false) {
+            $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
+            $this->r1();
+            $this->r2();
+            return true;
+        }
+
         // mpi   mpa   mpä   mmi   mma   mmä
         // delete if not preceded by po
         if (($position = $this->searchIfInR2(array('mpi', 'mpa', 'mpä', 'mmi', 'mma', 'mmä'))) !== false) {
@@ -323,15 +332,6 @@ class Finnish extends Stem
                 $this->r2();
                 return true;
             }
-        }
-
-        // impi   impa   impä   immi   imma   immä   eja   ejä
-        // delete
-        if (($position = $this->searchIfInR2(array('impi', 'impa', 'impä', 'immi', 'imma', 'immä', 'eja', 'ejä'))) !== false) {
-            $this->word = StringHelper::substr($this->word, 0, $position);
-            $this->r1();
-            $this->r2();
-            return true;
         }
 
         return false;
