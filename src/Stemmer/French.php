@@ -349,11 +349,22 @@ class French extends Stem
      */
     private function step2b()
     {
+        // Search for the longest among all the following suffixes, and perform the action indicated.
+        if ( ($position = $this->searchIfInRv(array(
+            'eraIent', 'assions', 'erions', 'assent', 'assiez', 'èrent', 'erais', 'erait', 'eriez', 'erons', 'eront',
+            'antes', 'asses', 'aIent', 'erai', 'eras', 'erez', 'âmes', 'âtes', 'ante', 'ants', 'asse', 'ions',
+            'ées', 'era', 'iez', 'ais', 'ait', 'ant', 'ée', 'és', 'er', 'ez', 'ât', 'as', 'ai', 'é', 'a'))) === false) {
+
+            return false;
+        }
+
+        $suffix = mb_substr($this->word, $position, null, 'UTF-8');
+
         // é   ée   ées   és   èrent   er   era   erai   eraIent   erais   erait   eras   erez   eriez   erions   erons   eront   ez   iez
         //      delete
-        if ( ($position = $this->searchIfInRv(array(
+        if (in_array($suffix, array(
             'ées', 'èrent', 'erais', 'erait', 'erai', 'eraIent', 'eras', 'erez', 'eriez',
-            'erions', 'erons', 'eront', 'era', 'er', 'iez', 'ez','és', 'ée', 'é'))) !== false) {
+            'erions', 'erons', 'eront', 'era', 'er', 'iez', 'ez','és', 'ée', 'é'))) {
 
             $this->word = StringHelper::substr($this->word, 0, $position);
 
@@ -363,9 +374,9 @@ class French extends Stem
         // âmes   ât   âtes   a   ai   aIent   ais   ait   ant   ante   antes   ants   as   asse   assent   asses   assiez   assions
         //      delete
         //      if preceded by e, delete
-        if ( ($position = $this->searchIfInRv(array(
+        if (in_array($suffix, array(
             'âmes', 'âtes', 'ât', 'aIent', 'ais', 'ait', 'antes', 'ante', 'ants', 'ant',
-            'assent', 'asses', 'assiez', 'assions', 'asse', 'as', 'ai', 'a'))) !== false) {
+            'assent', 'asses', 'assiez', 'assions', 'asse', 'as', 'ai', 'a'))) {
 
             $before = $position - 1;
             $letter = StringHelper::substr($this->word, $before, 1);
@@ -381,15 +392,11 @@ class French extends Stem
 
         // ions
         //      delete if in R2
-        if ( ($position = $this->searchIfInRv(array('ions'))) !== false) {
-            if ($this->inR2($position)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
-            }
-
-            return true;
+        if ($this->inR2($position)) {
+            $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
         }
 
-        return false;
+        return true;
     }
 
     /**
