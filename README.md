@@ -21,6 +21,7 @@ Available :
 - German
 - Italian
 - Norwegian
+- Polish (by Dmitry Shachnev)
 - Portuguese
 - Romanian
 - Russian
