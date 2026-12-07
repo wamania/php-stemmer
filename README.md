@@ -19,6 +19,7 @@ Available :
 - Finnish (by [Mikko Saari](https://github.com/msaari/))
 - French
 - German
+- Indonesian
 - Italian
 - Norwegian
 - Portuguese
