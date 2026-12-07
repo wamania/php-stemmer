@@ -21,6 +21,7 @@ Available :
 - German
 - Italian
 - Norwegian
+- Persian
 - Portuguese
 - Romanian
 - Russian
