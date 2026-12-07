@@ -188,6 +188,13 @@ class Russian extends Stem
         // (2) if the word ends with a SUPERLATIVE ending, remove it
         if ( ($position = $this->searchIfInRv(self::$superlative)) !== false) {
             $this->word = StringHelper::substr($this->word, 0, $position);
+
+            // and undouble н (n)
+            if ( ($position = $this->searchIfInRv(array('нн'))) !== false) {
+                $this->word = mb_substr($this->word, 0, ($position+1), 'UTF-8');
+            }
+
+            return true;
         }
 
         // (1) Undouble н (n)
