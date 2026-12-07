@@ -11,6 +11,7 @@ use Wamania\Snowball\Stemmer\French;
 use Wamania\Snowball\Stemmer\German;
 use Wamania\Snowball\Stemmer\Italian;
 use Wamania\Snowball\Stemmer\Norwegian;
+use Wamania\Snowball\Stemmer\Polish;
 use Wamania\Snowball\Stemmer\Portuguese;
 use Wamania\Snowball\Stemmer\Romanian;
 use Wamania\Snowball\Stemmer\Russian;
@@ -30,6 +31,7 @@ class StemmerFactory
         German::class     => ['de', 'deu', 'ger', 'german'],
         Italian::class    => ['it', 'ita', 'italian'],
         Norwegian::class  => ['no', 'nor', 'norwegian'],
+        Polish::class     => ['pl', 'pol', 'polish'],
         Portuguese::class => ['pt', 'por', 'portuguese'],
         Romanian::class   => ['ro', 'rum', 'ron', 'romanian'],
         Russian::class    => ['ru', 'rus', 'russian'],
