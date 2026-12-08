@@ -16,6 +16,7 @@ Available :
 - Danish
 - Dutch
 - English
+- Esperanto
 - Finnish (by [Mikko Saari](https://github.com/msaari/))
 - French
 - German

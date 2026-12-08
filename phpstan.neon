@@ -7,3 +7,5 @@ parameters:
 	reportUnmatchedIgnoredErrors: false
 	paths:
 		- src
+	scanFiles:
+		- vendor/symfony/polyfill-mbstring/bootstrap72.php
