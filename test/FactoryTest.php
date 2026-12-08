@@ -10,6 +10,10 @@ class FactoryTest extends TestCase
     public function testFactory()
     {
         $isoCodes = [
+            'hy' => 'Wamania\\Snowball\\Stemmer\\Armenian',
+            'arm' => 'Wamania\\Snowball\\Stemmer\\Armenian',
+            'hye' => 'Wamania\\Snowball\\Stemmer\\Armenian',
+            'armenian' => 'Wamania\\Snowball\\Stemmer\\Armenian',
             'ca' => 'Wamania\\Snowball\\Stemmer\\Catalan',
             'cat' => 'Wamania\\Snowball\\Stemmer\\Catalan',
             'catalan' => 'Wamania\\Snowball\\Stemmer\\Catalan',
