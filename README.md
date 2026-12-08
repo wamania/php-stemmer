@@ -14,7 +14,7 @@ Languages
 Available : 
 - Catalan (by Orestes Sanchez Benavente orestes@estotienearreglo.es)
 - Danish
-- Dutch
+- Dutch (Kraaij-Pohlmann)
 - English
 - Finnish (by [Mikko Saari](https://github.com/msaari/))
 - French
