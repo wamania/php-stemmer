@@ -2,13 +2,13 @@
 
 namespace Wamania\Snowball\Stemmer;
 
-use Joomla\String\StringHelper;
-
 /**
+ * German stemmer.
  *
- * @link http://snowball.tartarus.org/algorithms/german/stemmer.html
- * @author wamania
+ * Port of the Snowball german stemming algorithm (Snowball 3.1.0,
+ * https://snowballstem.org/).
  *
+ * The Snowball algorithms are licensed under the BSD 3-Clause license, see NOTICE.
  */
 class German extends Stem
 {
@@ -21,21 +21,27 @@ class German extends Stem
 
     protected static $stEndings = array('b', 'd', 'f', 'g', 'h', 'k', 'l', 'm', 'n', 't');
 
+    protected static $etEndings = array('d', 'f', 'g', 'k', 'l', 'm', 'n', 'r', 's', 't', 'U', 'z', 'ä');
+
+    /**
+     * Endings before which -et is not removed
+     */
+    protected static $etExceptions = array('geordn', 'intern', 'plan', 'tick', 'tr');
+
+    protected static $umlauts = array('ae' => 'ä', 'oe' => 'ö', 'ue' => 'ü');
+
     /**
      * {@inheritdoc}
      */
     public function stem($word)
     {
-        $this->plainVowels = implode('', self::$vowels);
+        if (preg_match('//u', $word) !== 1) {
+            return $word;
+        }
 
-        $this->word = StringHelper::strtolower($word);
+        $this->word = mb_strtolower($word, 'UTF-8');
 
-        // First, replace ß by ss
-        $this->word = str_replace('ß', 'ss', $this->word);
-
-        // put u and y between vowels into upper case
-        $this->word = preg_replace('#(['.$this->plainVowels.'])y(['.$this->plainVowels.'])#u', '$1Y$2', $this->word);
-        $this->word = preg_replace('#(['.$this->plainVowels.'])u(['.$this->plainVowels.'])#u', '$1U$2', $this->word);
+        $this->prelude();
 
         //  R1 and R2 are first set up in the standard way
         $this->r1();
@@ -44,15 +50,56 @@ class German extends Stem
         // but then R1 is adjusted so that the region before it contains at least 3 letters.
         if ($this->r1Index < 3) {
             $this->r1Index = 3;
-            $this->r1 = StringHelper::substr($this->word, 3);
+            $this->r1 = mb_substr($this->word, 3, null, 'UTF-8');
         }
 
         $this->step1();
         $this->step2();
         $this->step3();
+        $this->step4();
         $this->finish();
 
         return $this->word;
+    }
+
+    /**
+     * Prelude
+     */
+    private function prelude()
+    {
+        $letters = $this->letters($this->word);
+        $length = count($letters);
+
+        // put u and y between vowels into upper case (in one left-to-right pass)
+        for ($i = 1; $i + 1 < $length; $i++) {
+            if (($letters[$i] === 'u' || $letters[$i] === 'y')
+                && isset($this->vowelSet[$letters[$i - 1]])
+                && isset($this->vowelSet[$letters[$i + 1]])
+            ) {
+                $letters[$i] = strtoupper($letters[$i]);
+            }
+        }
+
+        // then replace ß by ss, and ae, oe, ue by ä, ö, ü, but not the ue of que
+        $word = '';
+        for ($i = 0; $i < $length; $i++) {
+            $letter = $letters[$i];
+            $pair = $letter . (isset($letters[$i + 1]) ? $letters[$i + 1] : '');
+
+            if ($letter === 'ß') {
+                $word .= 'ss';
+            } elseif (isset(self::$umlauts[$pair])) {
+                $word .= self::$umlauts[$pair];
+                $i++;
+            } elseif ($pair === 'qu') {
+                $word .= $pair;
+                $i++;
+            } else {
+                $word .= $letter;
+            }
+        }
+
+        $this->word = $word;
     }
 
     /**
@@ -60,41 +107,55 @@ class German extends Stem
      */
     private function step1()
     {
-        // delete if in R1
-        if ( ($position = $this->search(array('em', 'ern', 'er'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
-            }
-            return true;
+        // Search for the longest among the following suffixes,
+        //  (a) em   ern   er   erin   erinnen
+        //  (b) e   en   es
+        //  (c) s (preceded by a valid s-ending)
+        //  (d) ln   lns
+        $position = $this->search(array('erinnen', 'erin', 'ern', 'lns', 'em', 'en', 'er', 'es', 'ln', 'e', 's'));
+        if ($position === false || !$this->inR1($position)) {
+            return false;
         }
 
-        // delete if in R1
-        if ( ($position = $this->search(array('es', 'en', 'e'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
+        $suffix = mb_substr($this->word, $position, null, 'UTF-8');
+        $before = mb_substr($this->word, 0, $position, 'UTF-8');
 
-                //If an ending of group (b) is deleted, and the ending is preceded by niss, delete the final s
-                if ($this->search(array('niss')) !== false) {
-                    $this->word = StringHelper::substr($this->word, 0, -1);
+        switch ($suffix) {
+            // (a) delete if in R1 (but not the -em of -system)
+            case 'em':
+                if (!str_ends_with($before, 'syst')) {
+                    $this->word = $before;
                 }
-            }
-            return true;
-        }
+                break;
 
-        // s (preceded by a valid s-ending)
-        if ( ($position = $this->search(array('s'))) !== false) {
-            if ($this->inR1($position)) {
-                $before = $position - 1;
-                $letter = StringHelper::substr($this->word, $before, 1);
-
-                if (in_array($letter, self::$sEndings)) {
-                    $this->word = StringHelper::substr($this->word, 0, $position);
+            // (b) delete if in R1; if the ending is preceded by niss, delete the final s
+            case 'e':
+            case 'en':
+            case 'es':
+                $this->word = $before;
+                if (str_ends_with($this->word, 'niss')) {
+                    $this->word = mb_substr($this->word, 0, -1, 'UTF-8');
                 }
-            }
-            return true;
+                break;
+
+            // (c) delete if in R1 and preceded by a valid s-ending
+            case 's':
+                if ($position > 0 && in_array(mb_substr($before, -1, 1, 'UTF-8'), self::$sEndings, true)) {
+                    $this->word = $before;
+                }
+                break;
+
+            // (d) replace with l if in R1
+            case 'ln':
+            case 'lns':
+                $this->word = $before . 'l';
+                break;
+
+            default:
+                $this->word = $before;
         }
 
-        return false;
+        return true;
     }
 
     /**
@@ -102,31 +163,44 @@ class German extends Stem
      */
     private function step2()
     {
-        // en   er   est
-        //      delete if in R1
-        if ( ($position = $this->search(array('en', 'er', 'est'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
-            }
-            return true;
+        // Search for the longest among the following suffixes,
+        //  (a) en   er   est
+        //  (b) st (preceded by a valid st-ending, itself preceded by at least 3 letters)
+        //  (c) et (preceded by a valid et-ending, not preceded by geordn, intern, plan, tick, tr)
+        // and delete if in R1
+        $position = $this->search(array('est', 'en', 'er', 'et', 'st'));
+        if ($position === false || !$this->inR1($position)) {
+            return false;
         }
 
-        // st (preceded by a valid st-ending, itself preceded by at least 3 letters)
-        //      delete if in R1
-        if ( ($position = $this->search(array('st'))) !== false) {
-            if ($this->inR1($position)) {
-                $before = $position - 1;
-                if ($before >= 3) {
-                    $letter = StringHelper::substr($this->word, $before, 1);
+        $suffix = mb_substr($this->word, $position, null, 'UTF-8');
+        $before = mb_substr($this->word, 0, $position, 'UTF-8');
+        $letter = $position > 0 ? mb_substr($before, -1, 1, 'UTF-8') : '';
 
-                    if (in_array($letter, self::$stEndings)) {
-                        $this->word = StringHelper::substr($this->word, 0, $position);
+        switch ($suffix) {
+            case 'st':
+                if (($position - 1) >= 3 && in_array($letter, self::$stEndings, true)) {
+                    $this->word = $before;
+                }
+                break;
+
+            case 'et':
+                if (!in_array($letter, self::$etEndings, true)) {
+                    break;
+                }
+                foreach (self::$etExceptions as $exception) {
+                    if (str_ends_with($before, $exception)) {
+                        break 2;
                     }
                 }
-            }
-            return true;
+                $this->word = $before;
+                break;
+
+            default:
+                $this->word = $before;
         }
-        return false;
+
+        return true;
     }
 
     /**
@@ -134,70 +208,75 @@ class German extends Stem
      */
     private function step3()
     {
-        // end   ung
-        //      delete if in R2
-        //      if preceded by ig, delete if in R2 and not preceded by e
-        if ( ($position = $this->search(array('end', 'ung'))) !== false) {
-            if ($this->inR2($position)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
-            }
+        $position = $this->search(array('isch', 'lich', 'heit', 'keit', 'end', 'ung', 'ig', 'ik'));
+        if ($position === false || !$this->inR2($position)) {
+            return false;
+        }
 
-            if ( ($position2 = $this->search(array('ig'))) !== false) {
-                $before = $position2 - 1;
-                $letter = StringHelper::substr($this->word, $before, 1);
+        $suffix = mb_substr($this->word, $position, null, 'UTF-8');
+        $before = mb_substr($this->word, 0, $position, 'UTF-8');
 
-                if ( ($this->inR2($position2)) && ($letter != 'e') ) {
-                    $this->word = StringHelper::substr($this->word, 0, $position2);
+        switch ($suffix) {
+            // end   ung
+            //      delete if in R2
+            //      if preceded by ig, delete if in R2 and not preceded by e
+            case 'end':
+            case 'ung':
+                $this->word = $before;
+                if (($position2 = $this->search(array('ig'))) !== false
+                    && $this->inR2($position2)
+                    && !str_ends_with(mb_substr($this->word, 0, $position2, 'UTF-8'), 'e')
+                ) {
+                    $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
                 }
-            }
-            return true;
-        }
+                break;
 
-        // ig   ik   isch
-        //      delete if in R2 and not preceded by e
-        if ( ($position = $this->search(array('ig', 'ik', 'isch'))) !== false) {
-            $before = $position - 1;
-            $letter = StringHelper::substr($this->word, $before, 1);
-
-            if ( ($this->inR2($position)) && ($letter != 'e') ) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
-            }
-            return true;
-        }
-
-        // lich   heit
-        //      delete if in R2
-        //      if preceded by er or en, delete if in R1
-        if ( ($position = $this->search(array('lich', 'heit'))) != false) {
-            if ($this->inR2($position)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
-            }
-
-            if ( ($position2 = $this->search(array('er', 'en'))) !== false) {
-                if ($this->inR1($position2)) {
-                    $this->word = StringHelper::substr($this->word, 0, $position2);
+            // ig   ik   isch
+            //      delete if in R2 and not preceded by e
+            case 'ig':
+            case 'ik':
+            case 'isch':
+                if (!str_ends_with($before, 'e')) {
+                    $this->word = $before;
                 }
-            }
-            return true;
-        }
+                break;
 
-        // keit
-        //      delete if in R2
-        //      if preceded by lich or ig, delete if in R2
-        if ( ($position = $this->search(array('keit'))) != false) {
-            if ($this->inR2($position)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
-            }
-
-            if ( ($position2 = $this->search(array('lich', 'ig'))) !== false) {
-                if ($this->inR2($position2)) {
-                    $this->word = StringHelper::substr($this->word, 0, $position2);
+            // lich   heit
+            //      delete if in R2
+            //      if preceded by er or en, delete if in R1
+            case 'lich':
+            case 'heit':
+                $this->word = $before;
+                if (($position2 = $this->search(array('er', 'en'))) !== false && $this->inR1($position2)) {
+                    $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
                 }
-            }
-            return true;
+                break;
+
+            // keit
+            //      delete if in R2
+            //      if preceded by lich or ig, delete if in R2
+            default:
+                $this->word = $before;
+                if (($position2 = $this->search(array('lich', 'ig'))) !== false && $this->inR2($position2)) {
+                    $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
+                }
         }
 
-        return false;
+        return true;
+    }
+
+    /**
+     * Step 4: apostrophes
+     */
+    private function step4()
+    {
+        // Search for the longest among the following suffixes,
+        //      '   's   'sch
+        // and delete if preceded by at least 2 letters
+        $position = $this->search(array("'sch", "'s", "'"));
+        if ($position !== false && $position >= 2) {
+            $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
+        }
     }
 
     /**
