@@ -5,10 +5,12 @@ namespace Wamania\Snowball\Stemmer;
 use Wamania\Snowball\Transliterate;
 
 /**
+ * Spanish stemmer.
  *
- * @link http://snowball.tartarus.org/algorithms/spanish/stemmer.html
- * @author wamania
+ * Port of the Snowball spanish stemming algorithm (Snowball 3.1.0,
+ * https://snowballstem.org/).
  *
+ * The Snowball algorithms are licensed under the BSD 3-Clause license, see NOTICE.
  */
 class Spanish extends Stem
 {
@@ -22,9 +24,13 @@ class Spanish extends Stem
      */
     public function stem($word)
     {
+        if (preg_match('//u', $word) !== 1) {
+            return $word;
+        }
+
         $this->word = mb_strtolower($word, 'UTF-8');
 
-        $this->rv();
+        $this->markRv();
         $this->r1();
         $this->r2();
 
@@ -50,6 +56,56 @@ class Spanish extends Stem
     }
 
     /**
+     * RV:
+     * If the second letter is a consonant, RV is the region after the next following vowel,
+     * or if the first two letters are vowels, RV is the region after the next consonant,
+     * and otherwise (consonant-vowel case) RV is the region after the third letter.
+     * If the word begins with a vowel followed by a consonant, but no vowel follows, RV is the region
+     * after that consonant.
+     * But RV is the end of the word if these positions cannot be found.
+     */
+    private function markRv()
+    {
+        $letters = $this->letters($this->word);
+        $length = count($letters);
+
+        $this->rvIndex = $length;
+
+        if ($length < 2) {
+            return;
+        }
+
+        $firstIsVowel = isset($this->vowelSet[$letters[0]]);
+        $secondIsVowel = isset($this->vowelSet[$letters[1]]);
+
+        // If the second letter is a consonant, RV is the region after the next following vowel
+        if (!$secondIsVowel) {
+            for ($i = 2; $i < $length; $i++) {
+                if (isset($this->vowelSet[$letters[$i]])) {
+                    $this->rvIndex = $i + 1;
+                    return;
+                }
+            }
+        }
+
+        // if the word begins with a vowel, RV is the region after the next consonant
+        if ($firstIsVowel) {
+            for ($i = 1; $i < $length; $i++) {
+                if (!isset($this->vowelSet[$letters[$i]])) {
+                    $this->rvIndex = $i + 1;
+                    return;
+                }
+            }
+            return;
+        }
+
+        // consonant-vowel case: RV is the region after the third letter
+        if ($secondIsVowel && $length >= 3) {
+            $this->rvIndex = 3;
+        }
+    }
+
+    /**
      * Step 0: Attached pronoun
      *
      * Search for the longest among the following suffixes
@@ -65,7 +121,7 @@ class Spanish extends Stem
      */
     private function step0()
     {
-        if ( ($position = $this->searchIfInRv(array('selas', 'selos', 'las', 'los', 'les', 'nos', 'selo', 'sela', 'me', 'se', 'la', 'le', 'lo' ))) != false) {
+        if ( ($position = $this->search(array('selas', 'selos', 'las', 'los', 'les', 'nos', 'selo', 'sela', 'me', 'se', 'la', 'le', 'lo' ))) !== false) {
             $suffixe = mb_substr($this->word, $position, null, 'UTF-8');
 
             // a
@@ -95,7 +151,7 @@ class Spanish extends Stem
             }
 
             // c
-            if ( ($position2 = $this->searchIfInRv(array('yendo' . $suffixe))) != false) {
+            if ( ($position2 = $this->searchIfInRv(array('yendo' . $suffixe))) !== false) {
                 $before = mb_substr($this->word, ($position2-1), 1, 'UTF-8');
                 if ($before == 'u') {
                     $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
@@ -108,7 +164,8 @@ class Spanish extends Stem
     }
 
     /**
-     * Step 1
+     * Step 1: Standard suffix removal
+     *      Search for the longest among the following suffixes, and perform the action indicated.
      */
     private function step1()
     {
@@ -117,7 +174,7 @@ class Spanish extends Stem
         //      delete if in R2
         if ( ($position = $this->search(array(
             'imientos', 'imiento', 'amientos', 'amiento', 'osas', 'osos', 'osa', 'oso', 'istas', 'ista', 'ibles',
-            'ible', 'ables', 'able', 'ismos', 'ismo', 'icas', 'icos', 'ica', 'ico', 'anzas', 'anza'))) != false) {
+            'ible', 'ables', 'able', 'ismos', 'ismo', 'icas', 'icos', 'ica', 'ico', 'anzas', 'anza'))) !== false) {
 
             if ($this->inR2($position)) {
                 $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
@@ -126,24 +183,25 @@ class Spanish extends Stem
         }
 
         // adora   ador   ación   adoras   adores   aciones   ante   antes   ancia   ancias
+        // acion (misspelling of ación)
         //      delete if in R2
         //      if preceded by ic, delete if in R2
         if ( ($position = $this->search(array(
-            'adoras', 'adora', 'aciones', 'ación', 'adores', 'ador', 'antes', 'ante', 'ancias', 'ancia'))) != false) {
+            'adoras', 'adora', 'aciones', 'ación', 'acion', 'adores', 'ador', 'antes', 'ante', 'ancias', 'ancia'))) !== false) {
 
             if ($this->inR2($position)) {
                 $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-            }
 
-            if ( ($position2 = $this->searchIfInR2(array('ic')))) {
-                $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
+                if ( ($position2 = $this->searchIfInR2(array('ic'))) !== false) {
+                    $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
+                }
             }
             return true;
         }
 
         // logía   logías
         //      replace with log if in R2
-        if ( ($position = $this->search(array('logías', 'logía'))) != false) {
+        if ( ($position = $this->search(array('logías', 'logía'))) !== false) {
             if ($this->inR2($position)) {
                 $this->word = preg_replace('#(logías|logía)$#u', 'log', $this->word);
             }
@@ -151,17 +209,18 @@ class Spanish extends Stem
         }
 
         // ución   uciones
+        // ucion (misspelling of ución)
         //      replace with u if in R2
-        if ( ($position = $this->search(array('uciones', 'ución'))) != false) {
+        if ( ($position = $this->search(array('uciones', 'ución', 'ucion'))) !== false) {
             if ($this->inR2($position)) {
-                $this->word = preg_replace('#(uciones|ución)$#u', 'u', $this->word);
+                $this->word = preg_replace('#(uciones|ución|ucion)$#u', 'u', $this->word);
             }
             return true;
         }
 
         // encia   encias
         //      replace with ente if in R2
-        if ( ($position = $this->search(array('encias', 'encia'))) != false) {
+        if ( ($position = $this->search(array('encias', 'encia'))) !== false) {
             if ($this->inR2($position)) {
                 $this->word = preg_replace('#(encias|encia)$#u', 'ente', $this->word);
             }
@@ -172,23 +231,23 @@ class Spanish extends Stem
         //      delete if in R1
         //      if preceded by iv, delete if in R2 (and if further preceded by at, delete if in R2), otherwise,
         //      if preceded by os, ic or ad, delete if in R2
-        if ( ($position = $this->search(array('amente'))) != false) {
+        if ( ($position = $this->search(array('amente'))) !== false) {
 
             // delete if in R1
             if ($this->inR1($position)) {
                 $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-            }
 
-            // if preceded by iv, delete if in R2 (and if further preceded by at, delete if in R2), otherwise,
-            if ( ($position2 = $this->searchIfInR2(array('iv'))) !== false) {
-                $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
-                if ( ($position3 = $this->searchIfInR2(array('at'))) !== false) {
-                    $this->word = mb_substr($this->word, 0, $position3, 'UTF-8');
+                // if preceded by iv, delete if in R2 (and if further preceded by at, delete if in R2), otherwise,
+                if ( ($position2 = $this->searchIfInR2(array('iv'))) !== false) {
+                    $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
+                    if ( ($position3 = $this->searchIfInR2(array('at'))) !== false) {
+                        $this->word = mb_substr($this->word, 0, $position3, 'UTF-8');
+                    }
+
+                // if preceded by os, ic or ad, delete if in R2
+                } elseif ( ($position4 = $this->searchIfInR2(array('os', 'ic', 'ad'))) !== false) {
+                    $this->word = mb_substr($this->word, 0, $position4, 'UTF-8');
                 }
-
-            // if preceded by os, ic or ad, delete if in R2
-            } elseif ( ($position4 = $this->searchIfInR2(array('os', 'ic', 'ad'))) != false) {
-                $this->word = mb_substr($this->word, 0, $position4, 'UTF-8');
             }
             return true;
         }
@@ -196,16 +255,16 @@ class Spanish extends Stem
         // mente
         //      delete if in R2
         //      if preceded by ante, able or ible, delete if in R2
-        if ( ($position = $this->search(array('mente'))) != false) {
+        if ( ($position = $this->search(array('mente'))) !== false) {
 
             // delete if in R2
             if ($this->inR2($position)) {
                 $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-            }
 
-            // if preceded by ante, able or ible, delete if in R2
-            if ( ($position2 = $this->searchIfInR2(array('ante', 'able', 'ible'))) != false) {
-                $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
+                // if preceded by ante, able or ible, delete if in R2
+                if ( ($position2 = $this->searchIfInR2(array('ante', 'able', 'ible'))) !== false) {
+                    $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
+                }
             }
             return true;
         }
@@ -213,16 +272,16 @@ class Spanish extends Stem
         // idad   idades
         //      delete if in R2
         //      if preceded by abil, ic or iv, delete if in R2
-        if ( ($position = $this->search(array('idades', 'idad'))) != false) {
+        if ( ($position = $this->search(array('idades', 'idad'))) !== false) {
 
             // delete if in R2
             if ($this->inR2($position)) {
                 $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-            }
 
-            // if preceded by abil, ic or iv, delete if in R2
-            if ( ($position2 = $this->searchIfInR2(array('abil', 'ic', 'iv'))) != false) {
-                $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
+                // if preceded by abil, ic or iv, delete if in R2
+                if ( ($position2 = $this->searchIfInR2(array('abil', 'ic', 'iv'))) !== false) {
+                    $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
+                }
             }
             return true;
         }
@@ -230,16 +289,16 @@ class Spanish extends Stem
         // iva   ivo   ivas   ivos
         //      delete if in R2
         //      if preceded by at, delete if in R2
-        if ( ($position = $this->search(array('ivas', 'ivos', 'iva', 'ivo'))) != false) {
+        if ( ($position = $this->search(array('ivas', 'ivos', 'iva', 'ivo'))) !== false) {
 
             // delete if in R2
             if ($this->inR2($position)) {
                 $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-            }
 
-            // if preceded by at, delete if in R2
-            if ( ($position2 = $this->searchIfInR2(array('at'))) != false) {
-                $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
+                // if preceded by at, delete if in R2
+                if ( ($position2 = $this->searchIfInR2(array('at'))) !== false) {
+                    $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
+                }
             }
             return true;
         }
@@ -249,13 +308,14 @@ class Spanish extends Stem
 
     /**
      * Step 2a: Verb suffixes beginning y
+     *      Search for the longest among the following suffixes in RV, and if found, delete if preceded by u.
+     *      ya   ye   yan   yen   yeron   yendo   yo   yó   yas   yes   yais   yamos
+     *      (Note that the preceding u need not be in RV.)
      */
     private function step2a()
     {
-        // if found, delete if preceded by u
-        // (Note that the preceding u need not be in RV.)
         if ( ($position = $this->searchIfInRv(array(
-            'yamos', 'yendo', 'yeron', 'yan', 'yen', 'yais', 'yas', 'yes', 'yo', 'yó', 'ya', 'ye'))) != false) {
+            'yamos', 'yendo', 'yeron', 'yan', 'yen', 'yais', 'yas', 'yes', 'yo', 'yó', 'ya', 'ye'))) !== false) {
 
             $before = mb_substr($this->word, ($position-1), 1, 'UTF-8');
             if ($before == 'u') {
@@ -270,38 +330,49 @@ class Spanish extends Stem
     /**
      * Step 2b: Other verb suffixes
      *      Search for the longest among the following suffixes in RV, and perform the action indicated.
+     *
+     *      en   es   éis   emos
+     *          delete, and if preceded by gu delete the u (the gu need not be in RV)
+     *
+     *      arían   arías   arán   arás   aríais   aría   aréis   aríamos   aremos   ará   aré
+     *      erían   erías   erán   erás   eríais   ería   eréis   eríamos   eremos   erá   eré
+     *      irían   irías   irán   irás   iríais   iría   iréis   iríamos   iremos   irá   iré
+     *      aba   ada   ida   ía   ara   iera   ad   ed   id   ase   iese   aste   iste   an   aban   ían
+     *      aran   ieran   asen   iesen   aron   ieron   ado   ido   ando   iendo   ió   ar   er   ir   as
+     *      abas   adas   idas   ías   aras   ieras   ases   ieses   ís   áis   abais   íais   arais
+     *      ierais   aseis   ieseis   asteis   isteis   ados   idos   amos   ábamos   íamos   imos
+     *      áramos   iéramos   iésemos   ásemos
+     *          delete
      */
     private function step2b()
     {
-        //      delete
-        if ( ($position = $this->searchIfInRv(array(
-            'iésemos', 'iéramos', 'ábamos', 'iríamos', 'eríamos', 'aríamos', 'áramos', 'ásemos', 'eríais',
-            'aremos', 'eremos', 'iremos', 'asteis', 'ieseis', 'ierais', 'isteis', 'aríais',
-            'irían', 'aréis', 'erían', 'erías', 'eréis', 'iréis', 'irías', 'ieran', 'iesen', 'ieron', 'iendo', 'ieras',
-            'iríais', 'arían', 'arías',
-            'amos', 'imos', 'ados', 'idos', 'irán', 'irás', 'erán', 'erás', 'ería', 'iría', 'íais', 'arán', 'arás', 'aría',
-            'iera', 'iese', 'aste', 'iste', 'aban', 'aran', 'asen', 'aron', 'ando', 'abas', 'adas', 'idas', 'ases', 'aras',
-            'aré', 'erá', 'eré', 'áis', 'ías', 'irá', 'iré', 'aba', 'ían', 'ada', 'ara', 'ase', 'ida', 'ado', 'ido', 'ará',
-            'ad', 'ed', 'id', 'ís', 'ió', 'ar', 'er', 'ir', 'as', 'ía', 'an'
-        ))) != false) {
-            $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-            return true;
+        $position = $this->searchIfInRv(array(
+            'aríamos', 'eríamos', 'iríamos', 'iéramos', 'iésemos',
+            'aríais', 'aremos', 'eríais', 'eremos', 'iríais', 'iremos', 'ierais', 'ieseis', 'asteis', 'isteis',
+            'ábamos', 'áramos', 'ásemos',
+            'arían', 'arías', 'aréis', 'erían', 'erías', 'eréis', 'irían', 'irías', 'iréis', 'ieran', 'iesen',
+            'ieron', 'iendo', 'ieras', 'ieses', 'abais', 'arais', 'aseis', 'íamos',
+            'emos', 'arán', 'arás', 'aría', 'erán', 'erás', 'ería', 'irán', 'irás', 'iría', 'iera', 'iese', 'aste',
+            'iste', 'aban', 'aran', 'asen', 'aron', 'ando', 'abas', 'adas', 'idas', 'aras', 'ases', 'íais', 'ados',
+            'idos', 'amos', 'imos',
+            'éis', 'ará', 'aré', 'erá', 'eré', 'irá', 'iré', 'aba', 'ada', 'ida', 'ara', 'ase', 'ían', 'ado', 'ido',
+            'ías', 'áis',
+            'en', 'es', 'ía', 'ad', 'ed', 'id', 'an', 'ió', 'ar', 'er', 'ir', 'as', 'ís'
+        ));
+        if ($position === false) {
+            return false;
         }
+
+        $suffix = mb_substr($this->word, $position, null, 'UTF-8');
+        $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
 
         // en   es   éis   emos
         //      delete, and if preceded by gu delete the u (the gu need not be in RV)
-        if ( ($position = $this->searchIfInRv(array('éis', 'emos', 'en', 'es'))) != false) {
-            $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-
-            if ( ($position2 = $this->search(array('gu'))) != false) {
-                $this->word = mb_substr($this->word, 0, ($position2+1), 'UTF-8');
-            }
-
-
-            return true;
+        if (in_array($suffix, array('en', 'es', 'éis', 'emos'), true) && str_ends_with($this->word, 'gu')) {
+            $this->word = mb_substr($this->word, 0, -1, 'UTF-8');
         }
 
-        return false;
+        return true;
     }
 
     /**
@@ -312,17 +383,17 @@ class Spanish extends Stem
     {
         // os   a   o   á   í   ó
         //      delete if in RV
-        if ( ($position = $this->searchIfInRv(array('os', 'a', 'o', 'á', 'í', 'ó'))) != false) {
+        if ( ($position = $this->searchIfInRv(array('os', 'a', 'o', 'á', 'í', 'ó'))) !== false) {
             $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
             return true;
         }
 
         // e   é
         //      delete if in RV, and if preceded by gu with the u in RV delete the u
-        if ( ($position = $this->searchIfInRv(array('e', 'é'))) != false) {
+        if ( ($position = $this->searchIfInRv(array('e', 'é'))) !== false) {
             $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
 
-            if ( ($position2 = $this->searchIfInRv(array('u'))) != false) {
+            if ( ($position2 = $this->searchIfInRv(array('u'))) !== false) {
                 $before = mb_substr($this->word, ($position2-1), 1, 'UTF-8');
                 if ($before == 'g') {
                     $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
