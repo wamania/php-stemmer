@@ -20,6 +20,7 @@ Available :
 - French
 - German
 - Italian
+- Lithuanian
 - Norwegian
 - Portuguese
 - Romanian

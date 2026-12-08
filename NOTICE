@@ -58,6 +58,12 @@ is licensed under the Creative Commons Attribution-ShareAlike 3.0 license
 Source: snowball-data catalan/voc.txt and catalan/output.txt, from the
 Catalan Wikipedia (https://ca.wikipedia.org/) and its contributors.
 
+test/files/lt.txt (Lithuanian) is derived from a dump of the Lithuanian
+Wikipedia and is licensed under the Creative Commons Attribution-ShareAlike 3.0
+license (CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/).
+Source: snowball-data lithuanian/voc.txt and lithuanian/output.txt, from the
+Lithuanian Wikipedia (https://lt.wikipedia.org/) and its contributors.
+
 All other files in test/files/ are licensed under the following license:
 
 Copyright (c) 2001, Dr Martin Porter
