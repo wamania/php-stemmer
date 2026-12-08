@@ -17,6 +17,7 @@ use Wamania\Snowball\Stemmer\Russian;
 use Wamania\Snowball\Stemmer\Spanish;
 use Wamania\Snowball\Stemmer\Stemmer;
 use Wamania\Snowball\Stemmer\Swedish;
+use Wamania\Snowball\Stemmer\Tamil;
 
 class StemmerFactory
 {
@@ -34,7 +35,8 @@ class StemmerFactory
         Romanian::class   => ['ro', 'rum', 'ron', 'romanian'],
         Russian::class    => ['ru', 'rus', 'russian'],
         Spanish::class    => ['es', 'spa', 'spanish'],
-        Swedish::class    => ['sv', 'swe', 'swedish']
+        Swedish::class    => ['sv', 'swe', 'swedish'],
+        Tamil::class      => ['ta', 'tam', 'tamil']
     ];
 
     /**

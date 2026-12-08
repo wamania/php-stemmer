@@ -26,6 +26,7 @@ Available :
 - Russian
 - Spanish
 - Swedish
+- Tamil (by Damodharan Rajalingam)
 
 Installation
 ------------
