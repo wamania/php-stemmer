@@ -26,6 +26,7 @@ Available :
 - Russian
 - Spanish
 - Swedish
+- Yiddish (by Assaf Urieli)
 
 Installation
 ------------
