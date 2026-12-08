@@ -3,10 +3,12 @@
 namespace Wamania\Snowball\Stemmer;
 
 /**
+ * Italian stemmer.
  *
- * @link http://snowball.tartarus.org/algorithms/italian/stemmer.html
- * @author wamania
+ * Port of the Snowball italian stemming algorithm (Snowball 3.1.0,
+ * https://snowballstem.org/).
  *
+ * The Snowball algorithms are licensed under the BSD 3-Clause license, see NOTICE.
  */
 class Italian extends Stem
 {
@@ -16,21 +18,34 @@ class Italian extends Stem
     protected static $vowels = array('a', 'e', 'i', 'o', 'u', 'à', 'è', 'ì', 'ò', 'ù');
 
     /**
+     * Elided articles, prepositions and pronouns at the start of a word
+     * @var string[]
+     */
+    private static $elisions = array(
+        "quell'", "quest'", "dall'", "dell'", "nell'", "sull'", "tutt'", "all'", "gl'", "un'",
+        "d'", "l'", "m'", "s'", "t'", "v'",
+    );
+
+    /**
      * {@inheritdoc}
      */
     public function stem($word)
     {
+        if (preg_match('//u', $word) !== 1) {
+            return $word;
+        }
+
         $this->word = mb_strtolower($word, 'UTF-8');
 
-        // First, replace all acute accents by grave accents.
-        $this->word = str_replace(array('á', 'é', 'í', 'ó', 'ú'), array('à', 'è', 'ì', 'ò', 'ù'), $this->word);
-
-        //And, as in French, put u after q, and u, i between vowels into upper case. (See note on vowel marking.) The vowels are then
-        $this->word = preg_replace('#([q])u#u', '$1U', $this->word);
-        $this->word = preg_replace('#(['.$this->plainVowels.'])u(['.$this->plainVowels.'])#u', '$1U$2', $this->word);
-        $this->word = preg_replace('#(['.$this->plainVowels.'])i(['.$this->plainVowels.'])#u', '$1I$2', $this->word);
+        $this->elisions();
+        $this->prelude();
 
         $this->rv();
+        // Otherwise "divano" stems to "div" and collides with "diva".
+        if (str_starts_with($this->word, 'divan')) {
+            $this->rvIndex = 5;
+            $this->rv = mb_substr($this->word, 5, null, 'UTF-8');
+        }
         $this->r1();
         $this->r2();
 
@@ -52,48 +67,93 @@ class Italian extends Stem
     }
 
     /**
+     * Elisions
+     * Remove one of d' l' m' s' t' v' all' dall' dell' gl' nell' quell' quest' sull' tutt' un'
+     * at the start of the word, unless it is the whole word.
+     */
+    private function elisions()
+    {
+        foreach (self::$elisions as $elision) {
+            if (str_starts_with($this->word, $elision)) {
+                if ($this->word !== $elision) {
+                    $this->word = substr($this->word, strlen($elision));
+                }
+                return;
+            }
+        }
+    }
+
+    /**
+     * Prelude
+     * First, replace all acute accents by grave accents, and put u after q into upper case.
+     * Then, in one pass from left to right, put u or i preceded and followed by a vowel into upper
+     * case. (See note on vowel marking.)
+     */
+    private function prelude()
+    {
+        $this->word = str_replace(
+            array('á', 'é', 'í', 'ó', 'ú', 'qu'),
+            array('à', 'è', 'ì', 'ò', 'ù', 'qU'),
+            $this->word
+        );
+
+        $letters = $this->letters($this->word);
+        $length = count($letters);
+        $changed = false;
+        for ($i = 0; $i < $length - 2; $i++) {
+            if (isset($this->vowelSet[$letters[$i]])
+                && ($letters[$i + 1] === 'u' || $letters[$i + 1] === 'i')
+                && isset($this->vowelSet[$letters[$i + 2]])) {
+                $letters[$i + 1] = strtoupper($letters[$i + 1]);
+                $changed = true;
+            }
+        }
+        if ($changed) {
+            $this->word = implode('', $letters);
+        }
+    }
+
+    /**
      * Step 0: Attached pronoun
+     * Search for the longest among the following suffixes
+     *     ci gli la le li lo mi ne si ti vi sene gliela gliele glieli glielo gliene
+     *     mela mele meli melo mene tela tele teli telo tene cela cele celi celo cene
+     *     vela vele veli velo vene
+     * following one of (in RV)
+     *     (a) ando endo
+     *     (b) ar er ir
+     * In case of (a) the suffix is deleted, in case (b) it is replaced by e.
      */
     private function step0()
     {
-        // Search for the longest among the following suffixes
-        if ( ($position = $this->search(array(
+        $position = $this->search(array(
             'gliela', 'gliele', 'glieli', 'glielo', 'gliene',
             'sene', 'mela', 'mele', 'meli', 'melo', 'mene', 'tela', 'tele', 'teli', 'telo', 'tene', 'cela',
             'cele', 'celi', 'celo', 'cene', 'vela', 'vele', 'veli', 'velo', 'vene',
-            'gli', 'la', 'le', 'li', 'lo', 'mi', 'ne', 'si', 'ti', 'vi', 'ci'))) !== false) {
-
-            $suffixe = mb_substr($this->word, $position, null, 'UTF-8');
-
-            // following one of (in RV)
-             // a
-            $a = array('ando', 'endo');
-            $a = array_map(function($item) use ($suffixe) {
-                return $item . $suffixe;
-            }, $a);
-            // In case of (a) the suffix is deleted
-            if ($this->searchIfInRv($a) !== false) {
-                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-            }
-
-            //b
-            $b = array('ar', 'er', 'ir');
-            $b = array_map(function($item) use ($suffixe) {
-                return $item . $suffixe;
-            }, $b);
-            // in case (b) it is replace by e
-            if ($this->searchIfInRv($b) !== false) {
-                $this->word = preg_replace('#('.$suffixe.')$#u', 'e', $this->word);
-            }
-
-            return true;
+            'gli', 'la', 'le', 'li', 'lo', 'mi', 'ne', 'si', 'ti', 'vi', 'ci'));
+        if ($position === false) {
+            return;
         }
 
-        return false;
+        $before = mb_substr($this->word, 0, $position, 'UTF-8');
+
+        // (a) ando endo: delete
+        if (str_ends_with($before, 'ando') || str_ends_with($before, 'endo')) {
+            if ($this->inRv($position - 4)) {
+                $this->word = $before;
+            }
+
+        // (b) ar er ir: replace by e
+        } elseif (str_ends_with($before, 'ar') || str_ends_with($before, 'er') || str_ends_with($before, 'ir')) {
+            if ($this->inRv($position - 2)) {
+                $this->word = $before . 'e';
+            }
+        }
     }
 
     /**
      * Step 1: Standard suffix removal
+     * Search for the longest among the following suffixes, and perform the action indicated.
      */
     private function step1()
     {
@@ -102,9 +162,10 @@ class Italian extends Stem
         //      if preceded by iv, delete if in R2 (and if further preceded by at, delete if in R2), otherwise,
         //      if preceded by os, ic or abil, delete if in R2
         if ( ($position = $this->search(array('amente'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
+            if (!$this->inR1($position)) {
+                return false;
             }
+            $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
 
             // if preceded by iv, delete if in R2 (and if further preceded by at, delete if in R2), otherwise,
             if ( ($position2 = $this->searchIfInR2(array('iv'))) !== false) {
@@ -113,16 +174,19 @@ class Italian extends Stem
                     $this->word = mb_substr($this->word, 0, $position3, 'UTF-8');
                 }
 
-                // if preceded by os, ic or ad, delete if in R2
-            } elseif ( ($position4 = $this->searchIfInR2(array('os', 'ic', 'abil'))) != false) {
+                // if preceded by os, ic or abil, delete if in R2
+            } elseif ( ($position4 = $this->searchIfInR2(array('abil', 'os', 'ic'))) !== false) {
                 $this->word = mb_substr($this->word, 0, $position4, 'UTF-8');
             }
             return true;
         }
 
-        // delete if in R2
+        // anza anze ico ici ica ice iche ichi ismo ismi abile abili ibile ibili ista iste isti istà istè istì
+        // oso osi osa ose mente atrice atrici ante anti
+        //      delete if in R2
         if ( ($position = $this->search(array(
-            'ibili', 'atrice', 'abili', 'abile', 'ibile', 'atrici', 'mente',
+            'atrice', 'atrici',
+            'abile', 'abili', 'ibile', 'ibili', 'mente',
             'anza', 'anze', 'iche', 'ichi', 'ismo', 'ismi', 'ista', 'iste', 'isti', 'istà', 'istè', 'istì', 'ante', 'anti',
             'ico', 'ici', 'ica', 'ice', 'oso', 'osi', 'osa', 'ose'
         ))) !== false) {
@@ -140,10 +204,8 @@ class Italian extends Stem
             if ($this->inR2($position)) {
                 $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
 
-                if ( ($position2 = $this->search(array('ic'))) !== false) {
-                    if ($this->inR2($position2)) {
-                        $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
-                    }
+                if ( ($position2 = $this->searchIfInR2(array('ic'))) !== false) {
+                    $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
                 }
             }
             return true;
@@ -153,7 +215,7 @@ class Italian extends Stem
         //      replace with log if in R2
         if ( ($position = $this->search(array('logia', 'logie'))) !== false) {
             if ($this->inR2($position)) {
-                $this->word = preg_replace('#(logia|logie)$#u', 'log', $this->word);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8') . 'log';
             }
             return true;
         }
@@ -162,7 +224,7 @@ class Italian extends Stem
         //      replace with u if in R2
         if ( ($position = $this->search(array('uzione', 'uzioni', 'usione', 'usioni'))) !== false) {
             if ($this->inR2($position)) {
-                $this->word = preg_replace('#(uzione|uzioni|usione|usioni)$#u', 'u', $this->word);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8') . 'u';
             }
             return true;
         }
@@ -171,7 +233,7 @@ class Italian extends Stem
         //      replace with ente if in R2
         if ( ($position = $this->search(array('enza', 'enze'))) !== false) {
             if ($this->inR2($position)) {
-                $this->word = preg_replace('#(enza|enze)$#u', 'ente', $this->word);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8') . 'ente';
             }
             return true;
         }
@@ -189,11 +251,12 @@ class Italian extends Stem
         //      delete if in R2
         //      if preceded by abil, ic or iv, delete if in R2
         if ( ($position = $this->search(array('ità'))) !== false) {
-            if ($this->inR2($position)) {
-                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
+            if (!$this->inR2($position)) {
+                return false;
             }
+            $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
 
-            if ( ($position2 = $this->searchIfInR2(array('abil', 'ic', 'iv'))) != false) {
+            if ( ($position2 = $this->searchIfInR2(array('abil', 'ic', 'iv'))) !== false) {
                 $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
             }
             return true;
@@ -203,9 +266,10 @@ class Italian extends Stem
         //      delete if in R2
         //      if preceded by at, delete if in R2 (and if further preceded by ic, delete if in R2)
         if ( ($position = $this->search(array('ivo', 'ivi', 'iva', 'ive'))) !== false) {
-            if ($this->inR2($position)) {
-                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
+            if (!$this->inR2($position)) {
+                return false;
             }
+            $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
 
             if ( ($position2 = $this->searchIfInR2(array('at'))) !== false) {
                 $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
@@ -226,13 +290,17 @@ class Italian extends Stem
     private function step2()
     {
         if ( ($position = $this->searchIfInRv(array(
-            'assimo', 'assero', 'eranno', 'erebbero', 'erebbe', 'eremmo', 'ereste', 'eresti', 'essero', 'iranno', 'irebbero', 'irebbe', 'iremmo',
-            'iscano', 'ireste', 'iresti', 'iscono', 'issero',
-            'avamo', 'arono', 'avano', 'avate', 'eremo', 'erete', 'erono', 'evamo', 'evano', 'evate', 'ivamo', 'ivano', 'ivate', 'iremo', 'irete', 'irono',
-            'ammo', 'ando', 'asse', 'assi', 'emmo', 'enda', 'ende', 'endi', 'endo', 'erai', 'erei', 'Yamo', 'iamo', 'immo', 'irà', 'irai', 'irei',
-            'isca', 'isce', 'isci', 'isco',
+            'erebbero', 'irebbero',
+            'assero', 'assimo', 'eranno', 'erebbe', 'eremmo', 'ereste', 'eresti', 'essero', 'iranno', 'irebbe',
+            'iremmo', 'ireste', 'iresti', 'iscano', 'iscono', 'issero',
+            'arono', 'avamo', 'avano', 'avate', 'eremo', 'erete', 'erono', 'evamo', 'evano', 'evate', 'iremo',
+            'irete', 'irono', 'ivamo', 'ivano', 'ivate',
+            'ammo', 'ando', 'asse', 'assi', 'emmo', 'enda', 'ende', 'endi', 'endo', 'erai', 'erei', 'Yamo', 'iamo',
+            'immo', 'irai', 'irei', 'isca', 'isce', 'isci', 'isco',
             'ano', 'are', 'ata', 'ate', 'ati', 'ato', 'ava', 'avi', 'avo', 'erà', 'ere', 'erò', 'ete', 'eva',
-            'evi', 'evo', 'ire', 'ita', 'ite', 'iti', 'ito', 'iva', 'ivi', 'ivo', 'ono', 'uta', 'ute', 'uti', 'uto', 'irò', 'ar', 'ir'))) !== false) {
+            'evi', 'evo', 'irà', 'ire', 'irò', 'ita', 'ite', 'iti', 'ito', 'iva', 'ivi', 'ivo', 'ono', 'uta', 'ute',
+            'uti', 'uto',
+            'ar', 'ir'))) !== false) {
 
             $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
         }
@@ -261,11 +329,8 @@ class Italian extends Stem
      */
     private function step3b()
     {
-        if ($this->searchIfInRv(array('ch')) !== false) {
-            $this->word = preg_replace('#(ch)$#u', 'c', $this->word);
-
-        } elseif ($this->searchIfInRv(array('gh')) !== false) {
-            $this->word = preg_replace('#(gh)$#u', 'g', $this->word);
+        if ($this->searchIfInRv(array('ch', 'gh')) !== false) {
+            $this->word = substr($this->word, 0, -1);
         }
     }
 
