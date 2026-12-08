@@ -41,7 +41,7 @@ adelsmän                      adelsmän
 adelsvapen                    adelsvap
 aderton                       aderton
 adertonde                     adertond
-adertonhundratalet            adertonhundratalet
+adertonhundratalet            adertonhundratal
 adertonskilling               adertonskilling
 adjunkt                       adjunk
 adjunkten                     adjunk
@@ -171,7 +171,7 @@ afstyrkt                      afstyrk
 afstå                         afstå
 afstånd                       afstånd
 afsändt                       afsänd
-aftaget                       aftaget
+aftaget                       aftag
 aftagit                       aftagit
 aftnar                        aftn
 aftnarna                      aftn
@@ -179,7 +179,7 @@ aftnarne                      aftn
 aftog                         aftog
 afton                         afton
 aftonblad                     aftonbl
-aftonbladet                   aftonbladet
+aftonbladet                   aftonblad
 aftonbordet                   aftonbordet
 aftonbön                      aftonbön
 aftonen                       afton
@@ -187,7 +187,7 @@ aftonens                      afton
 aftonfläktar                  aftonfläk
 aftonlampan                   aftonlampan
 aftonlandet                   aftonl
-aftonljuset                   aftonljuset
+aftonljuset                   aftonljus
 aftonmåltid                   aftonmåltid
 aftonmåltiden                 aftonmåltid
 aftonpipan                    aftonpipan
@@ -221,6 +221,7 @@ agera                         ager
 agerande                      ager
 agg                           agg
 aggande                       agg
+aggressivitet                 aggressivitet
 agn                           agn
 agnar                         agn
 agnes                         agn
@@ -269,6 +270,7 @@ albuske                       albusk
 aldng                         aldng
 aldrig                        aldr
 alexander                     alexand
+alfabet                       alfabet
 alfred                        alfred
 alfvar                        alfv
 algeriet                      algeriet
@@ -343,7 +345,7 @@ alltsedan                     alltsedan
 alltså                        alltså
 alltäammans                   alltäamman
 allvar                        allv
-allvaret                      allvaret
+allvaret                      allvar
 allvarlig                     allvar
 allvarliga                    allvar
 allvarligare                  allvar
@@ -372,8 +374,8 @@ alt                           alt
 alta                          alt
 altare                        alt
 altarens                      alt
-altaret                       altaret
-altarets                      altaret
+altaret                       altar
+altarets                      altar
 altarrunden                   altarrund
 altartavla                    altartavl
 altartavlan                   altartavlan
@@ -418,7 +420,7 @@ anbelangar                    anbelang
 anblick                       anblick
 anblicken                     anblick
 anbud                         anbud
-anbudet                       anbudet
+anbudet                       anbud
 anda                          and
 andades                       and
 andakt                        andak
@@ -499,7 +501,7 @@ angelägenhet                  angelägen
 angelägenheten                angelägen
 angelägenheter                angelägen
 angelägenheterna              angelägen
-angeläget                     angeläget
+angeläget                     angeläg
 angelägna                     angelägn
 angelägnare                   angelägn
 angen                         ang
@@ -599,6 +601,8 @@ annorstädes                   annorstäd
 annoterade                    annoter
 anns                          ann
 annu                          annu
+annuitet                      annuitet
+anonymitet                    anonymitet
 anonymt                       anonymt
 anordnande                    anordn
 anordningar                   anordning
@@ -653,7 +657,7 @@ anslå                         anslå
 anspelning                    anspelning
 ansprakslösa                  ansprakslös
 anspråk                       anspråk
-anspråket                     anspråket
+anspråket                     anspråk
 anspråksfulla                 anspråksfull
 anspråkslös                   anspråkslös
 anspråkslösa                  anspråkslös
@@ -687,7 +691,7 @@ anstötligt                    anstöt
 ansvar                        ansv
 ansvara                       ansvar
 ansvarar                      ansvar
-ansvaret                      ansvaret
+ansvaret                      ansvar
 ansvarsfull                   ansvarsfull
 ansätta                       ansät
 ansåg                         ansåg
@@ -706,7 +710,7 @@ antagit                       antagit
 antagligt                     antag
 antagna                       antagn
 antal                         antal
-antalet                       antalet
+antalet                       antal
 antar                         ant
 antastad                      antast
 anteckna                      anteckn
@@ -720,6 +724,7 @@ antidreyfusistisk             antidreyfusistisk
 antik                         antik
 antika                        antik
 antikvariat                   antikvari
+antikvitet                    antikvitet
 antikviteter                  antikvitet
 antingen                      anting
 antisemitism                  antisemitism
@@ -764,7 +769,7 @@ apollinaris                   apollinaris
 apostlarne                    apostl
 apotekare                     apotek
 apotekarens                   apotek
-apoteket                      apoteket
+apoteket                      apotek
 apparanser                    apparans
 apparition                    apparition
 applåd                        applåd
@@ -790,8 +795,8 @@ arbetat                       arbet
 arbete                        arbet
 arbeten                       arbet
 arbeterskor                   arbetersk
-arbetet                       arbetet
-arbetets                      arbetet
+arbetet                       arbet
+arbetets                      arbet
 arbetsam                      arbetsam
 arbetsamhet                   arbetsam
 arbetsamma                    arbetsamm
@@ -849,8 +854,8 @@ arme                          arm
 armen                         arm
 armhågarna                    armhåg
 armod                         armod
-armodet                       armodet
-armodets                      armodet
+armodet                       armod
+armodets                      armod
 armtag                        armtag
 arna                          arn
 arnman                        arnman
@@ -970,6 +975,7 @@ aura                          aur
 auskultant                    auskultant
 australien                    australi
 australneger                  australneg
+autenticitet                  autenticitet
 automat                       autom
 automatiskt                   automatisk
 automobil                     automobil
@@ -1060,7 +1066,7 @@ avlägsnaste                   avlägsn
 avlägsnat                     avlägsn
 avlånga                       avlång
 avlöpa                        avlöp
-avlöste                       avlöst
+avlöste                       avlös
 avlövade                      avlöv
 avmagrat                      avmagr
 avmätt                        avmät
@@ -1081,7 +1087,7 @@ avsikt                        avsik
 avsikten                      avsik
 avskaven                      avskav
 avsked                        avsked
-avskedet                      avskedet
+avskedet                      avsked
 avskedsansökan                avskedsansökan
 avskedsblick                  avskedsblick
 avskedsmåltiden               avskedsmåltid
@@ -1200,8 +1206,8 @@ badden                        badd
 baddräkt                      baddräk
 bade                          bad
 baden                         bad
-badet                         badet
-badhuset                      badhuset
+badet                         bad
+badhuset                      badhus
 badkuren                      badkur
 badning                       badning
 badrum                        badrum
@@ -1319,7 +1325,7 @@ barnavårdsnämnden             barnavårdsnämnd
 barnbarn                      barnbarn
 barnbarnen                    barnbarn
 barnbördshus                  barnbördshus
-barnbördshuset                barnbördshuset
+barnbördshuset                barnbördshus
 barndom                       barndom
 barndomen                     barndom
 barndomens                    barndom
@@ -1335,7 +1341,7 @@ barnets                       barnet
 barneu                        barneu
 barnflicka                    barnflick
 barnhemmet                    barnhemmet
-barnhuset                     barnhuset
+barnhuset                     barnhus
 barnjungfru                   barnjungfru
 barnjungfruns                 barnjungfrun
 barnkammare                   barnkamm
@@ -1349,7 +1355,7 @@ barnmorskan                   barnmorskan
 barnmorskans                  barnmorskan
 barnmorskor                   barnmorsk
 barnpensionat                 barnpension
-barnröst                      barnröst
+barnröst                      barnrös
 barns                         barn
 barnsbörd                     barnsbörd
 barnskaran                    barnskaran
@@ -1386,6 +1392,10 @@ bart                          bart
 basar                         bas
 baserad                       baser
 basilisken                    basilisk
+basröst                       basrös
+basrösten                     basrös
+basröster                     basrös
+basrösterna                   basrös
 bastanta                      bastant
 bastigt                       bast
 bastu                         bastu
@@ -1523,7 +1533,7 @@ befrämja                      befrämj
 befrämjas                     befrämj
 befunnit                      befunnit
 befunno                       befunno
-befälet                       befälet
+befälet                       befäl
 befängd                       befäng
 befängda                      befäng
 befängt                       befäng
@@ -1556,7 +1566,7 @@ begravas                      begrav
 begravda                      begravd
 begraven                      begrav
 begraver                      begrav
-begravet                      begravet
+begravet                      begrav
 begravit                      begravit
 begravna                      begravn
 begravning                    begravning
@@ -1573,7 +1583,7 @@ begripa                       begrip
 begripas                      begrip
 begripe                       begrip
 begriper                      begrip
-begripet                      begripet
+begripet                      begrip
 begripit                      begripit
 begripliga                    begrip
 begripligt                    begrip
@@ -1600,8 +1610,8 @@ begärda                       begärd
 begärde                       begärd
 begärelse                     begär
 begären                       begär
-begäret                       begäret
-begärets                      begäret
+begäret                       begär
+begärets                      begär
 begärlighet                   begär
 begärligt                     begär
 begärt                        begärt
@@ -1622,7 +1632,7 @@ behagade                      behag
 behagar                       behag
 behagas                       behag
 behagat                       behag
-behaget                       behaget
+behaget                       behag
 behagfull                     behagfull
 behaglig                      behag
 behagliga                     behag
@@ -1652,8 +1662,8 @@ behov                         behov
 behova                        behov
 behovde                       behovd
 behoven                       behov
-behovet                       behovet
-behovets                      behovet
+behovet                       behov
+behovets                      behov
 behäftad                      behäft
 behäftade                     behäft
 behäftadt                     behäftad
@@ -1782,7 +1792,7 @@ belägrades                    belägr
 belägrat                      belägr
 belåten                       belåt
 belåtenhet                    belåten
-belåtet                       belåtet
+belåtet                       belåt
 belåtna                       belåtn
 belåtnare                     belåtn
 belåtnaste                    belåtn
@@ -1825,13 +1835,13 @@ benat                         ben
 bene                          ben
 benedia                       benedi
 benen                         ben
-benet                         benet
+benet                         ben
 benkläder                     benkläd
 benne                         benn
 bennes                        benn
 benno                         benno
 benägen                       benäg
-benäget                       benäget
+benäget                       benäg
 benämna                       benämn
 benämnas                      benämn
 benämnde                      benämnd
@@ -1879,7 +1889,7 @@ bergman                       bergman
 bergning                      bergning
 bergshäll                     bergshäll
 bergshällen                   bergshäll
-bergsmanstapet                bergsmanstapet
+bergsmanstapet                bergsmanstap
 bergsprängningen              bergsprängning
 bergsspetsen                  bergsspets
 bergtroll                     bergtroll
@@ -1969,7 +1979,7 @@ beskaffad                     beskaff
 beskaffenhet                  beskaffen
 beskaffenheten                beskaffen
 besked                        besked
-beskedet                      beskedet
+beskedet                      besked
 beskedlig                     besked
 beskedliga                    besked
 beskedlige                    besked
@@ -2005,14 +2015,14 @@ beskäftigt                    beskäft
 beskärd                       beskärd
 beskåda                       beskåd
 beslag                        beslag
-beslaget                      beslaget
+beslaget                      beslag
 beslut                        beslut
 besluta                       beslut
 beslutar                      beslut
 beslutas                      beslut
 beslutat                      beslut
 besluten                      beslut
-beslutet                      beslutet
+beslutet                      beslut
 beslutit                      beslutit
 beslutsam                     beslutsam
 beslutsamhet                  beslutsam
@@ -2037,7 +2047,7 @@ bestridande                   bestrid
 beströ                        beströ
 bestyr                        bestyr
 bestyra                       bestyr
-bestyret                      bestyret
+bestyret                      bestyr
 bestyrkt                      bestyrk
 beställa                      beställ
 beställd                      beställd
@@ -2088,7 +2098,7 @@ besvärande                    besvär
 besvärar                      besvär
 besväras                      besvär
 besvärat                      besvär
-besväret                      besväret
+besväret                      besvär
 besvärjande                   besvärj
 besvärlig                     besvär
 besvärliga                    besvär
@@ -2111,7 +2121,7 @@ besöka                        besök
 besökande                     besök
 besöken                       besök
 besöker                       besök
-besöket                       besöket
+besöket                       besök
 besökt                        besök
 besökta                       besök
 besökte                       besök
@@ -2260,7 +2270,7 @@ bevisar                       bevis
 bevisas                       bevis
 bevisat                       bevis
 bevisen                       bevis
-beviset                       beviset
+beviset                       bevis
 bevista                       bevist
 bevistat                      bevist
 bevittna                      bevittn
@@ -2287,7 +2297,7 @@ bibelspråk                    bibelspråk
 biblar                        bibl
 biblens                       bibl
 bibliotek                     bibliotek
-biblioteket                   biblioteket
+biblioteket                   bibliotek
 biblioteksfontänen            biblioteksfontän
 biblioteksrum                 biblioteksrum
 biblioteksrummet              biblioteksrummet
@@ -2398,7 +2408,7 @@ bitit                         bitit
 biträda                       biträd
 biträde                       biträd
 biträden                      biträd
-biträdet                      biträdet
+biträdet                      biträd
 bitter                        bitt
 bitterhet                     bitter
 bitterheten                   bitter
@@ -2411,7 +2421,7 @@ bittraste                     bittr
 bittring                      bittring
 biått                         biått
 bjelkar                       bjelk
-bjelklaget                    bjelklaget
+bjelklaget                    bjelklag
 bju                           bju
 bjuda                         bjud
 bjudande                      bjud
@@ -2447,7 +2457,7 @@ björn                         björn
 björnars                      björnar
 björnen                       björn
 björns                        björn
-björnspråket                  björnspråket
+björnspråket                  björnspråk
 bl                            bl
 bla                           bla
 black                         black
@@ -2456,7 +2466,7 @@ blacksuddare                  blacksud
 blackt                        black
 blad                          blad
 bladen                        blad
-bladet                        bladet
+bladet                        blad
 bladrika                      bladrik
 bladverket                    bladverket
 blanchs                       blanch
@@ -2550,8 +2560,8 @@ blixtsnabbt                   blixtsnabbt
 blod                          blod
 blodde                        blodd
 bloddroppe                    bloddropp
-blodet                        blodet
-blodets                       blodet
+blodet                        blod
+blodets                       blod
 blodfläckar                   blodfläck
 blodfull                      blodfull
 blodhund                      blodhund
@@ -2575,7 +2585,7 @@ blombukett                    blombuket
 blombuketter                  blombuket
 blomdoft                      blomdoft
 blomfrön                      blomfrön
-blomglaset                    blomglaset
+blomglaset                    blomglas
 blomkrukor                    blomkruk
 blomkrukorna                  blomkruk
 blomlik                       blomlik
@@ -2660,7 +2670,7 @@ blundar                       blund
 blus                          blus
 blusen                        blus
 blusliv                       blusliv
-bluslivet                     bluslivet
+bluslivet                     blusliv
 bly                           bly
 blyertspenna                  blyertspen
 blyg                          blyg
@@ -2770,7 +2780,7 @@ boetten                       boett
 bofast                        bof
 bog                           bog
 bogen                         bog
-bohaget                       bohaget
+bohaget                       bohag
 bohuslänningen                bohuslänning
 bohusläns                     bohuslän
 bohuslänska                   bohuslänsk
@@ -2787,7 +2797,7 @@ bokhyllor                     bokhyll
 bokhyllorna                   bokhyll
 bokna                         bokn
 bokskåp                       bokskåp
-bokskåpet                     bokskåpet
+bokskåpet                     bokskåp
 bokstaf                       bokstaf
 bokstafven                    bokstafv
 bokstav                       bokstav
@@ -2852,7 +2862,7 @@ bondhustru                    bondhustru
 bondkvinnas                   bondkvin
 bondkvinnor                   bondkvin
 bondkärran                    bondkärran
-bonemotet                     bonemotet
+bonemotet                     bonemot
 bonhomie                      bonhomi
 boning                        boning
 boningar                      boning
@@ -3036,8 +3046,8 @@ brett                         brett
 brev                          brev
 brevbärarinnans               brevbärarinnan
 breven                        brev
-brevet                        brevet
-brevets                       brevet
+brevet                        brev
+brevets                       brev
 brevid                        brevid
 brevlådan                     brevlådan
 bricka                        brick
@@ -3082,7 +3092,7 @@ broderliga                    broder
 brodern                       brod
 broderns                      brod
 broderskap                    broderskap
-brodet                        brodet
+brodet                        brod
 brokad                        brok
 brokig                        brok
 brokiga                       brok
@@ -3129,7 +3139,7 @@ brudgums                      brudgum
 brudklädningen                brudklädning
 brudklänningen                brudklänning
 brudpallen                    brudpall
-brudparet                     brudparet
+brudparet                     brudpar
 brudskaran                    brudskaran
 brudskruden                   brudskrud
 brudslöja                     brudslöj
@@ -3141,7 +3151,7 @@ brukar                        bruk
 brukas                        bruk
 brukat                        bruk
 brukbar                       brukb
-bruket                        bruket
+bruket                        bruk
 brukliga                      bruk
 brukspatron                   brukspatron
 brum                          brum
@@ -3186,7 +3196,7 @@ brustna                       brustn
 brusto                        brusto
 brutala                       brutal
 bruten                        brut
-brutet                        brutet
+brutet                        brut
 brutit                        brutit
 brutna                        brutn
 bry                           bry
@@ -3216,9 +3226,9 @@ brädd                         brädd
 brädden                       brädd
 bräder                        bräd
 bräderna                      bräd
-brädet                        brädet
+brädet                        bräd
 brädgårdar                    brädgård
-brädspelet                    brädspelet
+brädspelet                    brädspel
 brädspelsbordet               brädspelsbordet
 bräkte                        bräkt
 bränd                         bränd
@@ -3237,8 +3247,8 @@ bränningens                   bränning
 brännpunkt                    brännpunk
 brännskadan                   brännskadan
 brännvin                      brännvin
-brännvinet                    brännvinet
-brännvinets                   brännvinet
+brännvinet                    brännvin
+brännvinets                   brännvin
 brännvinsglas                 brännvinsgl
 bränt                         bränt
 bränvin                       bränvin
@@ -3248,7 +3258,7 @@ brätten                       brätt
 brättet                       brättet
 bråckband                     bråckband
 bråddjup                      bråddjup
-bråddjupet                    bråddjupet
+bråddjupet                    bråddjup
 brådska                       brådsk
 brådskan                      brådskan
 brådskande                    brådsk
@@ -3265,7 +3275,7 @@ bråkdel                       bråkdel
 bråkiga                       bråk
 brånar                        brån
 bråte                         bråt
-bråtet                        bråtet
+bråtet                        bråt
 bråtl                         bråtl
 brått                         brått
 bråttom                       bråttom
@@ -3276,12 +3286,12 @@ brödbitar                     brödbit
 bröder                        bröd
 bröderna                      bröd
 brödernas                     bröd
-brödet                        brödet
+brödet                        bröd
 brödkaka                      brödkak
 brödstycke                    brödstyck
 brödutdelningen               brödutdelning
 bröllop                       bröllop
-bröllopet                     bröllopet
+bröllopet                     bröllop
 bröllops                      bröllop
 bröllopsdagen                 bröllopsdag
 bröllopsgästerna              bröllopsgäst
@@ -3298,7 +3308,7 @@ bröstet                       bröstet
 bröstfickan                   bröstfickan
 bröstfickans                  bröstfickan
 bröstförkläde                 bröstförkläd
-bröstkråset                   bröstkråset
+bröstkråset                   bröstkrås
 bröstvärk                     bröstvärk
 bröt                          bröt
 bröto                         bröto
@@ -3312,7 +3322,7 @@ buch                          buch
 bucklade                      buckl
 bucklorna                     buckl
 bud                           bud
-budet                         budet
+budet                         bud
 budorden                      budord
 budordet                      budordet
 buds                          bud
@@ -3389,7 +3399,7 @@ butikernas                    butik
 butiksfönster                 butiksfönst
 buttert                       buttert
 buttra                        buttr
-buvudet                       buvudet
+buvudet                       buvud
 by                            by
 byar                          byar
 byffen                        byff
@@ -3426,7 +3436,7 @@ byrånyckel                    byrånyckel
 bysättning                    bysättning
 byta                          byt
 byte                          byt
-bytet                         bytet
+bytet                         byt
 byting                        byting
 bytt                          bytt
 bytte                         bytt
@@ -3500,7 +3510,7 @@ båglampa                      båglamp
 bågna                         bågn
 bål                           bål
 båld                          båld
-bålet                         bålet
+bålet                         bål
 bålrika                       bålrik
 bålstor                       bålst
 bånglade                      bångl
@@ -3516,7 +3526,7 @@ båtarnas                      båt
 båtarne                       båt
 båten                         båt
 båtens                        båt
-båthuset                      båthuset
+båthuset                      båthus
 båtkarl                       båtkarl
 båtslöjtnanten                båtslöjtnant
 böcker                        böck
@@ -3635,7 +3645,7 @@ chasseur                      chasseur
 chelone                       chelon
 chevalereska                  chevaleresk
 chevelyr                      chevelyr
-cheviotstyget                 cheviotstyget
+cheviotstyget                 cheviotstyg
 chic                          chic
 chicago                       chicago
 chiffer                       chiff
@@ -3728,8 +3738,8 @@ dagarne                       dag
 dagars                        dagar
 dagas                         dag
 dagblad                       dagbl
-dagbladet                     dagbladet
-dagbladskontoret              dagbladskontoret
+dagbladet                     dagblad
+dagbladskontoret              dagbladskontor
 dagbok                        dagbok
 dagboken                      dagbok
 dagboksblad                   dagboksbl
@@ -3754,7 +3764,7 @@ dagningen                     dagning
 dags                          dag
 dagsarbete                    dagsarbet
 dagsljus                      dagsljus
-dagsljuset                    dagsljuset
+dagsljuset                    dagsljus
 dagslång                      dagslång
 dagslånga                     dagslång
 dagsresa                      dagsres
@@ -3776,7 +3786,7 @@ dalmålning                    dalmålning
 dalstedt                      dalsted
 dam                           dam
 damast                        dam
-damastöverdraget              damastöverdraget
+damastöverdraget              damastöverdrag
 dame                          dam
 damen                         dam
 damens                        dam
@@ -3845,7 +3855,7 @@ dct                           dct
 dcu                           dcu
 de                            de
 debatt                        debat
-debet                         debet
+debet                         deb
 december                      decemb
 decembermörker                decembermörk
 decemberstormen               decemberstorm
@@ -3854,7 +3864,7 @@ definitivt                    definitivt
 defunts                       defunt
 deg                           deg
 degen                         deg
-degkaret                      degkaret
+degkaret                      degkar
 dejelig                       deje
 dekadans                      dekadan
 deklameras                    deklamer
@@ -3913,6 +3923,7 @@ dens                          den
 densamma                      densamm
 densamme                      densamm
 denscöconens                  denscöcon
+densitet                      densitet
 departemanget                 departemanget
 departement                   departement
 deporterad                    deporter
@@ -3989,7 +4000,7 @@ digt                          digt
 dikanten                      dikant
 diken                         dik
 dikens                        dik
-diket                         diket
+diket                         dik
 dikt                          dikt
 diktare                       dikt
 diktarefeber                  diktarefeb
@@ -4067,7 +4078,7 @@ djupare                       djup
 djupast                       djup
 djupaste                      djup
 djupblå                       djupblå
-djupet                        djupet
+djupet                        djup
 djupsinnigaste                djupsinn
 djupsinnighet                 djupsinn
 djupsinnigt                   djupsinn
@@ -4076,8 +4087,8 @@ djur                          djur
 djuransiktet                  djuransiktet
 djurbilder                    djurbild
 djuren                        djur
-djuret                        djuret
-djurets                       djuret
+djuret                        djur
+djurets                       djur
 djurgård                      djurgård
 djurgården                    djurgård
 djurgårds                     djurgård
@@ -4099,7 +4110,7 @@ djävulskvinna                 djävulskvin
 dli                           dli
 dll                           dll
 dln                           dln
-dlodet                        dlodet
+dlodet                        dlod
 docent                        docent
 dock                          dock
 docka                         dock
@@ -4167,7 +4178,7 @@ domsagan                      domsagan
 domsagor                      domsag
 don                           don
 dopattest                     dopattest
-dopet                         dopet
+dopet                         dop
 dopp                          dopp
 doppa                         dopp
 doppade                       dopp
@@ -4200,7 +4211,7 @@ dragande                      drag
 dragas                        drag
 dragen                        drag
 drager                        drag
-draget                        draget
+draget                        drag
 dragg                         dragg
 draggen                       dragg
 dragit                        dragit
@@ -4440,7 +4451,7 @@ duva                          duv
 duvan                         duvan
 duvas                         duv
 duvor                         duv
-duvoröst                      duvoröst
+duvoröst                      duvorös
 duvovingar                    duvoving
 duvoögon                      duvoögon
 duvunge                       duvung
@@ -4569,7 +4580,7 @@ dånade                        dån
 dånande                       dån
 dånar                         dån
 dånat                         dån
-dånet                         dånet
+dånet                         dån
 dåningen                      dåning
 dår                           dår
 dåra                          dår
@@ -4657,10 +4668,10 @@ dörrarna                      dörr
 dörrcn                        dörrcn
 dörrell                       dörrell
 dörren                        dörr
-dörrlaset                     dörrlaset
+dörrlaset                     dörrlas
 dörrskyltarna                 dörrskylt
 dörrspringa                   dörrspring
-dörrvredet                    dörrvredet
+dörrvredet                    dörrvred
 dött                          dött
 döttrar                       döttr
 döttrarna                     döttr
@@ -4821,7 +4832,7 @@ ekbord                        ekbord
 ekered                        ekered
 ekhult                        ekhult
 ekhults                       ekhult
-ekipaget                      ekipaget
+ekipaget                      ekipag
 eklatant                      eklatant
 eklund                        eklund
 eklunds                       eklund
@@ -4862,7 +4873,7 @@ eldrosen                      eldros
 eldröd                        eldröd
 eldrött                       eldröt
 eldsken                       eldsk
-eldskenets                    eldskenet
+eldskenets                    eldsken
 eldstrimma                    eldstrimm
 eldsvåda                      eldsvåd
 eldtunga                      eldtung
@@ -4873,6 +4884,7 @@ elegant                       elegant
 eleganta                      elegant
 eleganten                     elegant
 eleganter                     elegant
+elektricitet                  elektricitet
 elektrisk                     elektrisk
 elektriska                    elektrisk
 elektriskt                    elektrisk
@@ -5014,7 +5026,7 @@ entonig                       enton
 entoniga                      enton
 entonigt                      enton
 enträgen                      enträg
-enträget                      enträget
+enträget                      enträg
 enträgna                      enträgn
 enträgnaste                   enträgn
 enträgne                      enträgn
@@ -5039,6 +5051,7 @@ epileptisk                    epileptisk
 episod                        episod
 episoder                      episod
 epistlar                      epistl
+epitet                        epitet
 epok                          epok
 epokgörande                   epokgör
 epåletter                     epålet
@@ -5059,7 +5072,7 @@ erfarenhet                    erfaren
 erfarenheten                  erfaren
 erfarenheter                  erfaren
 erfares                       erfar
-erfaret                       erfaret
+erfaret                       erfar
 erfarit                       erfarit
 erfarna                       erf
 erfarne                       erf
@@ -5283,7 +5296,7 @@ familjelifvet                 familjelifvet
 familjen                      familj
 familjens                     familj
 familjer                      familj
-familjeträdet                 familjeträdet
+familjeträdet                 familjeträd
 familjs                       familj
 familjtafla                   familjtafl
 faml                          faml
@@ -5299,8 +5312,8 @@ famnades                      famn
 famnar                        famn
 famnen                        famn
 famntag                       famntag
-famntaget                     famntaget
-famntagets                    famntaget
+famntaget                     famntag
+famntagets                    famntag
 famntags                      famntag
 fan                           fan
 fana                          fan
@@ -5362,8 +5375,8 @@ fart                          fart
 farten                        fart
 fartyg                        fartyg
 fartygen                      fartyg
-fartyget                      fartyget
-fartygets                     fartyget
+fartyget                      fartyg
+fartygets                     fartyg
 fartygs                       fartyg
 farvatten                     farvat
 farväl                        farväl
@@ -5382,7 +5395,7 @@ fassor                        fass
 fast                          fast
 fasta                         fast
 fastad                        fast
-fastaget                      fastaget
+fastaget                      fastag
 fastan                        fastan
 fastare                       fast
 fastbunden                    fastbund
@@ -5411,7 +5424,7 @@ fastän                        fastän
 fastån                        fastån
 fat                           fat
 fatalt                        fatalt
-fatet                         fatet
+fatet                         fat
 fatt                          fatt
 fatta                         fatt
 fattadc                       fattadc
@@ -5475,7 +5488,7 @@ felaktiga                     felakt
 felande                       fel
 felas                         fel
 felat                         fel
-felet                         felet
+felet                         fel
 felfri                        felfri
 felix                         felix
 felmodellerad                 felmodeller
@@ -5490,7 +5503,7 @@ femte                         femt
 femtio                        femtio
 femtiosex                     femtiosex
 femtiosju                     femtiosju
-femtiotalet                   femtiotalet
+femtiotalet                   femtiotal
 femtioåtta                    femtioåt
 femton                        femton
 femtonde                      femtond
@@ -5531,6 +5544,9 @@ fi                            fi
 fiaddra                       fiaddr
 fiat                          fiat
 fibrer                        fibr
+fibrös                        fibrös
+fibrösa                       fibrös
+fibröst                       fibrös
 fichn                         fichn
 ficj                          ficj
 fick                          fick
@@ -5656,11 +5672,11 @@ fiskat                        fisk
 fiske                         fisk
 fisken                        fisk
 fisket                        fisket
-fiskfatet                     fiskfatet
+fiskfatet                     fiskfat
 fiskläge                      fiskläg
 fisklägen                     fiskläg
-fiskläget                     fiskläget
-fisklägets                    fiskläget
+fiskläget                     fiskläg
+fisklägets                    fiskläg
 fisknoten                     fisknot
 fiskrarne                     fiskr
 fiskredskap                   fiskredskap
@@ -5751,6 +5767,7 @@ fler                          fler
 flera                         fler
 flesta                        flest
 flestas                       flest
+flexibilitet                  flexibilitet
 fli                           fli
 flicka                        flick
 flickaktig                    flickakt
@@ -5760,7 +5777,7 @@ flickans                      flickan
 flickas                       flick
 flickbarn                     flickbarn
 flickben                      flickb
-flickbröst                    flickbröst
+flickbröst                    flickbrös
 flickdrömmerierna             flickdrömmeri
 flickförtjusningen            flickförtjusning
 flickhufvud                   flickhufvud
@@ -5773,7 +5790,7 @@ flickor                       flick
 flickorna                     flick
 flickornas                    flick
 flickors                      flickor
-flickröster                   flickröst
+flickröster                   flickrös
 flickskolan                   flickskolan
 flicksnärtor                  flicksnärt
 flicktiden                    flicktid
@@ -5813,8 +5830,8 @@ floras                        flor
 floreal                       floreal
 florentinarnas                florentin
 florerar                      florer
-floret                        floret
-florets                       floret
+floret                        flor
+florets                       flor
 florsdraperier                florsdraperi
 florstunn                     florstun
 flossa                        floss
@@ -5909,7 +5926,7 @@ flödade                       flöd
 flödande                      flöd
 flödar                        flöd
 flöden                        flöd
-flödet                        flödet
+flödet                        flöd
 flög                          flög
 flögo                         flögo
 flöjel                        flöjel
@@ -5935,11 +5952,11 @@ fnöske                        fnösk
 foajen                        foaj
 focken                        fock
 fockmasten                    fockmast
-fockskotet                    fockskotet
+fockskotet                    fockskot
 fodcr                         fodcr
 foderverket                   foderverket
 fodral                        fodral
-fodralet                      fodralet
+fodralet                      fodral
 fodringsägaren                fodringsäg
 foga                          fog
 fogade                        fog
@@ -5965,7 +5982,7 @@ folket                        folket
 folkets                       folket
 folkhop                       folkhop
 folkliv                       folkliv
-folklivet                     folklivet
+folklivet                     folkliv
 folkmelodi                    folkmelodi
 folks                         folk
 folksamlingar                 folksamling
@@ -6027,7 +6044,7 @@ formlighet                    form
 formligt                      form
 formlösa                      formlös
 formulera                     formuler
-formuläret                    formuläret
+formuläret                    formulär
 formåga                       formåg
 forn                          forn
 forna                         forn
@@ -6435,7 +6452,7 @@ frukost                       frukost
 frukostbordet                 frukostbordet
 frukosten                     frukost
 frukostera                    frukoster
-frukostlovet                  frukostlovet
+frukostlovet                  frukostlov
 frukostrast                   frukostr
 frukt                         frukt
 frukta                        frukt
@@ -6468,13 +6485,13 @@ fruntimmershattarna           fruntimmershat
 fruntimmershistorier          fruntimmershistori
 fruntimmerskappa              fruntimmerskapp
 fruntimmerskjortel            fruntimmerskjortel
-fruntimmersröst               fruntimmersröst
+fruntimmersröst               fruntimmersrös
 fruntimren                    fruntimr
 fruntimrens                   fruntimr
 fruntimret                    fruntimret
 frus                          frus
 frusen                        frus
-fruset                        fruset
+fruset                        frus
 frusit                        frusit
 frusna                        frusn
 frustade                      frust
@@ -6594,7 +6611,7 @@ fröknarnas                    frökn
 fröknarnn                     fröknarn
 fröknarno                     fröknarno
 fröknartl                     fröknartl
-frömjölet                     frömjölet
+frömjölet                     frömjöl
 frön                          frön
 fröna                         frön
 frös                          frös
@@ -6641,7 +6658,7 @@ fullkomnade                   fullkomn
 fullmånens                    fullmån
 fullsatt                      fullsat
 fullsatta                     fullsat
-fullskrivet                   fullskrivet
+fullskrivet                   fullskriv
 fullständig                   fullständ
 fullständigt                  fullständ
 fullt                         fullt
@@ -6886,7 +6903,7 @@ fåra                          får
 fåraktigt                     fårakt
 fårbog                        fårbog
 fåren                         får
-fåret                         fåret
+fåret                         får
 fårskallen                    fårskall
 fått                          fått
 fö                            fö
@@ -6941,8 +6958,8 @@ fömuftiga                     fömuft
 fön                           fön
 fönster                       fönst
 fönsterblecket                fönsterblecket
-fönsterbrädet                 fönsterbrädet
-fönsterglaset                 fönsterglaset
+fönsterbrädet                 fönsterbräd
+fönsterglaset                 fönsterglas
 fönsterglugg                  fönsterglugg
 fönsterkarm                   fönsterkarm
 fönsterkarmen                 fönsterkarm
@@ -6993,7 +7010,7 @@ förargat                      förarg
 förargelse                    förarg
 förarglige                    förarg
 förargligt                    förarg
-förarsätet                    förarsätet
+förarsätet                    förarsät
 föras                         för
 förb                          förb
 förbanna                      förban
@@ -7046,7 +7063,7 @@ förbittras                    förbittr
 förbittring                   förbittring
 förbjude                      förbjud
 förbjuder                     förbjud
-förbjudet                     förbjudet
+förbjudet                     förbjud
 förbjudit                     förbjudit
 förbjudna                     förbjudn
 förbjöd                       förbjöd
@@ -7144,7 +7161,7 @@ förebud                       förebud
 förebygga                     förebygg
 föredrag                      föredrag
 föredrager                    föredrag
-föredraget                    föredraget
+föredraget                    föredrag
 föredragshållare              föredragshåll
 föredrog                      föredrog
 föredöme                      föredöm
@@ -7179,7 +7196,7 @@ föreläsningar                 föreläsning
 föreläsningssalarna           föreläsningssal
 föremål                       föremål
 föremålen                     föremål
-föremålet                     föremålet
+föremålet                     föremål
 fören                         för
 förena                        fören
 förenad                       fören
@@ -7232,7 +7249,7 @@ företag                       företag
 företaga                      företag
 företagas                     företag
 företager                     företag
-företaget                     företaget
+företaget                     företag
 företagit                     företagit
 företagsam                    företagsam
 förete                        föret
@@ -7245,7 +7262,7 @@ företrädare                   företräd
 företräde                     företräd
 företräden                    företräd
 företrädesvis                 företrädesvis
-företrädet                    företrädet
+företrädet                    företräd
 förevändning                  förevändning
 förevändningar                förevändning
 förevändningen                förevändning
@@ -7266,7 +7283,7 @@ författat                     förfat
 författats                    författat
 förfelade                     förfel
 förfinade                     förfin
-förfluget                     förfluget
+förfluget                     förflug
 förfluten                     förflut
 förflutit                     förflutit
 förflutna                     förflutn
@@ -7392,7 +7409,7 @@ förhöjning                    förhöjning
 förhöll                       förhöll
 förhör                        förhör
 förhöra                       förhör
-förhöret                      förhöret
+förhöret                      förhör
 förifra                       förifr
 förintas                      förint
 förirrade                     förirr
@@ -7420,7 +7437,7 @@ förklingar                    förkling
 förklädde                     förkläd
 förkläde                      förkläd
 förkläden                     förkläd
-förklädet                     förklädet
+förklädet                     förkläd
 förklädnad                    förklädn
 förknappningar                förknappning
 förknippade                   förknipp
@@ -7493,11 +7510,11 @@ förlova                       förlov
 förlovad                      förlov
 förlovade                     förlov
 förlovat                      förlov
-förlovingskalaset             förlovingskalaset
+förlovingskalaset             förlovingskalas
 förlovning                    förlovning
 förlovningar                  förlovning
 förlovningen                  förlovning
-förlovningskalaset            förlovningskalaset
+förlovningskalaset            förlovningskalas
 förlovningskyssen             förlovningskyss
 förlovningsring               förlovningsring
 förlust                       förlust
@@ -7507,7 +7524,7 @@ förlustelseställen            förlustelseställ
 förlusten                     förlust
 förlägen                      förläg
 förlägenhet                   förlägen
-förläget                      förläget
+förläget                      förläg
 förläggare                    förlägg
 förlägna                      förlägn
 förlänga                      förläng
@@ -7529,7 +7546,7 @@ förlösande                    förlös
 förlöstes                     förlös
 förmadde                      förmad
 förmak                        förmak
-förmaket                      förmaket
+förmaket                      förmak
 förman                        förman
 förmana                       förman
 förmanade                     förman
@@ -7566,7 +7583,7 @@ förmän                        förmän
 förmärka                      förmärk
 förmärkte                     förmärk
 förmärs                       förmär
-förmätet                      förmätet
+förmätet                      förmät
 förmätliga                    förmät
 förmå                         förmå
 förmådde                      förmåd
@@ -7766,8 +7783,8 @@ förskönandet                  förskön
 försköningar                  försköning
 försköte                      försköt
 förslag                       förslag
-förslaget                     förslaget
-förslagets                    förslaget
+förslaget                     förslag
+förslagets                    förslag
 förslappade                   förslapp
 förslog                       förslog
 förslår                       förslår
@@ -7797,7 +7814,7 @@ försonligt                    förson
 försorg                       försorg
 försover                      försov
 förspeglingen                 förspegling
-förspelet                     förspelet
+förspelet                     förspel
 förspildt                     förspild
 förspilla                     förspill
 förspilld                     förspilld
@@ -7845,7 +7862,7 @@ förstugudörren                förstugudörr
 förstuguqvistarne             förstuguqvist
 förstuguqvisten               förstuguqvist
 förstulen                     förstul
-förstulet                     förstulet
+förstulet                     förstul
 förstulna                     förstuln
 förstummad                    förstumm
 förstummades                  förstumm
@@ -7928,7 +7945,7 @@ försåtligt                    försåt
 försök                        försök
 försöka                       försök
 försöker                      försök
-försöket                      försöket
+försöket                      försök
 försökt                       försök
 försökte                      försök
 försörjningsinrättningar      försörjningsinrättning
@@ -7940,7 +7957,7 @@ förtal                        förtal
 förtala                       förtal
 förteg                        förteg
 förtegat                      förteg
-förteget                      förteget
+förteget                      förteg
 förtid                        förtid
 förtiga                       fört
 förtigas                      fört
@@ -8015,11 +8032,11 @@ förträffliga                  förträff
 förträffligaste               förträff
 förträfflige                  förträff
 förträffligt                  förträff
-förtrösta                     förtröst
+förtrösta                     förtrös
 förtröstan                    förtröstan
-förtröstande                  förtröst
+förtröstande                  förtrös
 förtröstansfullt              förtröstansfull
-förtröstar                    förtröst
+förtröstar                    förtrös
 förtröt                       förtröt
 förts                         fört
 förtunnades                   förtun
@@ -8108,7 +8125,7 @@ förvisso                      förvisso
 förvreds                      förvred
 förvrida                      förvrid
 förvriden                     förvrid
-förvridet                     förvridet
+förvridet                     förvrid
 förvridna                     förvridn
 förvrängd                     förvräng
 förvägna                      förvägn
@@ -8181,6 +8198,9 @@ förökat                       förök
 förökning                     förökning
 förövas                       föröv
 fösa                          fös
+föst                          föst
+föste                         föst
+föstes                        föst
 fött                          fött
 föttcrna                      föttcrn
 fötter                        fött
@@ -8218,7 +8238,7 @@ galeasen                      galeas
 galen                         gal
 galenskap                     galenskap
 galenskaper                   galenskap
-galet                         galet
+galet                         gal
 galgen                        galg
 galjonsbilder                 galjonsbild
 gall                          gall
@@ -8270,7 +8290,7 @@ gapa                          gap
 gapade                        gap
 gapande                       gap
 gapar                         gap
-gapet                         gapet
+gapet                         gap
 gapskratt                     gapskrat
 gapskratta                    gapskrat
 gapskrattar                   gapskrat
@@ -8286,7 +8306,7 @@ gardiner                      gardin
 gardinerna                    gardin
 gardinstyger                  gardinstyg
 gardintyg                     gardintyg
-gardintyget                   gardintyget
+gardintyget                   gardintyg
 gards                         gard
 gardsplanen                   gardsplan
 garibaldi                     garibaldi
@@ -8333,7 +8353,7 @@ gavs                          gav
 gcstalt                       gcstalt
 gcting                        gcting
 ge                            ge
-gebitet                       gebitet
+gebitet                       gebit
 gedigen                       ged
 gedigna                       gedign
 gehör                         gehör
@@ -8370,6 +8390,12 @@ generat                       gener
 generation                    generation
 generationer                  generation
 generations                   generation
+generositet                   generositet
+generös                       generös
+generösa                      generös
+generösare                    generös
+generöse                      generös
+generöst                      generös
 gengäld                       gengäld
 geni                          geni
 genier                        geni
@@ -8457,7 +8483,7 @@ geting                        geting
 getsemane                     getseman
 gett                          gett
 gevär                         gevär
-geväret                       geväret
+geväret                       gevär
 gevärskolfven                 gevärskolfv
 gick                          gick
 gif                           gif
@@ -8473,10 +8499,10 @@ giftbägare                    giftbäg
 gifte                         gift
 gifter                        gift
 giftermål                     giftermål
-giftermålet                   giftermålet
+giftermålet                   giftermål
 giftermålsanbud               giftermålsanbud
 giftermålsanmälan             giftermålsanmälan
-giftermålsförslaget           giftermålsförslaget
+giftermålsförslaget           giftermålsförslag
 giftermålsförsök              giftermålsförsök
 giftermålsplaner              giftermålsplan
 giftermålsspekulation         giftermålsspekulation
@@ -8541,7 +8567,7 @@ givande                       giv
 givas                         giv
 give                          giv
 given                         giv
-givet                         givet
+givet                         giv
 givit                         givit
 givmilda                      givmild
 givmildare                    givmild
@@ -8571,6 +8597,10 @@ gladja                        gladj
 gladlynt                      gladlynt
 gladt                         gladt
 glam                          glam
+glamorös                      glamorös
+glamorösa                     glamorös
+glamorösare                   glamorös
+glamoröst                     glamorös
 glan                          glan
 glans                         glan
 glansen                       glans
@@ -8585,8 +8615,8 @@ glasburk                      glasburk
 glasdisken                    glasdisk
 glasdörren                    glasdörr
 glasen                        glas
-glaset                        glaset
-glasets                       glaset
+glaset                        glas
+glasets                       glas
 glasigt                       glas
 glasklara                     glasklar
 glaskupa                      glaskup
@@ -8756,7 +8786,7 @@ godt                          godt
 godta                         godt
 godtgjorde                    godtgjord
 godtycke                      godtyck
-goivet                        goivet
+goivet                        goiv
 gol                           gol
 golf                          golf
 golfvet                       golfvet
@@ -8837,7 +8867,7 @@ grannlåtsdocka                grannlåtsdock
 grannlåtsrummen               grannlåtsrumm
 grannqvinna                   grannqvin
 grannskap                     grannskap
-grannskapet                   grannskapet
+grannskapet                   grannskap
 grannstränderna               grannstränd
 grannstugan                   grannstugan
 grannt                        grannt
@@ -8864,6 +8894,7 @@ gravar                        grav
 gravarna                      grav
 graven                        grav
 gravera                       graver
+graviditet                    graviditet
 gravlika                      gravlik
 gravstenar                    gravsten
 gravstenarna                  gravsten
@@ -8988,7 +9019,7 @@ gruppen                       grupp
 grupper                       grupp
 grupperade                    grupper
 grus                          grus
-gruset                        gruset
+gruset                        grus
 gruvade                       gruv
 gruvlig                       gruv
 gruvligt                      gruv
@@ -9041,7 +9072,7 @@ gräs                          gräs
 gräsbevuxen                   gräsbevux
 gräsbevuxna                   gräsbevuxn
 gräsbänkar                    gräsbänk
-gräset                        gräset
+gräset                        gräs
 gräsliga                      gräs
 gräsligaste                   gräs
 gräsligt                      gräs
@@ -9068,7 +9099,7 @@ grådaskiga                    grådask
 grågröna                      grågrön
 gråhet                        gråhet
 gråkappeexcellensen           gråkappeexcellens
-gråkulet                      gråkulet
+gråkulet                      gråkul
 grånade                       grån
 grånande                      grån
 grånat                        grån
@@ -9092,7 +9123,7 @@ gröfsta                       gröfst
 grön                          grön
 gröna                         grön
 grönaktiga                    grönakt
-gröngräset                    gröngräset
+gröngräset                    gröngräs
 grönmålad                     grönmål
 grönmålade                    grönmål
 grönska                       grönsk
@@ -9209,6 +9240,7 @@ gummiring                     gummiring
 gummor                        gumm
 gummorna                      gumm
 gummors                       gummor
+gumröst                       gumrös
 gung                          gung
 gunga                         gung
 gungade                       gung
@@ -9324,7 +9356,7 @@ gånger                        gång
 gångerna                      gång
 gångmattan                    gångmattan
 gångna                        gångn
-gångspelet                    gångspelet
+gångspelet                    gångspel
 gångstig                      gångst
 går                           går
 gård                          gård
@@ -9517,7 +9549,7 @@ halvkvävd                     halvkvävd
 halvkvävda                    halvkvävd
 halvliggande                  halvligg
 halvläkta                     halvläk
-halvmedvetet                  halvmedvetet
+halvmedvetet                  halvmedvet
 halvmörkret                   halvmörkret
 halvrökt                      halvrök
 halvskymd                     halvskymd
@@ -9572,7 +9604,7 @@ handens                       hand
 hander                        hand
 handfallen                    handfall
 handfaten                     handfat
-handfatet                     handfatet
+handfatet                     handfat
 handflatan                    handflatan
 handfull                      handfull
 handhafva                     handhafv
@@ -9603,7 +9635,7 @@ handske                       handsk
 handsken                      handsk
 handslag                      handslag
 handstil                      handstil
-handtaget                     handtaget
+handtaget                     handtag
 handteckning                  handteckning
 handteckningen                handteckning
 handtera                      handter
@@ -9633,7 +9665,7 @@ hards                         hard
 hare                          har
 harem                         harem
 haremsdam                     haremsdam
-haret                         haret
+haret                         har
 harig                         har
 harklade                      harkl
 harkrank                      harkrank
@@ -9675,7 +9707,7 @@ hatade                        hat
 hatande                       hat
 hatar                         hat
 hatat                         hat
-hatet                         hatet
+hatet                         hat
 hatfulla                      hatfull
 hatska                        hatsk
 hatt                          hatt
@@ -9689,12 +9721,12 @@ hau                           hau
 hav                           hav
 hava                          hav
 havande                       hav
-havannamagasinet              havannamagasinet
+havannamagasinet              havannamagasin
 have                          hav
 haven                         hav
 haver                         hav
-havet                         havet
-havets                        havet
+havet                         hav
+havets                        hav
 havrebröd                     havrebröd
 havs                          hav
 havsbottnen                   havsbottn
@@ -9799,8 +9831,8 @@ helt                          helt
 helv                          helv
 helvete                       helvet
 helvetes                      helvet
-helvetet                      helvetet
-helvetets                     helvetet
+helvetet                      helvet
+helvetets                     helvet
 helvetiska                    helvetisk
 helvetiskt                    helvetisk
 hem                           hem
@@ -9944,15 +9976,15 @@ herrgårdsbyggnaden            herrgårdsbyggnad
 herrgårdsdamerna              herrgårdsdam
 herrgårdsekipage              herrgårdsekipag
 herrgårdsfröken               herrgårdsfrök
-herrgårdsköket                herrgårdsköket
+herrgårdsköket                herrgårdskök
 herrgårdsliv                  herrgårdsliv
 herrgårdsrum                  herrgårdsrum
 herrinnan                     herrinnan
 herrn                         herrn
 herrskap                      herrskap
 herrskapers                   herrskaper
-herrskapet                    herrskapet
-herrskapets                   herrskapet
+herrskapet                    herrskap
+herrskapets                   herrskap
 herrskaps                     herrskap
 herrskapsfolkets              herrskapsfolket
 herrskapsklassen              herrskapsklass
@@ -10007,8 +10039,8 @@ himmel                        himmel
 himmelen                      himmel
 himmelens                     himmel
 himmeln                       himmeln
-himmelriket                   himmelriket
-himmelrikets                  himmelriket
+himmelriket                   himmelrik
+himmelrikets                  himmelrik
 himmels                       himmel
 himmelska                     himmelsk
 himmelskas                    himmelsk
@@ -10104,8 +10136,8 @@ hjord                         hjord
 hjortronplan                  hjortronplan
 hjul                          hjul
 hjulens                       hjul
-hjulet                        hjulet
-hjulets                       hjulet
+hjulet                        hjul
+hjulets                       hjul
 hjulspårens                   hjulspår
 hjälp                         hjälp
 hjälpa                        hjälp
@@ -10153,7 +10185,7 @@ hjärtenära                    hjärtenär
 hjärterknekt                  hjärterknek
 hjärterötter                  hjärteröt
 hjärtesorg                    hjärtesorg
-hjärtfelet                    hjärtfelet
+hjärtfelet                    hjärtfel
 hjärtförlamning               hjärtförlamning
 hjärtklappning                hjärtklappning
 hjärtklappningen              hjärtklappning
@@ -10233,7 +10265,7 @@ hopfällda                     hopfälld
 hopgyttrade                   hopgyttr
 hopklämde                     hopklämd
 hopknipen                     hopknip
-hopknipet                     hopknipet
+hopknipet                     hopknip
 hopknipna                     hopknipn
 hopknycklade                  hopknyckl
 hopknäppte                    hopknäppt
@@ -10328,7 +10360,7 @@ hudsjukdomar                  hudsjukdom
 hufvu                         hufvu
 hufvud                        hufvud
 hufvuden                      hufvud
-hufvudet                      hufvudet
+hufvudet                      hufvud
 hufvudgärden                  hufvudgärd
 hufvudkudden                  hufvudkud
 hufvudpersonerna              hufvudperson
@@ -10393,7 +10425,7 @@ hunden                        hund
 hundens                       hund
 hundgård                      hundgård
 hundhjärna                    hundhjärn
-hundlivets                    hundlivet
+hundlivets                    hundliv
 hundra                        hundr
 hundrade                      hundr
 hundratals                    hundratal
@@ -10438,8 +10470,8 @@ husen                         hus
 husens                        hus
 huserade                      huser
 huseru                        huseru
-huset                         huset
-husets                        huset
+huset                         hus
+husets                        hus
 husfolkets                    husfolket
 husfriden                     husfrid
 husfridens                    husfrid
@@ -10449,9 +10481,9 @@ husfruns                      husfrun
 husfrus                       husfrus
 husförestånderska             husföreståndersk
 husgeråd                      husgeråd
-husgerådet                    husgerådet
+husgerådet                    husgeråd
 husgöromål                    husgöromål
-husgöromålet                  husgöromålet
+husgöromålet                  husgöromål
 hushåll                       hushåll
 hushålla                      hushåll
 hushållar                     hushåll
@@ -10512,7 +10544,7 @@ hustrus                       hustrus
 husundersökning               husundersökning
 hut                           hut
 huttrade                      huttr
-huvadet                       huvadet
+huvadet                       huvad
 huvans                        huvan
 huven                         huv
 huvu                          huvu
@@ -10526,7 +10558,7 @@ huvuddukarna                  huvudduk
 huvuden                       huvud
 huvudena                      huvuden
 huvudenas                     huvuden
-huvudet                       huvudet
+huvudet                       huvud
 huvudfiende                   huvudfiend
 huvudgrupper                  huvudgrupp
 huvudgärd                     huvudgärd
@@ -10540,7 +10572,7 @@ huvudsakligen                 huvudsak
 huvudstad                     huvudst
 huvudstaden                   huvudstad
 huvudstadens                  huvudstad
-huvudvillkoret                huvudvillkoret
+huvudvillkoret                huvudvillkor
 huvudvärk                     huvudvärk
 huvudvärken                   huvudvärk
 hux                           hux
@@ -10831,7 +10863,7 @@ härnäst                       härnäst
 härom                         härom
 häromdagen                    häromdag
 häromkvällen                  häromkväll
-häromåret                     häromåret
+häromåret                     häromår
 härpå                         härpå
 härrörde                      härrörd
 härska                        härsk
@@ -10918,8 +10950,8 @@ hårdhet                       hård
 hårdna                        hårdn
 hårdnackenhet                 hårdnacken
 hårdt                         hård
-håret                         håret
-hårets                        håret
+håret                         hår
+hårets                        hår
 hårfläta                      hårflät
 hårfästet                     hårfästet
 hårig                         hår
@@ -10953,7 +10985,7 @@ högas                         hög
 högblå                        högblå
 högburen                      högbur
 högdragen                     högdrag
-högdraget                     högdraget
+högdraget                     högdrag
 höge                          hög
 högeligen                     höge
 högen                         hög
@@ -10974,8 +11006,8 @@ högljudt                      högljud
 högljutt                      högljut
 högmo                         högmo
 högmod                        högmod
-högmodet                      högmodet
-högmodets                     högmodet
+högmodet                      högmod
+högmodets                     högmod
 högmodig                      högmod
 högmodiga                     högmod
 högmodige                     högmod
@@ -11073,7 +11105,7 @@ hörnkammaren                  hörnkamm
 hörnkammarn                   hörnkammarn
 hörnrum                       hörnrum
 hörnrummet                    hörnrummet
-hörröret                      hörröret
+hörröret                      hörrör
 hörs                          hör
 hörsel                        hörsel
 hört                          hört
@@ -11101,7 +11133,7 @@ höstregnet                    höstregnet
 höststormar                   höststorm
 höststormarne                 höststorm
 höststormen                   höststorm
-höstutsädet                   höstutsädet
+höstutsädet                   höstutsäd
 höstvind                      höstvind
 höstvioler                    höstviol
 höstvädrens                   höstvädr
@@ -11153,6 +11185,7 @@ ideligen                      ide
 ideligt                       ide
 iden                          iden
 identifiera                   identifier
+identitet                     identitet
 idio                          idio
 idiot                         idiot
 idioten                       idiot
@@ -11237,7 +11270,7 @@ ijml                          ijml
 ijud                          ijud
 ijuda                         ijud
 ijuder                        ijud
-ijudet                        ijudet
+ijudet                        ijud
 ijum                          ijum
 ijumma                        ijumm
 ijumt                         ijumt
@@ -11249,11 +11282,11 @@ ijusblatt                     ijusblat
 ijusblå                       ijusblå
 ijusboll                      ijusboll
 ijusbruna                     ijusbrun
-ijuset                        ijuset
+ijuset                        ijus
 ijusfläckarna                 ijusfläck
-ijushuvudet                   ijushuvudet
+ijushuvudet                   ijushuvud
 ijussken                      ijussk
-ijusskenet                    ijusskenet
+ijusskenet                    ijussken
 ijusstrimma                   ijusstrimm
 ijust                         ijust
 ijuv                          ijuv
@@ -11361,6 +11394,9 @@ inbränt                       inbränt
 inbunden                      inbund
 inburen                       inbur
 inbäddad                      inbäd
+incestuös                     incestuös
+incestuösa                    incestuös
+incestuöst                    incestuös
 ind                           ind
 indad                         ind
 inde                          ind
@@ -11480,8 +11516,8 @@ inkomst                       inkomst
 inkomsten                     inkomst
 inkomster                     inkomst
 inkrupen                      inkrup
-inkråmet                      inkråmet
-inköpet                       inköpet
+inkråmet                      inkråm
+inköpet                       inköp
 inkörsporten                  inkörsport
 inlade                        inl
 inlagt                        inlag
@@ -11508,7 +11544,7 @@ inmurad                       inmur
 innan                         innan
 innandörne                    innandörn
 innanför                      innanför
-innanmätet                    innanmätet
+innanmätet                    innanmät
 inne                          inn
 innebar                       inneb
 inneboende                    inneboend
@@ -11592,7 +11628,7 @@ inskeppadt                    inskeppad
 inskjuta                      inskjut
 inskrifvet                    inskrifvet
 inskriven                     inskriv
-inskrivet                     inskrivet
+inskrivet                     inskriv
 inskrivningsboken             inskrivningsbok
 inskrivningspengarna          inskrivningspeng
 inskränka                     inskränk
@@ -11619,6 +11655,7 @@ inspiration                   inspiration
 inspirationer                 inspiration
 insprängande                  inspräng
 inspärrad                     inspärr
+instabilitet                  instabilitet
 installerad                   installer
 insteg                        insteg
 instiftelseorden              instiftelseord
@@ -11673,8 +11710,10 @@ intagit                       intagit
 intar                         int
 intc                          intc
 inte                          int
+integritet                    integritet
 intelligens                   intel
 intelligent                   intelligent
+intensitet                    intensitet
 intensivt                     intensivt
 interiör                      interiör
 intermezzot                   intermezzot
@@ -11688,6 +11727,7 @@ intillträdgårdensstora        intillträdgårdensstor
 intima                        intim
 intimare                      intim
 intime                        intim
+intimitet                     intimitet
 intimt                        intimt
 intog                         intog
 intogos                       intogo
@@ -11695,6 +11735,7 @@ intonerade                    intoner
 intorkade                     intork
 intrassla                     intrassl
 intrasslade                   intrassl
+intravenöst                   intravenös
 intressant                    intressant
 intressanta                   intressant
 intressantare                 intressant
@@ -11721,7 +11762,7 @@ inträda                       inträd
 inträdande                    inträd
 inträdde                      inträd
 inträde                       inträd
-inträdet                      inträdet
+inträdet                      inträd
 inträdt                       inträd
 inträffa                      inträff
 inträffade                    inträff
@@ -11869,7 +11910,7 @@ iykta                         iykt
 iyktan                        iyktan
 iyktor                        iykt
 iyktorna                      iykt
-iyktskenet                    iyktskenet
+iyktskenet                    iyktsken
 iynne                         iynn
 iysa                          iys
 iysande                       iys
@@ -11913,7 +11954,7 @@ jagar                         jag
 jagas                         jag
 jagat                         jag
 jagats                        jagat
-jaget                         jaget
+jaget                         jag
 jaha                          jah
 jakande                       jak
 jakob                         jakob
@@ -12013,7 +12054,7 @@ jordades                      jord
 jordbebyggarens               jordbebygg
 jordbrunt                     jordbrunt
 jordbundna                    jordbundn
-jordelivets                   jordelivet
+jordelivets                   jordeliv
 jorden                        jord
 jordens                       jord
 jordevandringen               jordevandring
@@ -12021,7 +12062,7 @@ jordfästningen                jordfästning
 jordisk                       jordisk
 jordiska                      jordisk
 jordiskt                      jordisk
-jordklotet                    jordklotet
+jordklotet                    jordklot
 jordvåningen                  jordvåning
 jordytan                      jordytan
 joscf                         joscf
@@ -12069,7 +12110,7 @@ julhögtiden                   julhögtid
 juli                          juli
 julias                        juli
 julie                         juli
-julstöket                     julstöket
+julstöket                     julstök
 jungarna                      jung
 jungfru                       jungfru
 jungfrudom                    jungfrudom
@@ -12100,7 +12141,7 @@ justera                       juster
 justerat                      juster
 justitias                     justiti
 justitierevisionen            justitierevision
-justitierådet                 justitierådet
+justitierådet                 justitieråd
 jutland                       jutland
 juvel                         juvel
 juveler                       juvel
@@ -12227,14 +12268,14 @@ kakelugnen                    kakelugn
 kakelugnsfrisen               kakelugnsfris
 kakelugnskanten               kakelugnskant
 kakfat                        kakf
-kakfatet                      kakfatet
+kakfatet                      kakfat
 kakor                         kak
 kakpapper                     kakpapp
 kaksmet                       kaksmet
 kala                          kal
 kalasa                        kalas
 kalaser                       kalas
-kalaset                       kalaset
+kalaset                       kalas
 kalasskjortorna               kalasskjort
 kalendern                     kalend
 kali                          kali
@@ -12340,7 +12381,7 @@ kanotiärerna                  kanotiär
 kanskc                        kanskc
 kanske                        kansk
 kansla                        kansl
-kanslirådet                   kanslirådet
+kanslirådet                   kansliråd
 kanslisekreterare             kanslisekreter
 kanslor                       kansl
 kant                          kant
@@ -12359,6 +12400,7 @@ kantring                      kantring
 kaos                          kaos
 kapa                          kap
 kapabel                       kapabel
+kapacitet                     kapacitet
 kapell                        kapell
 kapellens                     kapell
 kapital                       kapital
@@ -12399,10 +12441,10 @@ karaktärer                    karaktär
 karaktärslöst                 karaktärslös
 karamell                      karamell
 karameller                    karamell
-karamellkoket                 karamellkoket
+karamellkoket                 karamellkok
 karbol                        karbol
 kardborrar                    kardborr
-karet                         karet
+karet                         kar
 karikatyrer                   karikatyr
 karin                         karin
 karl                          karl
@@ -12505,7 +12547,7 @@ kavaljererna                  kavaljer
 kavaljern                     kavalj
 kavaljersmaner                kavaljersman
 kavata                        kavat
-kavet                         kavet
+kavet                         kav
 kaxig                         kax
 kedja                         kedj
 kedjan                        kedjan
@@ -12536,7 +12578,7 @@ killingsfäll                  killingsfäll
 kin                           kin
 kind                          kind
 kindben                       kindb
-kindbenet                     kindbenet
+kindbenet                     kindben
 kinden                        kind
 kindens                       kind
 kinder                        kind
@@ -12643,7 +12685,7 @@ klassrummen                   klassrumm
 klassrummet                   klassrummet
 klatsch                       klatsch
 klaver                        klav
-klaveret                      klaveret
+klaveret                      klaver
 kled                          kled
 klef                          klef
 klemade                       klem
@@ -12794,7 +12836,7 @@ klämtade                      klämt
 klämtande                     klämt
 klämtat                       klämt
 klämtslag                     klämtslag
-klämtslaget                   klämtslaget
+klämtslaget                   klämtslag
 klän                          klän
 klänga                        kläng
 klängde                       kläng
@@ -12803,8 +12845,8 @@ klänningar                    klänning
 klänningen                    klänning
 klänningsficka                klänningsfick
 klänningskjol                 klänningskjol
-klänningslivet                klänningslivet
-klänningstyget                klänningstyget
+klänningslivet                klänningsliv
+klänningstyget                klänningstyg
 kläp                          kläp
 kläppen                       kläpp
 klär                          klär
@@ -12847,7 +12889,7 @@ knappast                      knapp
 knapphandlare                 knapphandl
 knapphandlaren                knapphandl
 knapphål                      knapphål
-knapphålet                    knapphålet
+knapphålet                    knapphål
 knappnål                      knappnål
 knappt                        knappt
 knappte                       knappt
@@ -12903,7 +12945,7 @@ knut                          knut
 knutar                        knut
 knutarne                      knut
 knuten                        knut
-knutet                        knutet
+knutet                        knut
 knutit                        knutit
 knutna                        knutn
 knyckar                       knyck
@@ -12989,9 +13031,12 @@ kolsyran                      kolsyran
 kolt                          kolt
 kolv                          kolv
 kom                           kom
+komatösa                      komatös
+komatöst                      komatös
 komediantfolk                 komediantfolk
 komedien                      komedi
 komedier                      komedi
+komet                         komet
 komfortabelt                  komfortabelt
 komisk                        komisk
 komiskt                       komisk
@@ -13023,6 +13068,7 @@ kommo                         kommo
 kommod                        kommod
 kommoden                      kommod
 kommunionen                   kommunion
+kommunitet                    kommunitet
 komna                         komn
 kompan                        kompan
 kompaner                      kompan
@@ -13032,7 +13078,9 @@ kompanjonerna                 kompanjon
 kompanjons                    kompanjon
 kompanjonskap                 kompanjonskap
 kompass                       kompass
+kompatibilitet                kompatibilitet
 kompetent                     kompetent
+komplexitet                   komplexitet
 komplimang                    komplimang
 komponerar                    komponer
 kompositören                  kompositör
@@ -13117,8 +13165,9 @@ kontanta                      kontant
 kontanter                     kontant
 konterfej                     konterfej
 kontinent                     kontinent
+kontinuitet                   kontinuitet
 kontor                        kont
-kontoret                      kontoret
+kontoret                      kontor
 kontrabesök                   kontrabesök
 kontrahenterna                kontrahent
 kontrast                      kontr
@@ -13158,7 +13207,7 @@ kor                           kor
 koral                         koral
 koralen                       koral
 kordong                       kordong
-korets                        koret
+korets                        kor
 korg                          korg
 korgar                        korg
 korgen                        korg
@@ -13316,8 +13365,8 @@ krig                          krig
 krigare                       krig
 krigaren                      krig
 krigarsläkt                   krigarsläk
-kriget                        kriget
-krigets                       kriget
+kriget                        krig
+krigets                       krig
 krigsklang                    krigsklang
 krigslist                     krigslist
 krigsmakten                   krigsmak
@@ -13326,7 +13375,7 @@ krigstillståndet              krigstillståndet
 kriminalberättelser           kriminalberätt
 krimskrams                    krimskram
 kring                         kring
-kringbjudet                   kringbjudet
+kringbjudet                   kringbjud
 kringelkrokar                 kringelkrok
 kringfarande                  kringfar
 kringfladdrande               kringfladdr
@@ -13429,7 +13478,7 @@ krusiga                       krus
 krusigt                       krus
 krusning                      krusning
 krut                          krut
-krutet                        krutet
+krutet                        krut
 krutrök                       krutrök
 krutsprängt                   krutspräng
 kry                           kry
@@ -13470,7 +13519,7 @@ kräftskal                     kräftskal
 kräk                          kräk
 kräkas                        kräk
 kräken                        kräk
-kräket                        kräket
+kräket                        kräk
 kräktes                       kräkt
 krälade                       kräl
 krälande                      kräl
@@ -13493,7 +13542,7 @@ krångla                       krångl
 krångliga                     krång
 krångligare                   krång
 kråsbandet                    kråsb
-kråset                        kråset
+kråset                        krås
 kråsnål                       kråsnål
 krök                          krök
 kröka                         krök
@@ -13508,7 +13557,7 @@ krön                          krön
 kröna                         krön
 krönas                        krön
 krönen                        krön
-krönet                        krönet
+krönet                        krön
 krönika                       krönik
 kröningsdag                   kröningsdag
 kröningsmarschen              kröningsmarsch
@@ -13529,7 +13578,7 @@ kujonera                      kujoner
 kula                          kul
 kulan                         kulan
 kulen                         kul
-kulet                         kulet
+kulet                         kul
 kuliss                        kuliss
 kulissen                      kuliss
 kulisserna                    kuliss
@@ -13645,6 +13694,7 @@ kvall                         kvall
 kvalm                         kvalm
 kvalmig                       kvalm
 kvalmiga                      kvalm
+kvantitet                     kvantitet
 kvar                          kvar
 kvarblevo                     kvarblevo
 kvarglömd                     kvarglömd
@@ -13666,8 +13716,8 @@ kvarsittare                   kvarsit
 kvarstod                      kvarstod
 kvarstå                       kvarstå
 kvart                         kvart
-kvartalet                     kvartalet
-kvartalets                    kvartalet
+kvartalet                     kvartal
+kvartalets                    kvartal
 kvartalsvis                   kvartalsvis
 kvarteis                      kvarteis
 kvarten                       kvart
@@ -13717,8 +13767,8 @@ kvinnorna                     kvinn
 kvinnornas                    kvinn
 kvinnorov                     kvinnorov
 kvinnors                      kvinnor
-kvinnoröst                    kvinnoröst
-kvinnorösten                  kvinnoröst
+kvinnoröst                    kvinnorös
+kvinnorösten                  kvinnorös
 kvinnosidan                   kvinnosidan
 kvinnoskepelse                kvinnoskep
 kvinnovarelse                 kvinnovar
@@ -13807,7 +13857,7 @@ kyrkplikt                     kyrkplik
 kyrkporten                    kyrkport
 kyrksilvret                   kyrksilvret
 kyrkspiran                    kyrkspiran
-kyrktaket                     kyrktaket
+kyrktaket                     kyrktak
 kyrktornet                    kyrktornet
 kyrktrappan                   kyrktrappan
 kyrktuppen                    kyrktupp
@@ -13975,7 +14025,7 @@ kår                           kår
 kåren                         kår
 kåttjefulla                   kåttjefull
 kökemästarn                   kökemästarn
-köket                         köket
+köket                         kök
 köks                          kök
 köksbordet                    köksbordet
 köksfönster                   köksfönst
@@ -13988,7 +14038,7 @@ köld                          köld
 kölden                        köld
 köldrysning                   köldrysning
 kön                           kön
-könet                         könet
+könet                         kön
 königsmarck                   königsmarck
 königsmarcks                  königsmarck
 könsdrift                     könsdrift
@@ -13999,7 +14049,7 @@ köpare                        köp
 köparen                       köp
 köparinnan                    köparinnan
 köper                         köp
-köpet                         köpet
+köpet                         köp
 köpman                        köpman
 köpmangatan                   köpmangatan
 köpmannen                     köpman
@@ -14016,7 +14066,7 @@ körde                         körd
 kördes                        körd
 körjade                       körj
 körsbär                       körsbär
-körsbäret                     körsbäret
+körsbäret                     körsbär
 körsbärssaft                  körsbärssaft
 körsbärssylt                  körsbärssylt
 körsbärsträd                  körsbärsträd
@@ -14065,7 +14115,7 @@ lagenliga                     lagen
 lagens                        lag
 lager                         lag
 lagerheim                     lagerheim
-laget                         laget
+laget                         lag
 laggargamla                   laggargaml
 laglig                        lag
 lagliga                       lag
@@ -14084,7 +14134,7 @@ lagsökningarna                lagsökning
 lagt                          lagt
 lakan                         lakan
 lakanen                       lakan
-lakanet                       lakanet
+lakanet                       lakan
 lakej                         lakej
 lakoniskt                     lakonisk
 lallade                       lall
@@ -14100,11 +14150,11 @@ lamp                          lamp
 lampa                         lamp
 lampan                        lampan
 lampetterna                   lampet
-lampglaset                    lampglaset
+lampglaset                    lampglas
 lampor                        lamp
 lamporna                      lamp
 lampsken                      lampsk
-lampskenet                    lampskenet
+lampskenet                    lampsken
 lamt                          lamt
 lan                           lan
 land                          land
@@ -14124,7 +14174,7 @@ landsbygden                   landsbyg
 landsens                      lands
 landsförsamlingar             landsförsamling
 landskap                      landskap
-landskapet                    landskapet
+landskapet                    landskap
 landskyrkornas                landskyrk
 landsmål                      landsmål
 landsorten                    landsort
@@ -14134,7 +14184,7 @@ landsvägen                    landsväg
 landsändar                    landsänd
 landtlig                      landt
 landvägen                     landväg
-lanet                         lanet
+lanet                         lan
 lang                          lang
 langa                         lang
 lange                         lang
@@ -14229,7 +14279,7 @@ ledig                         led
 lediga                        led
 ledighet                      led
 ledigt                        led
-ledmotivet                    ledmotivet
+ledmotivet                    ledmotiv
 ledning                       ledning
 ledo                          ledo
 leds                          led
@@ -14270,9 +14320,10 @@ lefvernet                     lefvernet
 legat                         leg
 legenden                      legend
 legendens                     legend
+legitimitet                   legitimitet
 lejd                          lejd
 lejon                         lejon
-lejonet                       lejonet
+lejonet                       lejon
 lejonhona                     lejonhon
 lek                           lek
 leka                          lek
@@ -14460,7 +14511,7 @@ likaval                       likaval
 likaväl                       likaväl
 like                          lik
 liken                         lik
-liket                         liket
+liket                         lik
 likgiltig                     likgilt
 likgiltiga                    likgilt
 likgiltigaste                 likgilt
@@ -14490,6 +14541,7 @@ liktydigt                     liktyd
 likvidera                     likvider
 likviderade                   likvider
 likviderande                  likvider
+likviditet                    likviditet
 likvisst                      likvisst
 likväl                        likväl
 likör                         likör
@@ -14538,14 +14590,14 @@ lindrigast                    lindr
 lindrigaste                   lindr
 lindrigt                      lindr
 lindring                      lindring
-lindträdet                    lindträdet
-linet                         linet
-linets                        linet
+lindträdet                    lindträd
+linet                         lin
+linets                        lin
 linfrö                        linfrö
 lingen                        ling
 lingon                        lingon
 lingonris                     lingonris
-lingonriset                   lingonriset
+lingonriset                   lingonris
 lingult                       lingult
 linje                         linj
 linjer                        linj
@@ -14562,8 +14614,8 @@ linnes                        linn
 linnet                        linnet
 linoleummattor                linoleummat
 linongsklänningen             linongsklänning
-linsädet                      linsädet
-lintyget                      lintyget
+linsädet                      linsäd
+lintyget                      lintyg
 lionardos                     lionardo
 lipa                          lip
 lipade                        lip
@@ -14590,7 +14642,7 @@ litct                         litct
 lite                          lit
 litea                         lite
 liten                         lit
-litet                         litet
+litet                         lit
 litograferad                  litografer
 littat                        litt
 litteratur                    litteratur
@@ -14604,8 +14656,8 @@ livande                       liv
 livct                         livct
 livee                         live
 liver                         liv
-livet                         livet
-livets                        livet
+livet                         liv
+livets                        liv
 livförsäkringspremien         livförsäkringspremi
 livgardist                    livgardist
 livkusk                       livkusk
@@ -14646,7 +14698,7 @@ ljud                          ljud
 ljuda                         ljud
 ljudande                      ljud
 ljuder                        ljud
-ljudet                        ljudet
+ljudet                        ljud
 ljudit                        ljudit
 ljudlig                       ljud
 ljudliga                      ljud
@@ -14681,8 +14733,8 @@ ljusblått                     ljusblåt
 ljusbrun                      ljusbrun
 ljusen                        ljus
 ljusens                       ljus
-ljuset                        ljuset
-ljusets                       ljuset
+ljuset                        ljus
+ljusets                       ljus
 ljusfläckar                   ljusfläck
 ljusfläckarna                 ljusfläck
 ljusgrå                       ljusgrå
@@ -14703,7 +14755,7 @@ ljusning                      ljusning
 ljusrandig                    ljusrand
 ljusringar                    ljusring
 ljussken                      ljussk
-ljusskenet                    ljusskenet
+ljusskenet                    ljussken
 ljusskyltar                   ljusskylt
 ljusskymt                     ljusskymt
 ljusstakar                    ljusstak
@@ -14745,7 +14797,7 @@ lockar                        lock
 lockarna                      lock
 lockat                        lock
 lockbete                      lockbet
-lockbetet                     lockbetet
+lockbetet                     lockbet
 lockelser                     lock
 locket                        locket
 lockiga                       lock
@@ -14779,7 +14831,7 @@ lojtnant                      lojtnant
 lojtnantsfru                  lojtnantsfru
 lokal                         lokal
 lokalen                       lokal
-lokomotivet                   lokomotivet
+lokomotivet                   lokomotiv
 lombardbrucke                 lombardbruck
 lon                           lon
 lopp                          lopp
@@ -14841,7 +14893,7 @@ ludna                         ludn
 luffare                       luff
 lufsandc                      lufsandc
 luft                          luft
-luftdraget                    luftdraget
+luftdraget                    luftdrag
 luften                        luft
 luftens                       luft
 luftig                        luft
@@ -14870,6 +14922,7 @@ luktar                        lukt
 lukten                        lukt
 luktärter                     luktärt
 lullade                       lull
+luminositet                   luminositet
 lummiga                       lumm
 lummigt                       lumm
 lump                          lump
@@ -15063,14 +15116,14 @@ lägenhet                      lägen
 lägenheten                    lägen
 läger                         läg
 lägerelden                    lägereld
-läget                         läget
+läget                         läg
 lägg                          lägg
 lägga                         lägg
 läggande                      lägg
 läggen                        lägg
 lägger                        lägg
 lägges                        lägg
-läggspelet                    läggspelet
+läggspelet                    läggspel
 läglig                        läg
 lägligt                       läg
 lägrade                       lägr
@@ -15088,8 +15141,8 @@ läkarens                      läk
 läkarföreningen               läkarförening
 läkarna                       läk
 läkarpjosk                    läkarpjosk
-läkarsällskapet               läkarsällskapet
-läkarsällskapets              läkarsällskapet
+läkarsällskapet               läkarsällskap
+läkarsällskapets              läkarsällskap
 läkas                         läk
 läkedom                       läkedom
 läkemedel                     läkemedel
@@ -15265,12 +15318,12 @@ låna                          lån
 lånade                        lån
 lånar                         lån
 lånat                         lån
-lånet                         lånet
+lånet                         lån
 lång                          lång
 långa                         lång
 långan                        långan
 långbyxor                     långbyx
-långdraget                    långdraget
+långdraget                    långdrag
 långfingret                   långfingret
 långhalsdukar                 långhalsduk
 långholmen                    långholm
@@ -15300,8 +15353,8 @@ låntagaren                    låntag
 lår                           lår
 lås                           lås
 låsa                          lås
-låset                         låset
-låsets                        låset
+låset                         lås
+låsets                        lås
 låst                          låst
 låste                         låst
 låt                           låt
@@ -15336,11 +15389,11 @@ löj                           löj
 löje                          löj
 löjeblandade                  löjebland
 löjen                         löj
-löjet                         löjet
+löjet                         löj
 löjlig                        löj
 löjliga                       löj
 löjligaste                    löj
-löjliget                      löjliget
+löjliget                      löj
 löjlighet                     löj
 löjligheter                   löj
 löjligt                       löj
@@ -15435,7 +15488,7 @@ madonnor                      madon
 madras                        madr
 magar                         mag
 magasin                       magasin
-magasinet                     magasinet
+magasinet                     magasin
 magda                         magd
 magdalena                     magdalen
 magdas                        magd
@@ -15464,8 +15517,9 @@ mahända                       mahänd
 maintenon                     maintenon
 maj                           maj
 majestät                      majestät
-majestätet                    majestätet
+majestätet                    majestät
 majestäts                     majestät
+majoritet                     majoritet
 majrock                       majrock
 majsen                        majs
 majstänger                    majstäng
@@ -15504,7 +15558,7 @@ malms                         malm
 malmskillnadsgatan            malmskillnadsgatan
 malmtorgsgatan                malmtorgsgatan
 maläten                       malät
-malätet                       malätet
+malätet                       malät
 mamma                         mamm
 mammas                        mamm
 mammor                        mamm
@@ -15523,7 +15577,7 @@ mandelblommor                 mandelblomm
 manderskiöld                  manderskiöld
 manderström                   manderström
 maner                         man
-maneret                       maneret
+maneret                       maner
 manga                         mang
 mangfaldiga                   mangfald
 manhaftigt                    manhaft
@@ -15610,6 +15664,7 @@ maskiner                      maskin
 maskineriet                   maskineriet
 maskinerna                    maskin
 maskor                        mask
+maskulinitet                  maskulinitet
 mass                          mass
 massa                         mass
 massage                       massag
@@ -15651,7 +15706,7 @@ matmor                        matm
 matmors                       matmor
 matmödrars                    matmödrar
 matos                         mato
-matoset                       matoset
+matoset                       matos
 matrona                       matron
 matronan                      matronan
 matronor                      matron
@@ -15764,7 +15819,7 @@ medvetande                    medvet
 medvetandet                   medvet
 medveten                      medvet
 medvetenhet                   medveten
-medvetet                      medvetet
+medvetet                      medvet
 medvetna                      medvetn
 medvetslös                    medvetslös
 medvetslöst                   medvetslös
@@ -15790,6 +15845,8 @@ mellanrummet                  mellanrummet
 mellantid                     mellantid
 mellantiden                   mellantid
 mellantider                   mellantid
+mellanöstern                  mellanös
+mellanösterns                 mellanös
 mellberg                      mellberg
 meller                        mell
 mellersta                     mellerst
@@ -15822,7 +15879,7 @@ meningarna                    mening
 meningen                      mening
 meningslösa                   meningslös
 meningslöst                   meningslös
-meningsutbytet                meningsutbytet
+meningsutbytet                meningsutbyt
 menliga                       men
 menlöshet                     menlös
 menlöst                       menlös
@@ -15863,6 +15920,7 @@ meta                          met
 metade                        met
 metall                        metall
 metallens                     metall
+metallicitet                  metallicitet
 metallisk                     metallisk
 metallklangen                 metallklang
 metar                         met
@@ -16025,13 +16083,13 @@ missmodig                     missmod
 missnöjd                      missnöjd
 missnöjda                     missnöjd
 missnöje                      missnöj
-missnöjets                    missnöjet
+missnöjets                    missnöj
 missräkning                   missräkning
 missräkningar                 missräkning
 misstag                       misstag
 misstaga                      misstag
 misstager                     misstag
-misstaget                     misstaget
+misstaget                     misstag
 misstagit                     misstagit
 misstankar                    misstank
 misstanke                     misstank
@@ -16062,7 +16120,7 @@ misstänkte                    misstänk
 missunna                      missun
 missöde                       missöd
 missöden                      missöd
-missödet                      missödet
+missödet                      missöd
 mist                          mist
 mista                         mist
 mistad                        mist
@@ -16103,10 +16161,10 @@ mjölig                        mjöl
 mjöligt                       mjöl
 mjölk                         mjölk
 mjölkade                      mjölk
-mjölkaret                     mjölkaret
+mjölkaret                     mjölkar
 mjölkbyttor                   mjölkbyt
 mjölken                       mjölk
-mjölkmagasinet                mjölkmagasinet
+mjölkmagasinet                mjölkmagasin
 mjölkmuggen                   mjölkmugg
 mjölkvällingen                mjölkvälling
 mjölnarn                      mjölnarn
@@ -16125,6 +16183,7 @@ mn                            mn
 mna                           mna
 mngen                         mngen
 mnn                           mnn
+mobilitet                     mobilitet
 mod                           mod
 modd                          modd
 modehandlerskor               modehandlersk
@@ -16141,17 +16200,18 @@ moderlöse                     moderlös
 modern                        mod
 moderna                       mod
 moderniserad                  moderniser
+modernitet                    modernitet
 moderns                       mod
 modernt                       modernt
 moders                        moder
 modersbarm                    modersbarm
-modersbröst                   modersbröst
+modersbröst                   modersbrös
 modersbröstet                 modersbröstet
 modershjerta                  modershjert
 modershjärtat                 modershjärt
-moderskapets                  moderskapet
+moderskapets                  moderskap
 modesta                       modest
-modet                         modet
+modet                         mod
 modfäld                       modfäld
 modfälld                      modfälld
 modig                         mod
@@ -16167,7 +16227,7 @@ modulerade                    moduler
 modus                         modus
 modärna                       modärn
 mogen                         mog
-moget                         moget
+moget                         mog
 mogma                         mogm
 mogna                         mogn
 mognade                       mogn
@@ -16193,6 +16253,9 @@ monark                        monark
 monda                         mond
 mondäna                       mondän
 monsieur                      monsieur
+monstruös                     monstruös
+monstruösa                    monstruös
+monstruöst                    monstruös
 monte                         mont
 montmartre                    montmartr
 mor                           mor
@@ -16335,7 +16398,7 @@ ms                            ms
 mte                           mte
 muffen                        muff
 mulen                         mul
-mulet                         mulet
+mulet                         mul
 mull                          mull
 mullen                        mull
 mullig                        mul
@@ -16383,7 +16446,7 @@ munvädren                     munvädr
 mur                           mur
 murar                         mur
 murarna                       mur
-murbruket                     murbruket
+murbruket                     murbruk
 muren                         mur
 murken                        murk
 murket                        murket
@@ -16408,7 +16471,7 @@ musikens                      musik
 musiker                       musik
 musiknummer                   musiknumm
 muskel                        muskel
-muskelspelet                  muskelspelet
+muskelspelet                  muskelspel
 muskelstarka                  muskelstark
 musklerna                     muskl
 muskulatur                    muskulatur
@@ -16431,7 +16494,7 @@ mycken                        myck
 myckenhet                     mycken
 mycket                        mycket
 myckna                        myckn
-myeket                        myeket
+myeket                        myek
 mygg                          mygg
 myggan                        myggan
 myggen                        mygg
@@ -16593,7 +16656,7 @@ målarfärgen                   målarfärg
 målarmästare                  målarmäst
 målas                         mål
 målat                         mål
-målet                         målet
+målet                         mål
 mållös                        mållös
 målning                       målning
 måls                          mål
@@ -16638,11 +16701,11 @@ mångåriga                     mångår
 mångårigt                     mångår
 månklara                      månklar
 månljus                       månljus
-månljuset                     månljuset
+månljuset                     månljus
 månn                          månn
 månne                         månn
 månsken                       månsk
-månskenet                     månskenet
+månskenet                     månsken
 månskensfantast               månskensfant
 månskensnatt                  månskensnat
 månskensnatten                månskensnat
@@ -16753,7 +16816,7 @@ möter                         möt
 mötes                         möt
 mötesplats                    mötesplat
 mötesplatsen                  mötesplats
-mötet                         mötet
+mötet                         möt
 möts                          möt
 mött                          mött
 mötte                         mött
@@ -16793,9 +16856,9 @@ naiva                         naiv
 naivt                         naivt
 naken                         nak
 nakenhet                      naken
-naket                         naket
+naket                         nak
 nakna                         nakn
-nakterhuset                   nakterhuset
+nakterhuset                   nakterhus
 nalkades                      nalk
 nalkas                        nalk
 namn                          namn
@@ -16843,7 +16906,7 @@ nasta                         nast
 nastan                        nastan
 nat                           nat
 natarligtvis                  natarligtvis
-natet                         natet
+natet                         nat
 nationaleko                   nationaleko
 nationers                     nationer
 nations                       nation
@@ -16893,7 +16956,7 @@ nattvardsgäst                 nattvardsgäst
 nattvardsgång                 nattvardsgång
 nattvardskalk                 nattvardskalk
 nattvardskapslar              nattvardskapsl
-nattvardsvinet                nattvardsvinet
+nattvardsvinet                nattvardsvin
 nattvind                      nattvind
 nattvinden                    nattvind
 natur                         natur
@@ -17054,12 +17117,13 @@ nervtrådar                    nervtråd
 nervvärk                      nervvärk
 nervös                        nervös
 nervösa                       nervös
-nervöst                       nervöst
+nervöst                       nervös
 nes                           nes
 net                           net
 neta                          net
 netas                         net
 netty                         netty
+neutralitet                   neutralitet
 ni                            ni
 nia                           nia
 niais                         niais
@@ -17221,7 +17285,7 @@ nyaste                        nyast
 nyck                          nyck
 nyckel                        nyckel
 nyckelhål                     nyckelhål
-nyckelhålet                   nyckelhålet
+nyckelhålet                   nyckelhål
 nyckeln                       nyckeln
 nycken                        nyck
 nycker                        nyck
@@ -17233,7 +17297,7 @@ nyfallen                      nyfall
 nyfiken                       nyfik
 nyfikenhet                    nyfiken
 nyfikenheten                  nyfiken
-nyfiket                       nyfiket
+nyfiket                       nyfik
 nyfikna                       nyfikn
 nyfrälsta                     nyfrälst
 nyfärgat                      nyfärg
@@ -17297,7 +17361,7 @@ nyttjas                       nyttj
 nytända                       nytänd
 nyvunna                       nyvun
 nyväckta                      nyväck
-nyåret                        nyåret
+nyåret                        nyår
 nyårsafton                    nyårsafton
 nyårsny                       nyårsny
 näbb                          näbb
@@ -17330,7 +17394,7 @@ nära                          när
 närande                       när
 närapa                        närap
 närapå                        närapå
-närbeläget                    närbeläget
+närbeläget                    närbeläg
 närd                          närd
 närda                         närd
 närde                         närd
@@ -17360,7 +17424,7 @@ närvaro                       närvaro
 närvaron                      närvaron
 näsa                          näs
 näsan                         näsan
-näsbenet                      näsbenet
+näsbenet                      näsben
 näsborrar                     näsborr
 näsborrarna                   näsborr
 näsduk                        näsduk
@@ -17386,8 +17450,8 @@ näsvise                       näsvis
 näsvishet                     näsvis
 näsvist                       näsvist
 nät                           nät
-nätet                         nätet
-nätets                        nätet
+nätet                         nät
+nätets                        nät
 näthinnor                     näthin
 nätt                          nätt
 nätta                         nätt
@@ -17471,7 +17535,7 @@ nöjen                         nöj
 nöjena                        nöjen
 nöjer                         nöj
 nöjes                         nöj
-nöjet                         nöjet
+nöjet                         nöj
 nöjs                          nöj
 nöjsam                        nöjsam
 nöp                           nöp
@@ -17483,13 +17547,13 @@ nötta                         nött
 nötter                        nött
 o                             o
 oa                            oa
-oafbrutet                     oafbrutet
+oafbrutet                     oafbrut
 oafgjordt                     oafgjord
 oaktadt                       oaktad
 oaktat                        oakt
 oanade                        oan
 oandligt                      oand
-oangripet                     oangripet
+oangripet                     oangrip
 oansenliga                    oansen
 oanständiga                   oanständ
 oanständigt                   oanständ
@@ -17497,7 +17561,7 @@ oartig                        oart
 oartikuleradt                 oartikulerad
 oartikulerat                  oartikuler
 oavbruten                     oavbrut
-oavbrutet                     oavbrutet
+oavbrutet                     oavbrut
 oavbrutna                     oavbrutn
 oavlåtligen                   oavlåt
 oavundade                     oavund
@@ -17510,7 +17574,7 @@ obegripliga                   obegrip
 obegripligt                   obegrip
 obegränsade                   obegräns
 obehag                        obehag
-obehaget                      obehaget
+obehaget                      obehag
 obehaglig                     obehag
 obehagliga                    obehag
 obehagligare                  obehag
@@ -17580,6 +17644,7 @@ oblandad                      obland
 oblandadt                     oblandad
 obligeant                     obligeant
 obligera                      obliger
+oblikvitet                    oblikvitet
 oblyg                         oblyg
 oblyga                        oblyg
 oblygare                      oblyg
@@ -17614,7 +17679,7 @@ oderton                       oderton
 odh                           odh
 odjur                         odjur
 odjuren                       odjur
-odjuret                       odjuret
+odjuret                       odjur
 odjurs                        odjur
 odla                          odl
 odlade                        odl
@@ -17725,7 +17790,7 @@ oförsynt                      oförsynt
 oförsynta                     oförsynt
 oförsyntheten                 oförsynt
 oförsörjda                    oförsörjd
-oförtrutet                    oförtrutet
+oförtrutet                    oförtrut
 oförtrutna                    oförtrutn
 oförtöfvadt                   oförtöfvad
 oförutsedd                    oförutsed
@@ -17751,7 +17816,7 @@ ogonspringor                  ogonspring
 ograciös                      ograciös
 ogrannlaga                    ogrannlag
 ogrundad                      ogrund
-ogräset                       ogräset
+ogräset                       ogräs
 ogudaktigt                    ogudakt
 ogunst                        ogunst
 ogunstigt                     ogunst
@@ -17817,7 +17882,7 @@ okänslig                      okäns
 okänt                         okänt
 oköpandes                     oköp
 ola                           ola
-olatet                        olatet
+olatet                        olat
 oldsmobile                    oldsmobil
 olidlig                       olid
 olidliga                      olid
@@ -17881,7 +17946,7 @@ olösligt                      olös
 olösta                        olöst
 om                            om
 omaka                         omak
-omaket                        omaket
+omaket                        omak
 omanligt                      oman
 ombedd                        ombed
 ombilda                       ombild
@@ -17898,7 +17963,7 @@ omedelbart                    omedelbart
 omedgörlig                    omedgör
 omedgörligaste                omedgör
 omedveten                     omedvet
-omedvetet                     omedvetet
+omedvetet                     omedvet
 omedvetna                     omedvetn
 omelett                       omelet
 omen                          omen
@@ -17908,7 +17973,7 @@ omfamningar                   omfamning
 omfara                        omfar
 omfatta                       omfat
 omfattas                      omfat
-omflutet                      omflutet
+omflutet                      omflut
 omfång                        omfång
 omfånget                      omfånget
 omförmäla                     omförmäl
@@ -17920,7 +17985,7 @@ omgift                        omgift
 omgifven                      omgifv
 omgivande                     omgiv
 omgiven                       omgiv
-omgivet                       omgivet
+omgivet                       omgiv
 omgivning                     omgivning
 omgivningarna                 omgivning
 omgjorda                      omgjord
@@ -17944,7 +18009,7 @@ omisstänksamme                omisstänksamm
 omklädd                       omkläd
 omklädseln                    omklädseln
 omklädt                       omkläd
-omknutet                      omknutet
+omknutet                      omknut
 omkomma                       omkomm
 omkommit                      omkommit
 omkrets                       omkret
@@ -17974,7 +18039,7 @@ omotiverat                    omotiver
 omringa                       omring
 område                        områd
 områden                       områd
-området                       området
+området                       områd
 omsade                        oms
 omsider                       omsid
 omskrivningar                 omskrivning
@@ -18140,7 +18205,7 @@ ordningen                     ordning
 ordrikhet                     ordrik
 ords                          ord
 ordspråk                      ordspråk
-ordspråket                    ordspråket
+ordspråket                    ordspråk
 ordspråksvisdom               ordspråksvisdom
 ordström                      ordström
 oreda                         ored
@@ -18178,7 +18243,7 @@ orgverk                       orgverk
 orh                           orh
 orienterad                    orienter
 original                      original
-originalspråket               originalspråket
+originalspråket               originalspråk
 originalutgåvan               originalutgåvan
 originell                     originell
 oriktigt                      orikt
@@ -18248,7 +18313,7 @@ orättvisa                     orättvis
 orättvisan                    orättvisan
 orättvist                     orättvist
 oråd                          oråd
-orådet                        orådet
+orådet                        oråd
 orör                          orör
 orörd                         orörd
 orörda                        orörd
@@ -18361,7 +18426,7 @@ otydlig                       otyd
 otydliga                      otyd
 otydligt                      otyd
 otyg                          otyg
-otyget                        otyget
+otyget                        otyg
 otyglad                       otygl
 otympligt                     otymp
 otäck                         otäck
@@ -18387,7 +18452,7 @@ oundvikliga                   oundvik
 oundvikligt                   oundvik
 oupphörligen                  oupphör
 oupphörligt                   oupphör
-oupptaget                     oupptaget
+oupptaget                     oupptag
 outgrundlig                   outgrund
 outgrundligt                  outgrund
 outhärdlig                    outhärd
@@ -18558,7 +18623,7 @@ pappask                       pappask
 pappenheimare                 pappenheim
 papper                        papp
 papperen                      papper
-papperet                      papperet
+papperet                      papper
 papperskniv                   papperskniv
 papperslapp                   papperslapp
 papperslappar                 papperslapp
@@ -18575,7 +18640,7 @@ parad                         par
 paraden                       parad
 paradigma                     paradigm
 paradis                       paradis
-paradiset                     paradiset
+paradiset                     paradis
 parantes                      parant
 paraply                       paraply
 paraplyet                     paraplyet
@@ -18588,8 +18653,8 @@ parasollernas                 parasoll
 parce                         parc
 paren                         par
 parentes                      parent
-paret                         paret
-parets                        paret
+paret                         par
+parets                        par
 parfym                        parfym
 parfymen                      parfym
 paris                         paris
@@ -18640,11 +18705,12 @@ passopp                       passopp
 past                          past
 pastor                        past
 pastorat                      pastor
-pastoratets                   pastoratet
+pastoratets                   pastorat
 pastorn                       pastorn
 pastorns                      pastorn
 pastorsadjunkt                pastorsadjunk
 pastorsadjunkten              pastorsadjunk
+pastöst                       pastös
 patent                        patent
 pater                         pat
 paternoster                   paternost
@@ -18712,7 +18778,7 @@ pennfjädrar                   pennfjädr
 penning                       penning
 penningar                     penning
 penningarna                   penning
-penningbegäret                penningbegäret
+penningbegäret                penningbegär
 penningeaffärer               penningeaffär
 penningeförlägenhet           penningeförlägen
 penningen                     penning
@@ -18904,7 +18970,7 @@ planen                        plan
 planer                        plan
 planerad                      planer
 planerat                      planer
-planet                        planet
+planet                        plan
 planeter                      planet
 plank                         plank
 planka                        plank
@@ -19008,7 +19074,7 @@ pocka                         pock
 pockade                       pock
 pockern                       pock
 poem                          poem
-poemet                        poemet
+poemet                        poem
 poesi                         poesi
 poesibok                      poesibok
 poesierna                     poesi
@@ -19046,6 +19112,10 @@ politiker                     politik
 politiska                     politisk
 polityr                       polityr
 polityrkärl                   polityrkärl
+pompös                        pompös
+pompösa                       pompös
+pompöse                       pompös
+pompöst                       pompös
 pomril                        pomril
 ponerar                       poner
 ponken                        ponk
@@ -19063,7 +19133,7 @@ porlande                      porl
 porlar                        porl
 porslin                       porslin
 porslinerna                   porslin
-porslinet                     porslinet
+porslinet                     porslin
 porslinspröd                  porslinspröd
 porslinsvasen                 porslinsvas
 port                          port
@@ -19089,10 +19159,15 @@ portvalvet                    portvalvet
 portvin                       portvin
 portör                        portör
 portören                      portör
+porös                         porös
+porösa                        porös
+porösare                      porös
+poröst                        porös
 pose                          pos
 poserande                     poser
 poserar                       poser
 position                      position
+positivitet                   positivitet
 post                          post
 postb                         postb
 postbäraren                   postbär
@@ -19133,7 +19208,7 @@ pratade                       prat
 pratades                      prat
 pratar                        prat
 pratat                        prat
-pratets                       pratet
+pratets                       prat
 pratlystna                    pratlystn
 pratsamma                     pratsamm
 prcdikan                      prcdikan
@@ -19190,7 +19265,7 @@ pricka                        prick
 prickad                       prick
 pricken                       prick
 primadolma                    primadolm
-primariiämbetet               primariiämbetet
+primariiämbetet               primariiämbet
 primarius                     primarius
 primus                        primus
 princesse                     princess
@@ -19201,6 +19276,7 @@ prinsen                       prins
 prinsessa                     prinsess
 prinsessan                    prinsessan
 prior                         prior
+prioritet                     prioritet
 pris                          pris
 prisa                         pris
 prisade                       pris
@@ -19209,14 +19285,14 @@ prisar                        pris
 prisat                        pris
 prisen                        pris
 priserna                      pris
-priset                        priset
+priset                        pris
 privat                        priv
 privatbanker                  privatbank
 privatdöpt                    privatdöpt
 privilegium                   privilegium
 pro                           pro
 problem                       problem
-problemet                     problemet
+problemet                     problem
 procent                       procent
 procentar                     procent
 procentarhänder               procentarhänd
@@ -19235,7 +19311,7 @@ professorers                  professorer
 professorn                    professorn
 professorns                   professorn
 professors                    professor
-profet                        profet
+profet                        prof
 profeten                      profet
 profeter                      profet
 profetera                     profeter
@@ -19286,7 +19362,7 @@ protestera                    protester
 protesterade                  protester
 prov                          prov
 provade                       prov
-provet                        provet
+provet                        prov
 provinser                     provins
 provisorn                     provisorn
 provkandidat                  provkandid
@@ -19390,6 +19466,7 @@ psykiska                      psykisk
 psykofjanter                  psykofjant
 ptockade                      ptock
 pu                            pu
+publicitet                    publicitet
 publik                        publik
 publika                       publik
 publiken                      publik
@@ -19434,7 +19511,7 @@ punschbrickor                 punschbrick
 punschbuteljer                punschbutelj
 punschen                      punsch
 punschglas                    punschgl
-punschglaset                  punschglaset
+punschglaset                  punschglas
 punschhalvan                  punschhalvan
 punschorgierna                punschorgi
 pupillerna                    pupill
@@ -19498,7 +19575,7 @@ pärlorna                      pärl
 pärlskum                      pärlskum
 pärlstickning                 pärlstickning
 pärmar                        pärm
-päronet                       päronet
+päronet                       päron
 päronträd                     päronträd
 på                            på
 påa                           påa
@@ -19515,7 +19592,7 @@ pådrifva                      pådrifv
 påfallande                    påfall
 påfann                        påfan
 påflugenhet                   påflugen
-påfluget                      påfluget
+påfluget                      påflug
 påfogels                      påfogel
 påfordras                     påfordr
 påfund                        påfund
@@ -19590,6 +19667,7 @@ påverkan                      påverkan
 pöbeln                        pöbeln
 pöbelvanan                    pöbelvanan
 pölar                         pöl
+pösa                          pös
 pöser                         pös
 pöste                         pöst
 qu                            qu
@@ -19818,7 +19896,7 @@ reflexioner                   reflexion
 reflexionsspegel              reflexionsspegel
 reflexionsspegeln             reflexionsspegeln
 reflexrörelser                reflexrör
-reflexskenet                  reflexskenet
+reflexskenet                  reflexsken
 reflexverkan                  reflexverkan
 refrängen                     refräng
 refuge                        refug
@@ -19887,7 +19965,7 @@ religionsläraren              religionslär
 religiositet                  religiositet
 religiös                      religiös
 religiösa                     religiös
-religiöst                     religiöst
+religiöst                     religiös
 reling                        reling
 relingarna                    reling
 relingarne                    reling
@@ -19990,7 +20068,7 @@ resten                        rest
 rester                        rest
 resulster                     resulst
 resultat                      result
-resultatet                    resultatet
+resultatet                    resultat
 resulterat                    resulter
 resurs                        resur
 resurser                      resurs
@@ -20043,7 +20121,11 @@ ridån                         ridån
 rierna                        riern
 rigeln                        rigeln
 riggad                        rigg
+rigiditet                     rigiditet
 rigla                         rigl
+rigorös                       rigorös
+rigorösa                      rigorös
+rigoröst                      rigorös
 rigtad                        rigt
 rigtig                        rigt
 rigtiga                       rigt
@@ -20118,7 +20200,7 @@ ringt                         ring
 rinna                         rinn
 rinnande                      rinn
 ris                           ris
-riset                         riset
+riset                         ris
 risk                          risk
 risken                        risk
 risker                        risk
@@ -20134,6 +20216,7 @@ ritat                         rit
 rium                          rium
 riva                          riv
 rival                         rival
+rivalitet                     rivalitet
 rivande                       riv
 river                         riv
 rivilligt                     rivil
@@ -20162,7 +20245,7 @@ rockhandeln                   rockhandeln
 rockor                        rock
 rockskörten                   rockskört
 rockskörtet                   rockskörtet
-rockslaget                    rockslaget
+rockslaget                    rockslag
 rocksvarvare                  rocksvarv
 rockärmarna                   rockärm
 rockärmen                     rockärm
@@ -20230,7 +20313,7 @@ ropade                        rop
 ropande                       rop
 ropar                         rop
 ropat                         rop
-ropet                         ropet
+ropet                         rop
 rora                          ror
 rord                          rord
 rorde                         rord
@@ -20359,8 +20442,8 @@ rusade                        rus
 rusande                       rus
 rusar                         rus
 rusat                         rus
-ruset                         ruset
-rusets                        ruset
+ruset                         rus
+rusets                        rus
 rusig                         rus
 rusiga                        rus
 ruskade                       rusk
@@ -20571,13 +20654,13 @@ rådbråka                      rådbråk
 rådde                         rådd
 råden                         råd
 råder                         råd
-rådet                         rådet
+rådet                         råd
 rådfråga                      rådfråg
 rådfrågade                    rådfråg
 rådfrågat                     rådfråg
 rådgivare                     rådgiv
 rådgöra                       rådgör
-rådhusets                     rådhuset
+rådhusets                     rådhus
 rådligast                     råd
 rådlös                        rådlös
 rådlöshet                     rådlös
@@ -20587,7 +20670,7 @@ rådplägningar                 rådplägning
 rådrum                        rådrum
 råds                          råd
 rådsförsamling                rådsförsamling
-rådslaget                     rådslaget
+rådslaget                     rådslag
 rådt                          rådt
 rådvill                       rådvill
 råe                           råe
@@ -20680,7 +20763,7 @@ röl                           röl
 römt                          römt
 rön                           rön
 röna                          rön
-rönet                         rönet
+rönet                         rön
 rönl                          rönl
 rönnarnas                     rönn
 rönnbären                     rönnbär
@@ -20702,7 +20785,7 @@ rörelsen                      rör
 rörelser                      rör
 rörelserna                    rör
 rörer                         rör
-röret                         röret
+röret                         rör
 rörlig                        rör
 rörliga                       rör
 rörlighet                     rör
@@ -20715,7 +20798,9 @@ röst                          röst
 rösten                        röst
 röstens                       röst
 röster                        röst
+röstern                       röst
 rösterna                      röst
+rösters                       röster
 rösts                         röst
 röt                           röt
 röta                          röt
@@ -20833,7 +20918,7 @@ samhet                        sam
 samheten                      sam
 samhälle                      samhäll
 samhället                     samhället
-samhällslivet                 samhällslivet
+samhällslivet                 samhällsliv
 samhällsorganisationens       samhällsorganisation
 samhällsvetenskapen           samhällsvetenskap
 samhörighet                   samhör
@@ -20844,7 +20929,7 @@ samlad                        saml
 samlade                       saml
 samlades                      saml
 samlag                        samlag
-samlalet                      samlalet
+samlalet                      samlal
 samlar                        saml
 samlare                       saml
 samlas                        saml
@@ -20856,7 +20941,7 @@ samma                         samm
 samman                        samman
 sammanbinda                   sammanbind
 sammanbinder                  sammanbind
-sammanbitet                   sammanbitet
+sammanbitet                   sammanbit
 sammanbitna                   sammanbitn
 sammanblandat                 sammanbland
 sammanbrott                   sammanbrot
@@ -20926,8 +21011,8 @@ samspråkat                    samspråk
 samt                          samt
 samtal                        samtal
 samtalade                     samtal
-samtalet                      samtalet
-samtalets                     samtalet
+samtalet                      samtal
+samtalets                     samtal
 samtalsform                   samtalsform
 samtalsämnet                  samtalsämnet
 samtida                       samtid
@@ -20941,8 +21026,8 @@ samuelsgatan                  samuelsgatan
 samvaro                       samvaro
 samvete                       samvet
 samveten                      samvet
-samvetet                      samvetet
-samvetets                     samvetet
+samvetet                      samvet
+samvetets                     samvet
 samvetsagg                    samvetsagg
 samvetsgrann                  samvetsgran
 samvetsgrant                  samvetsgrant
@@ -21032,7 +21117,7 @@ scgra                         scgra
 sch                           sch
 schabrak                      schabrak
 schack                        schack
-schackbrädet                  schackbrädet
+schackbrädet                  schackbräd
 schackproblem                 schackproblem
 schackspelarens               schackspel
 schackspirs                   schackspir
@@ -21120,7 +21205,7 @@ segrande                      segr
 segrar                        segr
 segraren                      segr
 segrat                        segr
-sekelslutet                   sekelslutet
+sekelslutet                   sekelslut
 sekler                        sekl
 seklet                        seklet
 seklets                       seklet
@@ -21166,6 +21251,7 @@ sentimentalt                  sentimentalt
 september                     septemb
 septemberdag                  septemberdag
 ser                           ser
+serendipitet                  serendipitet
 sermo                         sermo
 servera                       server
 serverade                     server
@@ -21196,6 +21282,7 @@ sextonskilling                sextonskilling
 sextonårig                    sextonår
 sextonåriga                   sextonår
 sextonårigt                   sextonår
+sexualitet                    sexualitet
 sf                            sf
 sffälle                       sffäll
 sfi                           sfi
@@ -21217,7 +21304,7 @@ sidan                         sidan
 siden                         sid
 sidenband                     sidenband
 sidenduk                      sidenduk
-sidenet                       sidenet
+sidenet                       siden
 sidenhatt                     sidenhat
 sidenkappa                    sidenkapp
 sidenkläder                   sidenkläd
@@ -21235,7 +21322,7 @@ sidenrosetter                 sidenroset
 sidenschal                    sidenschal
 sidentak                      sidentak
 sidentyger                    sidentyg
-sidentyget                    sidentyget
+sidentyget                    sidentyg
 sidentäckta                   sidentäck
 sidlänt                       sidlänt
 sidoblick                     sidoblick
@@ -21284,9 +21371,9 @@ silke                         silk
 silkes                        silk
 silkesblommor                 silkesblomm
 silkesduken                   silkesduk
-silkesfloret                  silkesfloret
+silkesfloret                  silkesflor
 silkeshalsduk                 silkeshalsduk
-silkeshåret                   silkeshåret
+silkeshåret                   silkeshår
 silkeslen                     silkesl
 silkeslena                    silkeslen
 silkeslent                    silkeslent
@@ -21319,7 +21406,7 @@ silverklingande               silverkling
 silverkniv                    silverkniv
 silverpapper                  silverpapp
 silverpokaler                 silverpokal
-silverrösten                  silverröst
+silverrösten                  silverrös
 silverskedar                  silversked
 silverskålen                  silverskål
 silverslant                   silverslant
@@ -21488,7 +21575,7 @@ sjuttonarig                   sjuttonar
 sjuttonariga                  sjuttonar
 sjuttonaring                  sjuttonaring
 sjuttonde                     sjuttond
-sjuttonhundratalet            sjuttonhundratalet
+sjuttonhundratalet            sjuttonhundratal
 sjuårig                       sjuår
 sjuårigt                      sjuår
 sjä                           sjä
@@ -21552,7 +21639,7 @@ sjöfoglarne                   sjöfogl
 sjöfåglarne                   sjöfågl
 sjöförklaring                 sjöförklaring
 sjögräs                       sjögräs
-sjögräset                     sjögräset
+sjögräset                     sjögräs
 sjögrönt                      sjögrönt
 sjögången                     sjögång
 sjöhistorier                  sjöhistori
@@ -21582,7 +21669,7 @@ sjöskumspipa                  sjöskumspip
 sjöslag                       sjöslag
 sjöstranden                   sjöstr
 sjötullstaxan                 sjötullstaxan
-sjötungsfilet                 sjötungsfilet
+sjötungsfilet                 sjötungsfil
 sjöväsendet                   sjöväsendet
 sk                            sk
 ska                           ska
@@ -21599,7 +21686,7 @@ skadeglatt                    skadeglat
 skadeglädje                   skadeglädj
 skadeglädjen                  skadeglädj
 skadegöraren                  skadegör
-skadespelet                   skadespelet
+skadespelet                   skadespel
 skadlig                       skad
 skadligare                    skad
 skadlighet                    skad
@@ -21632,7 +21719,7 @@ skald                         skald
 skaldernas                    skald
 skalds                        skald
 skalen                        skal
-skalet                        skalet
+skalet                        skal
 skall                         skall
 skallade                      skall
 skallande                     skall
@@ -21709,7 +21796,7 @@ sken                          sken
 skenar                        sken
 skenbarligen                  skenbar
 skenbart                      skenbart
-skenet                        skenet
+skenet                        sken
 skenhelig                     skenhe
 skenheliga                    skenhe
 skenliv                       skenliv
@@ -21782,7 +21869,7 @@ skilja                        skilj
 skiljas                       skilj
 skiljer                       skilj
 skiljes                       skilj
-skiljobrevet                  skiljobrevet
+skiljobrevet                  skiljobrev
 skilling                      skilling
 skillnad                      skilln
 skillnaden                    skillnad
@@ -21827,7 +21914,7 @@ skivan                        skivan
 skivorna                      skiv
 skjorta                       skjort
 skjortan                      skjortan
-skjortbröst                   skjortbröst
+skjortbröst                   skjortbrös
 skjortkragen                  skjortkrag
 skjortor                      skjort
 skjortsöm                     skjortsöm
@@ -21892,14 +21979,14 @@ skolgossarna                  skolgoss
 skolgossens                   skolgoss
 skolgosses                    skolgoss
 skolgården                    skolgård
-skolhuset                     skolhuset
+skolhuset                     skolhus
 skolkamrater                  skolkamrat
 skolkar                       skolk
 skolklockan                   skolklockan
 skolläraren                   skollär
 skolmamsell                   skolmamsell
 skolpojke                     skolpojk
-skolpojkslivets               skolpojkslivet
+skolpojkslivets               skolpojksliv
 skolpojkssättet               skolpojkssättet
 skolrummet                    skolrummet
 skolsalen                     skolsal
@@ -21927,7 +22014,7 @@ skorstensfejaren              skorstensfej
 skosmörja                     skosmörj
 skota                         skot
 skote                         skot
-skotet                        skotet
+skotet                        skot
 skott                         skott
 skottet                       skottet
 skottkärran                   skottkärran
@@ -21945,7 +22032,7 @@ skrapa                        skrap
 skrapade                      skrap
 skrapande                     skrap
 skrapat                       skrap
-skrapet                       skrapet
+skrapet                       skrap
 skrapning                     skrapning
 skratt                        skratt
 skratta                       skratt
@@ -21991,7 +22078,7 @@ skrika                        skrik
 skrikande                     skrik
 skriken                       skrik
 skriker                       skrik
-skriket                       skriket
+skriket                       skrik
 skrikig                       skrik
 skrikit                       skrikit
 skritt                        skritt
@@ -22005,7 +22092,7 @@ skrivelse                     skriv
 skrivelsen                    skriv
 skriven                       skriv
 skriver                       skriv
-skrivet                       skrivet
+skrivet                       skriv
 skrivit                       skrivit
 skrivits                      skrivit
 skrivkonsten                  skrivkonst
@@ -22063,11 +22150,11 @@ skrämmer                      skrämm
 skrämsel                      skrämsel
 skrämseln                     skrämseln
 skrämt                        skrämt
-skränets                      skränet
+skränets                      skrän
 skränpatriotisk               skränpatriotisk
 skräp                         skräp
 skräpa                        skräp
-skräpet                       skräpet
+skräpet                       skräp
 skräpiga                      skräp
 skräpkammare                  skräpkamm
 skräpkamrar                   skräpkamr
@@ -22243,7 +22330,7 @@ skäggbotten                   skäggbot
 skägget                       skägget
 skäggig                       skägg
 skäl                          skäl
-skälet                        skälet
+skälet                        skäl
 skälfvande                    skälfv
 skälla                        skäll
 skällande                     skäll
@@ -22331,7 +22418,7 @@ skådespelare                  skådespel
 skådespelaren                 skådespel
 skådespelarna                 skådespel
 skådespelerskor               skådespelersk
-skådespelet                   skådespelet
+skådespelet                   skådespel
 skål                          skål
 skåla                         skål
 skålen                        skål
@@ -22341,7 +22428,7 @@ skåmtade                      skåmt
 skåne                         skån
 skåp                          skåp
 skåpdörren                    skåpdörr
-skåpet                        skåpet
+skåpet                        skåp
 skökor                        skök
 sköld                         sköld
 sköldborg                     sköldborg
@@ -22382,7 +22469,7 @@ sköterska                     skötersk
 sköterskam                    sköterskam
 sköterskan                    sköterskan
 sköterskorna                  skötersk
-skötet                        skötet
+skötet                        sköt
 sköto                         sköto
 sköts                         sköt
 skött                         skött
@@ -22401,7 +22488,7 @@ slagbordet                    slagbordet
 slagdänga                     slagdäng
 slagdängor                    slagdäng
 slagen                        slag
-slaget                        slaget
+slaget                        slag
 slagfältet                    slagfältet
 slagit                        slagit
 slagits                       slagit
@@ -22552,7 +22639,7 @@ slutat                        slut
 sluten                        slut
 slutenhet                     sluten
 sluter                        slut
-slutet                        slutet
+slutet                        slut
 slutit                        slutit
 slutits                       slutit
 slutkapitlet                  slutkapitlet
@@ -22816,7 +22903,7 @@ småaktiga                     småakt
 småbarn                       småbarn
 småbarnskläder                småbarnskläd
 småborgerligt                 småborger
-småbrödet                     småbrödet
+småbrödet                     småbröd
 småbåtarna                    småbåt
 småbåtarne                    småbåt
 smådda                        smådd
@@ -22826,7 +22913,7 @@ smågnolade                    smågnol
 smågnolande                   smågnol
 smågräla                      smågräl
 småherrarne                   småherr
-småherrskapet                 småherrskapet
+småherrskapet                 småherrskap
 småjagterna                   småjag
 småkräken                     småkräk
 småkrämaraffärer              småkrämaraffär
@@ -22869,7 +22956,7 @@ smörbakelser                  smörbak
 smörbytta                     smörbyt
 smörbyttor                    smörbyt
 smördukar                     smörduk
-smöret                        smöret
+smöret                        smör
 smörgasar                     smörgas
 smörgås                       smörgås
 smörgåsar                     smörgås
@@ -22999,7 +23086,7 @@ snåla                         snål
 snålhet                       snål
 snår                          snår
 snåren                        snår
-snårets                       snåret
+snårets                       snår
 snö                           snö
 snöa                          snöa
 snöade                        snöad
@@ -23018,7 +23105,7 @@ snöpligt                      snöp
 snörde                        snörd
 snöre                         snör
 snören                        snör
-snöret                        snöret
+snöret                        snör
 snörpte                       snörpt
 snörräta                      snörrät
 snörvlar                      snörvl
@@ -23062,7 +23149,7 @@ soffhörnet                    soffhörnet
 soffkarmen                    soffkarm
 sofflock                      sofflock
 sofforna                      soff
-sofföverdraget                sofföverdraget
+sofföverdraget                sofföverdrag
 sofi                          sofi
 sofia                         sofi
 sofie                         sofi
@@ -23100,12 +23187,12 @@ soliga                        sol
 soligare                      sol
 soligt                        sol
 solkiga                       solk
-solljuset                     solljuset
+solljuset                     solljus
 solnedgångarna                solnedgång
 solnedgången                  solnedgång
 solsidan                      solsidan
 solsken                       solsk
-solskenet                     solskenet
+solskenet                     solsken
 solskensdag                   solskensdag
 solskensdagar                 solskensdag
 solskensdagarna               solskensdag
@@ -23136,7 +23223,7 @@ sommaren                      somm
 sommarens                     somm
 sommarfarväl                  sommarfarväl
 sommarfjäril                  sommarfjäril
-sommarfloret                  sommarfloret
+sommarfloret                  sommarflor
 sommargrönskan                sommargrönskan
 sommarhem                     sommarhem
 sommarhettan                  sommarhettan
@@ -23144,7 +23231,7 @@ sommarklänning                sommarklänning
 sommarklänningar              sommarklänning
 sommarkostym                  sommarkostym
 sommarkvällen                 sommarkväll
-sommarlovet                   sommarlovet
+sommarlovet                   sommarlov
 sommarmoln                    sommarmoln
 sommarmorgnarna               sommarmorgn
 sommarmorgonen                sommarmorgon
@@ -23154,7 +23241,7 @@ sommarnattsskymningen         sommarnattsskymning
 sommarns                      sommarn
 sommarnätter                  sommarnät
 sommarnöje                    sommarnöj
-sommarnöjet                   sommarnöjet
+sommarnöjet                   sommarnöj
 sommarrestaurangerna          sommarrestaurang
 sommarrum                     sommarrum
 sommarsöndag                  sommarsöndag
@@ -23191,7 +23278,7 @@ sorgbrev                      sorgbrev
 sorgbundenhet                 sorgbunden
 sorgdräkt                     sorgdräk
 sorgefärd                     sorgefärd
-sorgehuset                    sorgehuset
+sorgehuset                    sorgehus
 sorgen                        sorg
 sorgens                       sorg
 sorger                        sorg
@@ -23302,7 +23389,7 @@ spegehl                       spegehl
 spegel                        spegel
 spegelbilden                  spegelbild
 spegelbordet                  spegelbordet
-spegelglaset                  spegelglaset
+spegelglaset                  spegelglas
 spegellåda                    spegellåd
 spegeln                       spegeln
 spegelyta                     spegelyt
@@ -23337,7 +23424,7 @@ spelat                        spel
 spelbordet                    spelbordet
 spelct                        spelct
 spelen                        spel
-spelet                        spelet
+spelet                        spel
 spelevink                     spelevink
 spelfåglar                    spelfågl
 spelkort                      spelkort
@@ -23418,6 +23505,7 @@ spleen                        spleen
 splitter                      splitt
 spolen                        spol
 spoling                       spoling
+spontanitet                   spontanitet
 spord                         spord
 sporer                        spor
 sporra                        sporr
@@ -23497,8 +23585,8 @@ språka                        språk
 språkade                      språk
 språkas                       språk
 språkbruk                     språkbruk
-språket                       språket
-språkets                      språket
+språket                       språk
+språkets                      språk
 språklig                      språk
 språkliga                     språk
 språklärare                   språklär
@@ -23544,7 +23632,7 @@ spår                          spår
 spåra                         spår
 spårat                        spår
 spåren                        spår
-spåret                        spåret
+spåret                        spår
 spårhund                      spårhund
 spårhundar                    spårhund
 spårvagn                      spårvagn
@@ -23616,7 +23704,7 @@ stafvade                      stafv
 stagnelius                    stagnelius
 staken                        stak
 staket                        staket
-staketet                      staketet
+staketet                      staket
 stal                          stal
 stall                         stall
 stallbroder                   stallbrod
@@ -23672,7 +23760,7 @@ stationen                     station
 stationer                     station
 stationerna                   station
 stations                      station
-stationshuset                 stationshuset
+stationshuset                 stationshus
 stationshållet                stationshållet
 stationsinspek                stationsinspek
 stationsinspektor             stationsinspek
@@ -23696,7 +23784,7 @@ steg                          steg
 stege                         steg
 stegem                        stegem
 stegen                        steg
-steget                        steget
+steget                        steg
 stego                         stego
 stegrade                      stegr
 stegrades                     stegr
@@ -23744,7 +23832,7 @@ ster                          ster
 steril                        steril
 sterila                       steril
 stetoskop                     stetoskop
-stetoskopet                   stetoskopet
+stetoskopet                   stetoskop
 sti                           sti
 stia                          stia
 stick                         stick
@@ -23924,7 +24012,7 @@ stormigt                      storm
 stormodig                     stormod
 stormodighet                  stormod
 stormvanda                    stormvand
-storsjöodjuret                storsjöodjuret
+storsjöodjuret                storsjöodjur
 storskärmad                   storskärm
 storståtlig                   storståt
 stort                         stort
@@ -24199,7 +24287,7 @@ styrande                      styr
 styrde                        styrd
 styre                         styr
 styrelsen                     styr
-styret                        styret
+styret                        styr
 styrka                        styrk
 styrkande                     styrk
 styrker                       styrk
@@ -24337,7 +24425,7 @@ stöd                          stöd
 stödd                         stödd
 stödda                        stödd
 stödde                        stödd
-stödet                        stödet
+stödet                        stöd
 stödja                        stödj
 stödjande                     stödj
 stödjas                       stödj
@@ -24346,7 +24434,7 @@ stöflar                       stöfl
 stöflarne                     stöfl
 stöka                         stök
 stökade                       stök
-stöket                        stöket
+stöket                        stök
 stöld                         stöld
 stöna                         stön
 stönade                       stön
@@ -24452,11 +24540,12 @@ susa                          sus
 susade                        sus
 susande                       sus
 susar                         sus
-suset                         suset
+suset                         sus
 sutinera                      sutiner
 sutte                         sutt
 suttit                        suttit
 sutto                         sutto
+suveränitet                   suveränitet
 svada                         svad
 svag                          svag
 svaga                         svag
@@ -24523,7 +24612,7 @@ svararle                      svararl
 svarat                        svar
 svarata                       svarat
 svaren                        svar
-svaret                        svaret
+svaret                        svar
 svarh                         svarh
 svarl                         svarl
 svars                         svar
@@ -24711,6 +24800,9 @@ sybågen                       sybåg
 sydamerika                    sydamerik
 sydde                         sydd
 sydhavspalm                   sydhavspalm
+sydöst                        sydöst
+sydösta                       sydöst
+sydöstra                      sydöstr
 syfilidologi                  syfilidologi
 syforening                    syforening
 syforeningens                 syforening
@@ -24833,7 +24925,7 @@ sysslolös                     sysslolös
 sysslolöshet                  sysslolös
 sysslolöst                    sysslolös
 sysslor                       syssl
-systemet                      systemet
+systemet                      system
 syster                        syst
 systerdotter                  systerdot
 systerhovmästarinnan          systerhovmästarinnan
@@ -24895,18 +24987,18 @@ sällsamma                     sällsamm
 sällsamt                      sällsamt
 sällskap                      sällskap
 sällskapandet                 sällskap
-sällskapet                    sällskapet
-sällskapets                   sällskapet
+sällskapet                    sällskap
+sällskapets                   sällskap
 sällskapsbroder               sällskapsbrod
 sällskapsbröder               sällskapsbröd
 sällskapsgåfvor               sällskapsgåfv
 sällskapskrets                sällskapskret
 sällskapslifvets              sällskapslifvet
-sällskapslivet                sällskapslivet
-sällskapslivets               sällskapslivet
+sällskapslivet                sällskapsliv
+sällskapslivets               sällskapsliv
 sällskapsmannen               sällskapsman
 sällskapsnöje                 sällskapsnöj
-sällskapsnöjet                sällskapsnöjet
+sällskapsnöjet                sällskapsnöj
 sällsynt                      sällsynt
 sällsynta                     sällsynt
 sällsyntare                   sällsynt
@@ -25035,7 +25127,7 @@ sårar                         sår
 sårat                         sår
 sårbar                        sårb
 såren                         sår
-såret                         såret
+såret                         sår
 sårtid                        sårtid
 såser                         sås
 såsom                         såsom
@@ -25106,7 +25198,7 @@ sönderplockad                 sönderplock
 sönderrivna                   sönderrivn
 sönderskuren                  sönderskur
 sönderslagen                  sönderslag
-sönderslaget                  sönderslaget
+sönderslaget                  sönderslag
 söndersleto                   söndersleto
 sönderslitande                sönderslit
 sönderslites                  sönderslit
@@ -25153,7 +25245,7 @@ tackars                       tackar
 tackat                        tack
 tackel                        tackel
 tackladt                      tacklad
-tacklaget                     tacklaget
+tacklaget                     tacklag
 tackling                      tackling
 tacklös                       tacklös
 tacksam                       tacksam
@@ -25190,7 +25282,7 @@ tageldynor                    tageldyn
 tagen                         tag
 tager                         tag
 tages                         tag
-taget                         taget
+taget                         tag
 tagg                          tagg
 taggar                        tagg
 tagit                         tagit
@@ -25201,8 +25293,8 @@ tags                          tag
 tak                           tak
 takdroppet                    takdroppet
 taken                         tak
-taket                         taket
-takets                        taket
+taket                         tak
+takets                        tak
 takfönstret                   takfönstret
 taklampan                     taklampan
 takränna                      takrän
@@ -25227,8 +25319,8 @@ talas                         tal
 talat                         tal
 talen                         tal
 talesätt                      talesät
-talet                         talet
-talets                        talet
+talet                         tal
+talets                        tal
 talg                          talg
 talgiga                       talg
 taligt                        tal
@@ -25247,6 +25339,8 @@ talorgan                      talorgan
 talrika                       talrik
 talriken                      talrik
 talrikhet                     talrik
+talröst                       talrös
+talrösten                     talrös
 talt                          talt
 talte                         talt
 taltes                        talt
@@ -25269,7 +25363,7 @@ tankeföljd                    tankeföljd
 tankegång                     tankegång
 tankekrets                    tankekret
 tanken                        tank
-tankeruset                    tankeruset
+tankeruset                    tankerus
 tankeverksamhet               tankeverksam
 tankfull                      tankfull
 tankfulla                     tankfull
@@ -25359,7 +25453,7 @@ teddybjörn                    teddybjörn
 teddybjörnen                  teddybjörn
 teet                          teet
 tefat                         tef
-tefatet                       tefatet
+tefatet                       tefat
 teg                           teg
 tegat                         teg
 tegel                         tegel
@@ -25476,7 +25570,7 @@ tidningarnas                  tidning
 tidningen                     tidning
 tidningsblad                  tidningsbl
 tidningskanten                tidningskant
-tidningskontoret              tidningskontoret
+tidningskontoret              tidningskontor
 tidningspacken                tidningspack
 tidningspojke                 tidningspojk
 tidningsurklipp               tidningsurklipp
@@ -25519,7 +25613,7 @@ tillbakahålla                 tillbakahåll
 tillbakalutad                 tillbakalut
 tillbakalutat                 tillbakalut
 tillbakaskjuten               tillbakaskjut
-tillbakastruket               tillbakastruket
+tillbakastruket               tillbakastruk
 tillbakasänd                  tillbakasänd
 tillbakavisa                  tillbakavis
 tillbalka                     tillbalk
@@ -25527,7 +25621,7 @@ tillbedjan                    tillbedjan
 tillbedjande                  tillbedj
 tillbedjare                   tillbedj
 tillbedjares                  tillbedjar
-tillbehöret                   tillbehöret
+tillbehöret                   tillbehör
 tillber                       tillb
 tillbett                      tillbet
 tillbragt                     tillbrag
@@ -25698,7 +25792,7 @@ tillsändas                    tillsänd
 tillsändt                     tillsänd
 tilltagande                   tilltag
 tilltagen                     tilltag
-tilltaget                     tilltaget
+tilltaget                     tilltag
 tilltagsenhet                 tilltagsen
 tilltala                      tilltal
 tilltalade                    tilltal
@@ -25714,7 +25808,7 @@ tillvaro                      tillvaro
 tillvaron                     tillvaron
 tillvarons                    tillvaron
 tillverkad                    tillverk
-tillvridet                    tillvridet
+tillvridet                    tillvrid
 tillväxt                      tillväxt
 tillägg                       tillägg
 tillägga                      tillägg
@@ -25737,13 +25831,13 @@ tillåtelse                    tillåt
 tillåtelsen                   tillåt
 tillåten                      tillåt
 tillåter                      tillåt
-tillåtet                      tillåtet
+tillåtet                      tillåt
 tillåtit                      tillåtit
 tillåtna                      tillåtn
 tillökning                    tillökning
 tillökta                      tillök
 tilt                          tilt
-timglaset                     timglaset
+timglaset                     timglas
 timjan                        timjan
 timliga                       tim
 timligheten                   tim
@@ -25802,13 +25896,13 @@ tiska                         tisk
 tiskt                         tisk
 tissla                        tissl
 tistelöborna                  tistelöb
-tistelöherrskapet             tistelöherrskapet
+tistelöherrskapet             tistelöherrskap
 tistelön                      tistelön
 tistelöns                     tistelön
 tistelöpacket                 tistelöpacket
 tistelörosen                  tistelöros
 titel                         titel
-titelbladet                   titelbladet
+titelbladet                   titelblad
 titeln                        titeln
 titelsidan                    titelsidan
 titet                         titet
@@ -26118,7 +26212,7 @@ trapprummet                   trapprummet
 trapprummets                  trapprummet
 trappsteg                     trappsteg
 trappstegen                   trappsteg
-trappsteget                   trappsteget
+trappsteget                   trappsteg
 trasa                         tras
 trasig                        tras
 trasiga                       tras
@@ -26224,7 +26318,7 @@ trofasta                      trofast
 trofaste                      trof
 trofasu                       trofasu
 trogen                        trog
-troget                        troget
+troget                        trog
 trogna                        trogn
 trogne                        trogn
 trohet                        trohet
@@ -26335,7 +26429,7 @@ träda                         träd
 trädde                        trädd
 träden                        träd
 trädens                       träd
-trädet                        trädet
+trädet                        träd
 trädgarden                    trädgard
 trädgren                      trädgr
 trädgrenar                    trädgren
@@ -26368,7 +26462,7 @@ träffat                       träff
 träffats                      träffat
 träfiade                      träfi
 trägen                        träg
-träget                        träget
+träget                        träg
 trägna                        trägn
 trägnast                      trägn
 trähinken                     trähink
@@ -26404,7 +26498,7 @@ trådgårdar                    trådgård
 trådnystan                    trådnystan
 trådsliten                    trådslit
 trådsmala                     trådsmal
-tråget                        tråget
+tråget                        tråg
 tråka                         tråk
 tråkig                        tråk
 tråkiga                       tråk
@@ -26628,7 +26722,7 @@ tvärsigenom                   tvärsigenom
 tvärstannade                  tvärstan
 tvärsäkert                    tvärsäkert
 tvärsöver                     tvärsöv
-tvärsövet                     tvärsövet
+tvärsövet                     tvärsöv
 tvärt                         tvärt
 tvärtemot                     tvärtemot
 tvärtom                       tvärtom
@@ -26650,7 +26744,7 @@ två                           två
 tvåa                          tvåa
 tvådubbla                     tvådubbl
 tvål                          tvål
-tvålfatet                     tvålfatet
+tvålfatet                     tvålfat
 tvång                         tvång
 tvånget                       tvånget
 tvångsarbete                  tvångsarbet
@@ -26691,7 +26785,7 @@ tygellost                     tygellost
 tygeln                        tygeln
 tyger                         tyg
 tygerna                       tyg
-tyget                         tyget
+tyget                         tyg
 tyglade                       tygl
 tyglar                        tygl
 tygstuvar                     tygstuv
@@ -26742,7 +26836,7 @@ täckt                         täck
 täcktes                       täck
 täckts                        täck
 tädkte                        tädk
-täget                         täget
+täget                         täg
 tägga                         tägg
 täljande                      tälj
 tälla                         täll
@@ -26806,14 +26900,14 @@ tåg                           tåg
 tåga                          tåg
 tågbygnaden                   tågbygnad
 tågen                         tåg
-tåget                         tåget
+tåget                         tåg
 tågpassagerare                tågpassager
 tågverket                     tågverket
 tågändan                      tågändan
 tål                           tål
 tåla                          tål
 tålamod                       tålamod
-tålamodet                     tålamodet
+tålamodet                     tålamod
 tålde                         tåld
 tålig                         tål
 tåliga                        tål
@@ -26909,7 +27003,7 @@ umdrande                      umdr
 umgicks                       umgick
 umgälla                       umgäll
 umgänge                       umgäng
-umgängeslivet                 umgängeslivet
+umgängeslivet                 umgängesliv
 umgängesvänner                umgängesvän
 umgänget                      umgänget
 umgås                         umgås
@@ -26929,7 +27023,7 @@ undanrödja                    undanrödj
 undanröjt                     undanröjt
 undansparkade                 undanspark
 undantag                      undantag
-undantaget                    undantaget
+undantaget                    undantag
 undcrbart                     undcrbart
 unde                          und
 under                         und
@@ -26991,7 +27085,7 @@ undermedvetna                 undermedvetn
 underordnad                   underordn
 underordnade                  underordn
 underordnar                   underordn
-underredet                    underredet
+underredet                    underred
 underrätta                    underrät
 underrättad                   underrät
 underrättade                  underrät
@@ -27113,8 +27207,8 @@ ungkarlen                     ungkarl
 ungkarls                      ungkarl
 ungkarlsbostad                ungkarlsbost
 ungkarlsliv                   ungkarlsliv
-ungkarlslivet                 ungkarlslivet
-ungkarlslivets                ungkarlslivet
+ungkarlslivet                 ungkarlsliv
+ungkarlslivets                ungkarlsliv
 ungkarlsrum                   ungkarlsrum
 ungkarlssoffa                 ungkarlssoff
 ungkarlsståndet               ungkarlsståndet
@@ -27132,7 +27226,7 @@ uniformerna                   uniform
 uniformsmössa                 uniformsmöss
 uniformsrocken                uniformsrock
 unionens                      union
-universitetet                 universitetet
+universitetet                 universitet
 unken                         unk
 unkna                         unkn
 unna                          unn
@@ -27163,10 +27257,10 @@ uppdrag                       uppdrag
 uppdraga                      uppdrag
 uppdragen                     uppdrag
 uppdrager                     uppdrag
-uppdraget                     uppdraget
+uppdraget                     uppdrag
 uppdragit                     uppdragit
 uppdragna                     uppdragn
-uppdrivet                     uppdrivet
+uppdrivet                     uppdriv
 uppdrog                       uppdrog
 uppdukad                      uppduk
 uppdyka                       uppdyk
@@ -27462,7 +27556,7 @@ uppskatta                     uppskat
 uppskjuta                     uppskjut
 uppskjutande                  uppskjut
 uppskjutas                    uppskjut
-uppskjutet                    uppskjutet
+uppskjutet                    uppskjut
 uppskjutna                    uppskjutn
 uppskriva                     uppskriv
 uppskriven                    uppskriv
@@ -27470,7 +27564,7 @@ uppskrämd                     uppskrämd
 uppskrämda                    uppskrämd
 uppslag                       uppslag
 uppslagen                     uppslag
-uppslaget                     uppslaget
+uppslaget                     uppslag
 uppslagna                     uppslagn
 uppslitna                     uppslitn
 uppslitsade                   uppslits
@@ -27497,7 +27591,7 @@ uppstigning                   uppstigning
 uppstod                       uppstod
 uppstodo                      uppstodo
 uppstofferad                  uppstoffer
-uppstruket                    uppstruket
+uppstruket                    uppstruk
 uppställa                     uppställ
 uppställda                    uppställd
 uppställt                     uppställt
@@ -27524,7 +27618,7 @@ upptackt                      upptack
 upptaga                       upptag
 upptagen                      upptag
 upptages                      upptag
-upptaget                      upptaget
+upptaget                      upptag
 upptagit                      upptagit
 upptagits                     upptagit
 upptagna                      upptagn
@@ -27543,7 +27637,7 @@ uppträdde                     uppträd
 uppträde                      uppträd
 uppträden                     uppträd
 uppträder                     uppträd
-uppträdet                     uppträdet
+uppträdet                     uppträd
 uppträtt                      uppträt
 upptäcka                      upptäck
 upptäckande                   upptäck
@@ -27691,7 +27785,7 @@ utdelaren                     utdel
 utdelning                     utdelning
 utdet                         utdet
 utdrag                        utdrag
-utdraget                      utdraget
+utdraget                      utdrag
 utdrog                        utdrog
 utdunstningen                 utdunstning
 utdöd                         utdöd
@@ -27799,7 +27893,7 @@ utlånta                       utlånt
 utlåtandet                    utlåt
 utlåter                       utlåt
 utlösning                     utlösning
-utlöst                        utlöst
+utlöst                        utlös
 utmanande                     utman
 utmark                        utmark
 utmarscherande                utmarscher
@@ -27843,7 +27937,7 @@ utrikesminister               utrikesminist
 utrop                         utrop
 utropa                        utrop
 utropade                      utrop
-utropet                       utropet
+utropet                       utrop
 utropstecken                  utropsteck
 utrusande                     utrus
 utrustad                      utrust
@@ -27893,10 +27987,10 @@ utskyndande                   utskynd
 utskämmas                     utskämm
 utslag                        utslag
 utslagen                      utslag
-utslaget                      utslaget
+utslaget                      utslag
 utslagna                      utslagn
 utsliten                      utslit
-utslitet                      utslitet
+utslitet                      utslit
 utslitna                      utslitn
 utslockna                     utslockn
 utsläckt                      utsläck
@@ -27956,7 +28050,7 @@ uttalandet                    uttal
 uttalar                       uttal
 uttalas                       uttal
 uttalat                       uttal
-uttalet                       uttalet
+uttalet                       uttal
 uttog                         uttog
 uttorkade                     uttork
 uttorkat                      uttork
@@ -28017,6 +28111,8 @@ utöfvade                      utöfv
 utöfvandet                    utöfv
 utöfvat                       utöfv
 utöfver                       utöfv
+utösa                         utös
+utöst                         utöst
 utöva                         utöv
 utövade                       utöv
 utövar                        utöv
@@ -28089,7 +28185,7 @@ vakar                         vak
 vakas                         vak
 vakat                         vak
 vaken                         vak
-vaket                         vaket
+vaket                         vak
 vakllen                       vakll
 vakna                         vakn
 vaknade                       vakn
@@ -28127,7 +28223,7 @@ valde                         vald
 valdsamt                      valdsamt
 valdt                         vald
 valerius                      valerius
-valet                         valet
+valet                         val
 valhänt                       valhänt
 valkar                        valk
 vall                          vall
@@ -28277,6 +28373,7 @@ varf                          varf
 varfor                        varf
 varför                        varför
 vari                          vari
+variabilitet                  variabilitet
 variant                       variant
 varibland                     varibland
 variden                       varid
@@ -28356,7 +28453,7 @@ vatten                        vatt
 vattenbutiken                 vattenbutik
 vattendroppar                 vattendropp
 vattenglas                    vattengl
-vattenglaset                  vattenglaset
+vattenglaset                  vattenglas
 vattenhink                    vattenhink
 vattenkamla                   vattenkaml
 vattenkannan                  vattenkannan
@@ -28451,6 +28548,7 @@ veno                          veno
 venster                       venst
 venstra                       venstr
 venus                         venus
+venöst                        venös
 ver                           ver
 verallt                       verallt
 veranda                       verand
@@ -28668,7 +28766,7 @@ villande                      vill
 villastäderna                 villastäd
 villc                         villc
 ville                         vill
-villebradet                   villebradet
+villebradet                   villebrad
 villebråd                     villebråd
 villervalla                   villervall
 villfarelse                   villfar
@@ -28678,7 +28776,7 @@ villig                        vil
 villigt                       vil
 villkor                       villk
 villkoren                     villkor
-villkoret                     villkoret
+villkoret                     villkor
 villor                        vill
 villornas                     vill
 villovägar                    villoväg
@@ -28704,7 +28802,7 @@ vindar                        vind
 vindarnas                     vind
 vindarne                      vind
 vinddrag                      vinddrag
-vinddraget                    vinddraget
+vinddraget                    vinddrag
 vinden                        vind
 vindens                       vind
 vindfläkt                     vindfläk
@@ -28718,15 +28816,15 @@ vindskammare                  vindskamm
 vindskammaren                 vindskamm
 vindskupa                     vindskup
 vindskupans                   vindskupan
-vindslitet                    vindslitet
+vindslitet                    vindslit
 vindsrummet                   vindsrummet
 vindstilla                    vindstill
 vindstrappan                  vindstrappan
 vindstöt                      vindstöt
 vinens                        vin
 viner                         vin
-vinet                         vinet
-vinets                        vinet
+vinet                         vin
+vinets                        vin
 vinflaskan                    vinflaskan
 ving                          ving
 vingar                        ving
@@ -28829,7 +28927,7 @@ visdomens                     visdom
 visdomstiden                  visdomstid
 vise                          vis
 vises                         vis
-viset                         viset
+viset                         vis
 vishet                        vis
 vishetsspråk                  vishetsspråk
 vision                        vision
@@ -28852,7 +28950,12 @@ viskning                      viskning
 viskningar                    viskning
 viskningarna                  viskning
 viskningen                    viskning
+viskositet                    viskositet
 visky                         visky
+viskös                        viskös
+viskösa                       viskös
+viskösare                     viskös
+visköst                       viskös
 visligen                      vis
 visor                         vis
 visorna                       vis
@@ -28894,7 +28997,7 @@ vistats                       vistat
 vistelse                      vist
 vistelseort                   vistelseort
 visthusdörren                 visthusdörr
-visthuset                     visthuset
+visthuset                     visthus
 vit                           vit
 vita                          vit
 vitalis                       vitalis
@@ -28932,6 +29035,7 @@ voa                           voa
 voila                         voil
 voix                          voix
 voll                          voll
+voluminöst                    voluminös
 volym                         volym
 volymer                       volym
 von                           von
@@ -29009,7 +29113,7 @@ väckta                        väck
 väckte                        väck
 väcktes                       väck
 väder                         väd
-väderbitet                    väderbitet
+väderbitet                    väderbit
 väderbitna                    väderbitn
 väderhanen                    väderhan
 väderhorn                     väderhorn
@@ -29049,7 +29153,7 @@ väggen                        vägg
 väggfast                      väggf
 väggklockan                   väggklockan
 väggskåp                      väggskåp
-väggskåpet                    väggskåpet
+väggskåpet                    väggskåp
 vägkanten                     vägkant
 vägnar                        vägn
 vägra                         vägr
@@ -29256,8 +29360,8 @@ värdinnan                     värdinnan
 värdinnans                    värdinnan
 värdshus                      värdshus
 värdshusen                    värdshus
-värdshuset                    värdshuset
-värdskapet                    värdskapet
+värdshuset                    värdshus
+värdskapet                    värdskap
 värdslig                      värds
 värdt                         värd
 värja                         värj
@@ -29407,7 +29511,7 @@ våning                        våning
 våningar                      våning
 våningen                      våning
 vånnar                        vånn
-våpet                         våpet
+våpet                         våp
 vår                           vår
 våra                          vår
 vårar                         vår
@@ -29531,7 +29635,7 @@ xxxi                          xxxi
 xxxii                         xxxii
 xxxiii                        xxxiii
 y                             y
-yaket                         yaket
+yaket                         yak
 yankees                       yanke
 yar                           yar
 yarta                         yart
@@ -29581,7 +29685,7 @@ yrket                         yrket
 yrsel                         yrsel
 yrseln                        yrseln
 yrvaken                       yrvak
-yrvaket                       yrvaket
+yrvaket                       yrvak
 yrvakna                       yrvakn
 ys                            ys
 yt                            yt
@@ -29638,7 +29742,7 @@ zuaver                        zuav
 äfvensom                      äfvensom
 äfventyr                      äfventyr
 äfventyra                     äfventyr
-äfventyret                    äfventyret
+äfventyret                    äfventyr
 äga                           äga
 äganderätten                  äganderät
 ägare                         ägar
@@ -29667,8 +29771,8 @@ zuaver                        zuav
 äintligen                     äint
 äkta                          äkt
 äktenskap                     äktenskap
-äktenskapet                   äktenskapet
-äktenskapets                  äktenskapet
+äktenskapet                   äktenskap
+äktenskapets                  äktenskap
 äktenskapliga                 äktenskap
 äktenskapsförbindelse         äktenskapsförbind
 äktenskapsskillnad            äktenskapsskilln
@@ -29677,7 +29781,7 @@ zuaver                        zuav
 äldsta                        äldst
 äldste                        äldst
 älghuvud                      älghuvud
-älghuvudet                    älghuvudet
+älghuvudet                    älghuvud
 älsk                          älsk
 älska                         älsk
 älskad                        älsk
@@ -29722,7 +29826,7 @@ zuaver                        zuav
 ämabla                        ämabl
 ämade                         ämad
 ämar                          ämar
-ämbetets                      ämbetet
+ämbetets                      ämbet
 ämbets                        ämbet
 ämbetsberk                    ämbetsberk
 ämbetsbroders                 ämbetsbroder
@@ -29746,8 +29850,8 @@ zuaver                        zuav
 ända                          änd
 ändalmål                      ändalmål
 ändamål                       ändamål
-ändamålet                     ändamålet
-ändamålets                    ändamålet
+ändamålet                     ändamål
+ändamålets                    ändamål
 ändamålslös                   ändamålslös
 ändan                         ändan
 ändas                         änd
@@ -29884,7 +29988,7 @@ zuaver                        zuav
 ävensom                       ävensom
 äventyr                       äventyr
 äventyrens                    äventyr
-äventyret                     äventyret
+äventyret                     äventyr
 äventyrligheter               äventyr
 äventyrslysten                äventyrslyst
 ävlan                         ävlan
@@ -29919,7 +30023,7 @@ zuaver                        zuav
 åjo                           åjo
 åka                           åka
 åkdon                         åkdon
-åkdonet                       åkdonet
+åkdonet                       åkdon
 åker                          åker
 åkermans                      åkerman
 åkern                         åkern
@@ -29991,7 +30095,7 @@ zuaver                        zuav
 årets                         året
 århundrade                    århundr
 århundrades                   århundr
-århundradets                  århundradet
+århundradets                  århundrad
 årlig                         årl
 årliga                        årl
 årligen                       årl
@@ -30165,7 +30269,7 @@ zuaver                        zuav
 åtsmetat                      åtsmet
 åtsnurrade                    åtsnurr
 åtstramade                    åtstram
-åtstruket                     åtstruket
+åtstruket                     åtstruk
 ått                           ått
 åtta                          ått
 åttiofjerde                   åttiofjerd
@@ -30179,12 +30283,13 @@ zuaver                        zuav
 ödas                          ödas
 ödda                          ödd
 öde                           öde
+ödematöst                     ödematös
 öden                          öden
 ödesbestämda                  ödesbestämd
 ödesbestämt                   ödesbestämt
 ödesdigert                    ödesdigert
 ödeshemman                    ödeshemman
-ödeshemmanet                  ödeshemmanet
+ödeshemmanet                  ödeshemman
 ödet                          ödet
 ödets                         ödet
 ödipus                        ödipus
@@ -30438,6 +30543,7 @@ zuaver                        zuav
 ösa                           ösa
 ösregn                        ösregn
 ösregna                       ösregn
+öst                           öst
 östan                         östan
 östanvinden                   östanvind
 öste                          öst
@@ -30464,10 +30570,10 @@ zuaver                        zuav
 överblivna                    överblivn
 överbryggad                   överbrygg
 överdrag                      överdrag
-överdraget                    överdraget
+överdraget                    överdrag
 överdriven                    överdriv
 överdriver                    överdriv
-överdrivet                    överdrivet
+överdrivet                    överdriv
 överdrivna                    överdrivn
 överdrogs                     överdrog
 överdådig                     överdåd
@@ -30501,7 +30607,7 @@ zuaver                        zuav
 övergick                      övergick
 övergiva                      övergiv
 övergiven                     övergiv
-övergivet                     övergivet
+övergivet                     övergiv
 övergivit                     övergivit
 övergivna                     övergivn
 övergjutas                    övergjut
@@ -30561,7 +30667,7 @@ zuaver                        zuav
 överrock                      överrock
 överräknade                   överräkn
 överräknandet                 överräkn
-överrösta                     överröst
+överrösta                     överrös
 översatta                     översat
 överseendets                  överseendet
 översh                        översh
@@ -30615,6 +30721,15 @@ zuaver                        zuav
 överväldigad                  överväld
 överändakastad                överändakast
 överändakastade               överändakast
+överösa                       överös
+överösas                      överös
+överöser                      överös
+överöses                      överös
+överöst                       överös
+överösta                      överös
+överöste                      överös
+överöstes                     överös
+överösts                      överös
 övning                        övning
 övningen                      övning
 övre                          övr
