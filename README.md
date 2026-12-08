@@ -13,6 +13,7 @@ Languages
 ------------
 Available : 
 - Catalan (by Orestes Sanchez Benavente orestes@estotienearreglo.es)
+- Czech
 - Danish
 - Dutch
 - English

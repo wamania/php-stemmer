@@ -2,8 +2,8 @@
 
 namespace Wamania\Snowball;
 
-use Joomla\String\StringHelper;
 use Wamania\Snowball\Stemmer\Catalan;
+use Wamania\Snowball\Stemmer\Czech;
 use Wamania\Snowball\Stemmer\Danish;
 use Wamania\Snowball\Stemmer\Dutch;
 use Wamania\Snowball\Stemmer\English;
@@ -23,6 +23,7 @@ class StemmerFactory
 {
     const LANGS = [
         Catalan::class    => ['ca', 'cat', 'catalan'],
+        Czech::class      => ['cs', 'cze', 'ces', 'czech'],
         Danish::class     => ['da', 'dan', 'danish'],
         Dutch::class      => ['nl', 'dut', 'nld', 'dutch'],
         English::class    => ['en', 'eng', 'english'],
@@ -43,7 +44,7 @@ class StemmerFactory
      */
     public static function create(string $code): Stemmer
     {
-        $code = StringHelper::strtolower($code);
+        $code = strtolower($code);
 
         foreach (self::LANGS as $classname => $isoCodes) {
             if (in_array($code, $isoCodes)) {
