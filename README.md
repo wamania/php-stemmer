@@ -24,6 +24,7 @@ Available :
 - Portuguese
 - Romanian
 - Russian
+- Sesotho (by Kamohelo Lebjane)
 - Spanish
 - Swedish
 

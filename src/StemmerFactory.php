@@ -14,6 +14,7 @@ use Wamania\Snowball\Stemmer\Norwegian;
 use Wamania\Snowball\Stemmer\Portuguese;
 use Wamania\Snowball\Stemmer\Romanian;
 use Wamania\Snowball\Stemmer\Russian;
+use Wamania\Snowball\Stemmer\Sesotho;
 use Wamania\Snowball\Stemmer\Spanish;
 use Wamania\Snowball\Stemmer\Stemmer;
 use Wamania\Snowball\Stemmer\Swedish;
@@ -33,6 +34,7 @@ class StemmerFactory
         Portuguese::class => ['pt', 'por', 'portuguese'],
         Romanian::class   => ['ro', 'rum', 'ron', 'romanian'],
         Russian::class    => ['ru', 'rus', 'russian'],
+        Sesotho::class    => ['st', 'sot', 'sesotho'],
         Spanish::class    => ['es', 'spa', 'spanish'],
         Swedish::class    => ['sv', 'swe', 'swedish']
     ];
