@@ -26,6 +26,7 @@ Available :
 - Russian
 - Spanish
 - Swedish
+- Turkish (by Evren Kapusuz Çilden)
 
 Installation
 ------------
