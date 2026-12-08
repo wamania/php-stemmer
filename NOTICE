@@ -58,6 +58,13 @@ is licensed under the Creative Commons Attribution-ShareAlike 3.0 license
 Source: snowball-data catalan/voc.txt and catalan/output.txt, from the
 Catalan Wikipedia (https://ca.wikipedia.org/) and its contributors.
 
+test/files/et.txt (Estonian) is derived in part from a dump of the Estonian
+Wikipedia and is licensed under the Creative Commons Attribution-ShareAlike 4.0
+license (CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/).
+Source: snowball-data estonian/voc.txt and estonian/output.txt, from the
+Estonian Wikipedia (https://et.wikipedia.org/) and its contributors.
+It also contains words from a test list by Linda Freienthal.
+
 All other files in test/files/ are licensed under the following license:
 
 Copyright (c) 2001, Dr Martin Porter
