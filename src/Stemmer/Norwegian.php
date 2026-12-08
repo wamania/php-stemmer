@@ -2,65 +2,96 @@
 
 namespace Wamania\Snowball\Stemmer;
 
-use Joomla\String\StringHelper;
-
 /**
+ * Norwegian stemmer.
  *
- * @link http://snowball.tartarus.org/algorithms/norwegian/stemmer.html
- * @author wamania
+ * Port of the Snowball norwegian stemming algorithm (Snowball 3.1.0,
+ * https://snowballstem.org/).
  *
+ * The Snowball algorithms are licensed under the BSD 3-Clause license, see NOTICE.
  */
 class Norwegian extends Stem
 {
     /**
      * All norwegian vowels
      */
-    protected static $vowels = array('a', 'e', 'i', 'o', 'u', 'y', 'æ', 'å', 'ø');
+    protected static $vowels = array('a', 'e', 'ê', 'i', 'o', 'ò', 'ó', 'ô', 'u', 'y', 'æ', 'å', 'ø');
 
     /**
      * {@inheritdoc}
      */
     public function stem($word)
     {
-        $this->word = StringHelper::strtolower($word);
-
-        // R2 is not used: R1 is defined in the same way as in the German stemmer
-        $this->r1();
-
-        // then R1 is adjusted so that the region before it contains at least 3 letters.
-        if ($this->r1Index < 3) {
-            $this->r1Index = 3;
-            $this->r1 = StringHelper::substr($this->word, 3);
+        if (preg_match('//u', $word) !== 1) {
+            return $word;
         }
 
-        // Do each of steps 1, 2 3 and 4.
+        $this->word = mb_strtolower($word, 'UTF-8');
+
+        // Words shorter than 3 letters are left unchanged.
+        if (mb_strlen($this->word, 'UTF-8') < 3) {
+            return $this->word;
+        }
+
+        $this->markRegions();
+
         $this->step1();
         $this->step2();
         $this->step3();
+
+        // Remove trailing apostrophe.
+        if (str_ends_with($this->word, "'")) {
+            $this->word = mb_substr($this->word, 0, -1, 'UTF-8');
+        }
 
         return $this->word;
     }
 
     /**
+     * If there's an apostrophe, R1 starts after it (to handle acronym loanwords
+     * such as "pc'en" and "ep'en"), otherwise R1 is defined in the same way as
+     * in the German stemmer. Then R1 is adjusted so that the region before it
+     * contains at least 3 letters.
+     */
+    private function markRegions()
+    {
+        $apostrophe = mb_strpos($this->word, "'", 0, 'UTF-8');
+        if ($apostrophe !== false) {
+            $this->r1Index = $apostrophe + 1;
+        } else {
+            $this->r1();
+        }
+
+        if ($this->r1Index < 3) {
+            $this->r1Index = 3;
+        }
+        $this->r1 = mb_substr($this->word, $this->r1Index, null, 'UTF-8');
+    }
+
+    /**
      * Define a valid s-ending as one of
-     * b   c   d   f   g   h   j   l   m   n   o   p   r   t   v   y   z,
+     * b   c   d   f   g   h   j   l   m   n   o   p   t   v   y   z,
+     * or r not preceded by e,
      * or k not preceded by a vowel
      *
-     * @param string $word
+     * @param string $word the word without the final s
      * @return boolean
      */
     private function hasValidSEnding($word)
     {
-        $lastLetter = StringHelper::substr($word, -1, 1);
-        if (in_array($lastLetter, array('b', 'c', 'd', 'f', 'g', 'h', 'j', 'l', 'm', 'n', 'o', 'p', 'r', 't', 'v', 'y', 'z'))) {
+        $lastLetter = mb_substr($word, -1, 1, 'UTF-8');
+        if (in_array($lastLetter, array('b', 'c', 'd', 'f', 'g', 'h', 'j', 'l', 'm', 'n', 'o', 'p', 't', 'v', 'y', 'z'), true)) {
             return true;
         }
-        if ($lastLetter == 'k') {
-            $beforeLetter = StringHelper::substr($word, -2, 1);
-            if (!in_array($beforeLetter, self::$vowels)) {
-                return true;
-            }
+
+        $beforeLetter = mb_substr($word, -2, 1, 'UTF-8');
+        if ($lastLetter === 'r') {
+            return $beforeLetter !== 'e';
         }
+        if ($lastLetter === 'k') {
+            return $beforeLetter !== '' && !isset($this->vowelSet[$beforeLetter]);
+        }
+
         return false;
     }
 
@@ -70,32 +101,55 @@ class Norwegian extends Stem
      */
     private function step1()
     {
-        //  erte   ert
-        //      replace with er
-        if ( ($position = $this->searchIfInR1(array('erte', 'ert'))) !== false) {
-            $this->word = preg_replace('#(erte|ert)$#u', 'er', $this->word);
-            return true;
-        }
-
-         // a   e   ede   ande   ende   ane   ene   hetene   en   heten   ar   er   heter   as   es   edes   endes   enes   hetenes   ens   hetens   ers   ets   et   het   ast
+        // a   e   ede   ande   ende   ane   ene   hetene   en   heten   ar   er   heter   as   es   edes   endes   enes   hetenes   ens   hetens   ets   et   het   ast
         //      delete
-        if ( ($position = $this->searchIfInR1(array(
-            'hetenes', 'hetene', 'hetens', 'heten', 'endes', 'heter', 'ande', 'ende', 'enes', 'edes', 'ede', 'ane',
-            'ene', 'het', 'ers', 'ets', 'ast', 'ens', 'en', 'ar', 'er', 'as', 'es', 'et', 'a', 'e'
-        ))) !== false) {
-            $this->word = StringHelper::substr($this->word, 0, $position);
+        // ers
+        //      delete if not preceded by amm ast ind kap kk lt nk omm pp v øst
+        //      (but do delete after giv hav skap)
+        // s
+        //      delete if preceded by a valid s-ending
+        // erte   ert
+        //      replace with er
+        $position = $this->searchIfInR1(array(
+            'hetenes', 'hetene', 'hetens', 'heten', 'heter', 'endes', 'ande', 'ende', 'enes', 'edes', 'erte',
+            'ede', 'ane', 'ene', 'het', 'ers', 'ets', 'ast', 'ens', 'ert', 'en', 'ar', 'er', 'as', 'es', 'et',
+            'a', 'e', 's'
+        ));
+        if ($position === false) {
+            return false;
+        }
+
+        $suffix = mb_substr($this->word, $position, null, 'UTF-8');
+        $stem = mb_substr($this->word, 0, $position, 'UTF-8');
+
+        if ($suffix === 'erte' || $suffix === 'ert') {
+            $this->word = $stem . 'er';
             return true;
         }
 
-        //  s
-        //      delete if preceded by a valid s-ending
-        if ( ($position = $this->searchIfInR1(array('s'))) !== false) {
-            $word = StringHelper::substr($this->word, 0, $position);
-            if ($this->hasValidSEnding($word)) {
-                $this->word = $word;
+        if ($suffix === 'ers') {
+            if (str_ends_with($stem, 'giv') || str_ends_with($stem, 'hav') || str_ends_with($stem, 'skap')) {
+                $this->word = $stem;
+                return true;
+            }
+            foreach (array('amm', 'ast', 'ind', 'kap', 'kk', 'lt', 'nk', 'omm', 'pp', 'v', 'øst') as $ending) {
+                if (str_ends_with($stem, $ending)) {
+                    return true;
+                }
+            }
+            $this->word = $stem;
+            return true;
+        }
+
+        if ($suffix === 's') {
+            if ($this->hasValidSEnding($stem)) {
+                $this->word = $stem;
             }
             return true;
         }
+
+        $this->word = $stem;
+        return true;
     }
 
     /**
@@ -105,7 +159,7 @@ class Norwegian extends Stem
     private function step2()
     {
         if ($this->searchIfInR1(array('dt', 'vt')) !== false) {
-            $this->word = StringHelper::substr($this->word, 0, -1);
+            $this->word = mb_substr($this->word, 0, -1, 'UTF-8');
         }
     }
 
@@ -119,7 +173,7 @@ class Norwegian extends Stem
         if ( ($position = $this->searchIfInR1(array(
             'hetslov', 'eleg', 'elov', 'slov', 'elig', 'eig', 'lig', 'els', 'lov', 'leg', 'ig'
         ))) !== false) {
-            $this->word = StringHelper::substr($this->word, 0, $position);
+            $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
         }
     }
 }
