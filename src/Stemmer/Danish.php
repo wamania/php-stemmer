@@ -3,10 +3,12 @@
 namespace Wamania\Snowball\Stemmer;
 
 /**
+ * Danish stemmer.
  *
- * @link http://snowball.tartarus.org/algorithms/danish/stemmer.html
- * @author wamania
+ * Port of the Snowball danish stemming algorithm (Snowball 3.1.0,
+ * https://snowballstem.org/).
  *
+ * The Snowball algorithms are licensed under the BSD 3-Clause license, see NOTICE.
  */
 class Danish extends Stem
 {
@@ -16,19 +18,31 @@ class Danish extends Stem
     protected static $vowels = array('a', 'e', 'i', 'o', 'u', 'y', 'æ', 'å', 'ø');
 
     /**
+     * Consonants which get undoubled in step 4
+     * @var array<string, int>
+     */
+    private static $undoubleConsonants = array(
+        'b' => 1, 'd' => 1, 'f' => 1, 'g' => 1, 'k' => 1, 'l' => 1, 'm' => 1,
+        'n' => 1, 'p' => 1, 'r' => 1, 's' => 1, 't' => 1,
+    );
+
+    /**
      * {@inheritdoc}
      */
     public function stem($word): string
     {
+        if (preg_match('//u', $word) !== 1) {
+            return $word;
+        }
+
         $this->word = mb_strtolower($word, 'UTF-8');
 
-        // R2 is not used: R1 is defined in the same way as in the German stemmer
-        $this->r1();
-
+        // R2 is not used: R1 is defined in the same way as in the German stemmer,
+        // except that it starts after an apostrophe if there is one,
         // then R1 is adjusted so that the region before it contains at least 3 letters.
-        if ($this->r1Index < 3) {
-            $this->r1Index = 3;
-            $this->r1 = mb_substr($this->word, 3, null, 'UTF-8');
+        // Words of less than 3 letters are left unchanged.
+        if (!$this->markRegions()) {
+            return $this->word;
         }
 
         // Do each of steps 1, 2 3 and 4.
@@ -37,12 +51,59 @@ class Danish extends Stem
         $this->step3();
         $this->step4();
 
+        // Remove a trailing apostrophe.
+        if (str_ends_with($this->word, "'")) {
+            $this->word = mb_substr($this->word, 0, -1, 'UTF-8');
+        }
+
         return $this->word;
     }
 
     /**
+     * If there's an apostrophe, R1 starts after it (to handle acronym loanwords such as "pc'en" and "ep'en").
+     * Otherwise R1 is the region after the first non-vowel following a vowel, or the end of the word.
+     * Then R1 is adjusted so that the region before it contains at least 3 letters.
+     *
+     * @return bool false if the word has less than 3 letters (it is not stemmed at all)
+     */
+    private function markRegions()
+    {
+        $letters = $this->letters($this->word);
+        $length = count($letters);
+        if ($length < 3) {
+            return false;
+        }
+
+        $index = $length;
+        $apostrophe = array_search("'", $letters, true);
+        if ($apostrophe !== false) {
+            $index = $apostrophe + 1;
+        } else {
+            $vowelFound = false;
+            for ($i = 0; $i < $length; $i++) {
+                $isVowel = isset($this->vowelSet[$letters[$i]]);
+                if ($isVowel) {
+                    $vowelFound = true;
+                } elseif ($vowelFound) {
+                    $index = $i + 1;
+                    break;
+                }
+            }
+        }
+
+        if ($index < 3) {
+            $index = 3;
+        }
+
+        $this->r1Index = $index;
+        $this->r1 = mb_substr($this->word, $index, null, 'UTF-8');
+
+        return true;
+    }
+
+    /**
      * Define a valid s-ending as one of
-     * a   b   c   d   f   g   h   j   k   l   m   n   o   p   r   t   v   y   z   å
+     * a   b   c   d   f   g   h   j   k   l   m   n   o   p   r   t   v   y   z   å   '
      *
      * @param string $word
      * @return boolean
@@ -50,7 +111,7 @@ class Danish extends Stem
     private function hasValidSEnding($word)
     {
         $lastLetter = mb_substr($word, -1, 1, 'UTF-8');
-        return in_array($lastLetter, array('a', 'b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'r', 't', 'v', 'y', 'z', 'å'));
+        return in_array($lastLetter, array('a', 'b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'r', 't', 'v', 'y', 'z', 'å', "'"), true);
     }
 
     /**
@@ -122,7 +183,9 @@ class Danish extends Stem
 
     /**
      * Step 4: undouble
-     * If the word ends with double consonant in R1, remove one of the consonants.
+     * If the word ends with a double consonant in R1, where the consonant is one of
+     *      b   d   f   g   k   l   m   n   p   r   s   t
+     * remove one of the consonants.
      */
     private function step4()
     {
@@ -132,7 +195,7 @@ class Danish extends Stem
         }
 
         $lastLetter = mb_substr($this->word, -1, 1, 'UTF-8');
-        if (isset($this->vowelSet[$lastLetter])) {
+        if (!isset(self::$undoubleConsonants[$lastLetter])) {
             return false;
         }
         $beforeLastLetter = mb_substr($this->word, -2, 1, 'UTF-8');

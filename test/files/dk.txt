@@ -1524,6 +1524,7 @@ batseba                       batseba
 batsjua                       batsjua
 bavde                         bavd
 bazluts                       bazlut
+bbc's                         bbc
 bdellium                      bdellium
 be                            be
 bealja                        bealja
@@ -3074,6 +3075,12 @@ børnlille                     børnlil
 børns                         børn
 børte                         børt
 c                             c
+cd'en                         cd
+cd'ens                        cd
+cd'er                         cd
+cd'ere                        cd
+cd'erne                       cd
+cd's                          cd
 ceder                         ced
 cederbjælker                  cederbjælk
 cederbrædder                  cederbræd
@@ -3408,6 +3415,9 @@ disse                         dis
 disses                        dis
 dit                           dit
 divanen                       divan
+dj'en                         dj
+dj'ing                        dj'ing
+dj's                          dj
 djærve                        djærv
 djævel                        djævel
 djævelen                      djævel
@@ -3648,6 +3658,11 @@ dura                          dura
 dut                           dut
 dvale                         dval
 dvalens                       dval
+dvd'en                        dvd
+dvd'er                        dvd
+dvd'ere                       dvd
+dvd'erne                      dvd
+dvd's                         dvd
 dvæle                         dvæl
 dvælede                       dvæled
 dvæler                        dvæl
@@ -4050,6 +4065,7 @@ ekron                         ekron
 ekroniterne                   ekronit
 ekrons                        ekron
 eksempel                      eksempel
+eksisterende                  eksist
 el                            el
 ela                           ela
 elaja                         elaja
@@ -4315,6 +4331,11 @@ enstemmigt                    enstem
 enten                         ent
 entling                       entling
 enøjet                        enøj
+ep'en                         ep
+ep'ens                        ep
+ep'er                         ep
+ep'erne                       ep
+ep's                          ep
 epafras                       epafra
 epafroditus                   epafroditus
 epikuræiske                   epikuræisk
@@ -8227,7 +8248,6 @@ hezron                        hezron
 hezroniternes                 hezronit
 hezrons                       hezron
 heztoniternes                 heztonit
-hherren                       hher
 hibrot                        hibrot
 hid                           hid
 hiddaj                        hiddaj
@@ -12113,6 +12133,11 @@ lovsyng                       lovsyng
 lovsynge                      lovsyng
 lovsynger                     lovsyng
 lovudlægning                  lovudlægning
+lp'en                         lp
+lp'ens                        lp
+lp'er                         lp
+lp'erne                       lp
+lp's                          lp
 lsraels                       lsrael
 lte                           lte
 ltning                        ltning
@@ -13924,6 +13949,7 @@ nettet                        net
 nettop                        nettop
 nezias                        nezia
 nezib                         nezib
+nfl's                         nfl
 ngstelse                      ngstels
 ni                            ni
 nibhaz                        nibhaz
@@ -14190,6 +14216,7 @@ nøl                           nøl
 nøle                          nøl
 nøler                         nøl
 o                             o
+o'brien                       o'bri
 obadias                       obadia
 obadja                        obadja
 obadjas                       obadja
@@ -15301,6 +15328,11 @@ paukers                       pauk
 pauluner                      paulun
 paulus                        paulus
 pazzez                        pazzez
+pc'en                         pc
+pc'ens                        pc
+pc'er                         pc
+pc'ere                        pc
+pc'erne                       pc
 pe                            pe
 peb                           peb
 pedael                        pedael
@@ -19230,6 +19262,8 @@ stside                        stsid
 stsiden                       stsid
 stub                          stub
 stubben                       stub
+studerende                    stud
+studerendes                   stud
 studs                         stud
 studse                        studs
 studsed                       studsed
@@ -21096,6 +21130,10 @@ tusindførere                  tusindfør
 tusindføreren                 tusindfør
 tusindførerne                 tusindfør
 tusindvis                     tusindvis
+tv'er                         tv
+tv'et                         tv
+tv'ets                        tv
+tv's                          tv
 tvang                         tvang
 tvangshuset                   tvangshus
 tvedelt                       tvedelt
@@ -22162,6 +22200,7 @@ undtaget                      undtag
 undtog                        undtog
 undveg                        undveg
 undviger                      undv
+unesco's                      unesco
 ung                           ung
 ungdom                        ungdom
 ungdommelige                  ungdom
