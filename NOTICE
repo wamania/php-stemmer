@@ -58,6 +58,14 @@ is licensed under the Creative Commons Attribution-ShareAlike 3.0 license
 Source: snowball-data catalan/voc.txt and catalan/output.txt, from the
 Catalan Wikipedia (https://ca.wikipedia.org/) and its contributors.
 
+test/files/fi.txt (Finnish) is derived in part from a dump of the Finnish
+Wikipedia and is licensed under the Creative Commons Attribution-ShareAlike 3.0
+license (CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/).
+Source: snowball-data finnish/voc.txt and finnish/output.txt, from the
+Finnish Wikipedia (https://fi.wikipedia.org/) and its contributors. The list
+also contains words from the original Snowball Finnish word list, which is
+licensed under the BSD 3-Clause license below.
+
 All other files in test/files/ are licensed under the following license:
 
 Copyright (c) 2001, Dr Martin Porter
