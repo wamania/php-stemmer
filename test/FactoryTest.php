@@ -53,6 +53,9 @@ class FactoryTest extends TestCase
             'sv' => 'Wamania\\Snowball\\Stemmer\\Swedish',
             'swe' => 'Wamania\\Snowball\\Stemmer\\Swedish',
             'swedish' => 'Wamania\\Snowball\\Stemmer\\Swedish',
+            'tr' => 'Wamania\\Snowball\\Stemmer\\Turkish',
+            'tur' => 'Wamania\\Snowball\\Stemmer\\Turkish',
+            'turkish' => 'Wamania\\Snowball\\Stemmer\\Turkish',
         ];
 
         foreach ($isoCodes as $isoCode => $classname) {

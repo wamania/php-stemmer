@@ -2,7 +2,6 @@
 
 namespace Wamania\Snowball\Stemmer;
 
-use Joomla\String\StringHelper;
 use Wamania\Snowball\Transliterate;
 
 /**
@@ -23,7 +22,7 @@ class Spanish extends Stem
      */
     public function stem($word)
     {
-        $this->word = StringHelper::strtolower($word);
+        $this->word = mb_strtolower($word, 'UTF-8');
 
         $this->rv();
         $this->r1();
@@ -67,7 +66,7 @@ class Spanish extends Stem
     private function step0()
     {
         if ( ($position = $this->searchIfInRv(array('selas', 'selos', 'las', 'los', 'les', 'nos', 'selo', 'sela', 'me', 'se', 'la', 'le', 'lo' ))) != false) {
-            $suffixe = StringHelper::substr($this->word, $position);
+            $suffixe = mb_substr($this->word, $position, null, 'UTF-8');
 
             // a
             $a = array('iéndo', 'ándo', 'ár', 'ér', 'ír');
@@ -76,11 +75,11 @@ class Spanish extends Stem
             }, $a);
 
             if ( ($position2 = $this->searchIfInRv($a)) !== false) {
-                $suffixe2 = StringHelper::substr($this->word, $position2);
+                $suffixe2 = mb_substr($this->word, $position2, null, 'UTF-8');
                 $suffixe2 = Transliterate::utf8_latin_to_ascii($suffixe2); // unaccent
-                $this->word = StringHelper::substr($this->word, 0, $position2);
+                $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
                 $this->word .= $suffixe2;
-                $this->word = StringHelper::substr($this->word, 0, $position);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
                 return true;
             }
 
@@ -91,15 +90,15 @@ class Spanish extends Stem
             }, $b);
 
             if ( ($position2 = $this->searchIfInRv($b)) !== false) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
                 return true;
             }
 
             // c
             if ( ($position2 = $this->searchIfInRv(array('yendo' . $suffixe))) != false) {
-                $before = StringHelper::substr($this->word, ($position2-1), 1);
+                $before = mb_substr($this->word, ($position2-1), 1, 'UTF-8');
                 if ($before == 'u') {
-                    $this->word = StringHelper::substr($this->word, 0, $position);
+                    $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
                     return true;
                 }
             }
@@ -121,7 +120,7 @@ class Spanish extends Stem
             'ible', 'ables', 'able', 'ismos', 'ismo', 'icas', 'icos', 'ica', 'ico', 'anzas', 'anza'))) != false) {
 
             if ($this->inR2($position)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
             }
             return true;
         }
@@ -133,11 +132,11 @@ class Spanish extends Stem
             'adoras', 'adora', 'aciones', 'ación', 'adores', 'ador', 'antes', 'ante', 'ancias', 'ancia'))) != false) {
 
             if ($this->inR2($position)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
             }
 
             if ( ($position2 = $this->searchIfInR2(array('ic')))) {
-                $this->word = StringHelper::substr($this->word, 0, $position2);
+                $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
             }
             return true;
         }
@@ -177,19 +176,19 @@ class Spanish extends Stem
 
             // delete if in R1
             if ($this->inR1($position)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
             }
 
             // if preceded by iv, delete if in R2 (and if further preceded by at, delete if in R2), otherwise,
             if ( ($position2 = $this->searchIfInR2(array('iv'))) !== false) {
-                $this->word = StringHelper::substr($this->word, 0, $position2);
+                $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
                 if ( ($position3 = $this->searchIfInR2(array('at'))) !== false) {
-                    $this->word = StringHelper::substr($this->word, 0, $position3);
+                    $this->word = mb_substr($this->word, 0, $position3, 'UTF-8');
                 }
 
             // if preceded by os, ic or ad, delete if in R2
             } elseif ( ($position4 = $this->searchIfInR2(array('os', 'ic', 'ad'))) != false) {
-                $this->word = StringHelper::substr($this->word, 0, $position4);
+                $this->word = mb_substr($this->word, 0, $position4, 'UTF-8');
             }
             return true;
         }
@@ -201,12 +200,12 @@ class Spanish extends Stem
 
             // delete if in R2
             if ($this->inR2($position)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
             }
 
             // if preceded by ante, able or ible, delete if in R2
             if ( ($position2 = $this->searchIfInR2(array('ante', 'able', 'ible'))) != false) {
-                $this->word = StringHelper::substr($this->word, 0, $position2);
+                $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
             }
             return true;
         }
@@ -218,12 +217,12 @@ class Spanish extends Stem
 
             // delete if in R2
             if ($this->inR2($position)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
             }
 
             // if preceded by abil, ic or iv, delete if in R2
             if ( ($position2 = $this->searchIfInR2(array('abil', 'ic', 'iv'))) != false) {
-                $this->word = StringHelper::substr($this->word, 0, $position2);
+                $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
             }
             return true;
         }
@@ -235,12 +234,12 @@ class Spanish extends Stem
 
             // delete if in R2
             if ($this->inR2($position)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
             }
 
             // if preceded by at, delete if in R2
             if ( ($position2 = $this->searchIfInR2(array('at'))) != false) {
-                $this->word = StringHelper::substr($this->word, 0, $position2);
+                $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
             }
             return true;
         }
@@ -258,9 +257,9 @@ class Spanish extends Stem
         if ( ($position = $this->searchIfInRv(array(
             'yamos', 'yendo', 'yeron', 'yan', 'yen', 'yais', 'yas', 'yes', 'yo', 'yó', 'ya', 'ye'))) != false) {
 
-            $before = StringHelper::substr($this->word, ($position-1), 1);
+            $before = mb_substr($this->word, ($position-1), 1, 'UTF-8');
             if ($before == 'u') {
-                $this->word = StringHelper::substr($this->word, 0, $position);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
                 return true;
             }
         }
@@ -285,17 +284,17 @@ class Spanish extends Stem
             'aré', 'erá', 'eré', 'áis', 'ías', 'irá', 'iré', 'aba', 'ían', 'ada', 'ara', 'ase', 'ida', 'ado', 'ido', 'ará',
             'ad', 'ed', 'id', 'ís', 'ió', 'ar', 'er', 'ir', 'as', 'ía', 'an'
         ))) != false) {
-            $this->word = StringHelper::substr($this->word, 0, $position);
+            $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
             return true;
         }
 
         // en   es   éis   emos
         //      delete, and if preceded by gu delete the u (the gu need not be in RV)
         if ( ($position = $this->searchIfInRv(array('éis', 'emos', 'en', 'es'))) != false) {
-            $this->word = StringHelper::substr($this->word, 0, $position);
+            $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
 
             if ( ($position2 = $this->search(array('gu'))) != false) {
-                $this->word = StringHelper::substr($this->word, 0, ($position2+1));
+                $this->word = mb_substr($this->word, 0, ($position2+1), 'UTF-8');
             }
 
 
@@ -314,19 +313,19 @@ class Spanish extends Stem
         // os   a   o   á   í   ó
         //      delete if in RV
         if ( ($position = $this->searchIfInRv(array('os', 'a', 'o', 'á', 'í', 'ó'))) != false) {
-            $this->word = StringHelper::substr($this->word, 0, $position);
+            $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
             return true;
         }
 
         // e   é
         //      delete if in RV, and if preceded by gu with the u in RV delete the u
         if ( ($position = $this->searchIfInRv(array('e', 'é'))) != false) {
-            $this->word = StringHelper::substr($this->word, 0, $position);
+            $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
 
             if ( ($position2 = $this->searchIfInRv(array('u'))) != false) {
-                $before = StringHelper::substr($this->word, ($position2-1), 1);
+                $before = mb_substr($this->word, ($position2-1), 1, 'UTF-8');
                 if ($before == 'g') {
-                    $this->word = StringHelper::substr($this->word, 0, $position2);
+                    $this->word = mb_substr($this->word, 0, $position2, 'UTF-8');
                     return true;
                 }
             }
