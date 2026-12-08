@@ -3,11 +3,12 @@
 namespace Wamania\Snowball\Stemmer;
 
 /**
- * English Porter 2
+ * English stemmer.
  *
- * @link http://snowball.tartarus.org/algorithms/english/stemmer.html
- * @author wamania
+ * Port of the Snowball english stemming algorithm (Snowball 3.1.0,
+ * https://snowballstem.org/).
  *
+ * The Snowball algorithms are licensed under the BSD 3-Clause license, see NOTICE.
  */
 class English extends Stem
 {
@@ -21,46 +22,111 @@ class English extends Stem
     protected static $liEnding = array('c', 'd', 'e', 'g', 'h', 'k', 'm', 'n', 'r', 't');
 
     /**
+     * Words stemmed by exception1 (an empty string leaves the word invariant)
+     * @var array<string, string>
+     */
+    private static $exceptions1 = array(
+        // special changes
+        'skis'   => 'ski',
+        'skies'  => 'sky',
+        // special -LY cases
+        'idly'   => 'idl',
+        'gently' => 'gentl',
+        'ugly'   => 'ugli',
+        'early'  => 'earli',
+        'only'   => 'onli',
+        'singly' => 'singl',
+        // invariant forms
+        'sky'    => 'sky',
+        'news'   => 'news',
+        'howe'   => 'howe',
+        // not plural forms
+        'atlas'  => 'atlas',
+        'cosmos' => 'cosmos',
+        'bias'   => 'bias',
+        'andes'  => 'andes',
+    );
+
+    /**
+     * Prefixes after which R1 starts (instead of the usual R1 definition)
+     * @var string[]
+     */
+    private static $regionPrefixes = array(
+        'univers', 'commun', 'arsen', 'emerg', 'gener', 'inter', 'later', 'organ', 'past',
+    );
+
+    /**
+     * Step 2: suffixes (longest first) and their replacement
+     * @var array<string, string>
+     */
+    private static $step2Suffixes = array(
+        'ational' => 'ate',
+        'ization' => 'ize',
+        'iveness' => 'ive',
+        'fulness' => 'ful',
+        'ousness' => 'ous',
+        'tional'  => 'tion',
+        'biliti'  => 'ble',
+        'lessli'  => 'less',
+        'entli'   => 'ent',
+        'ation'   => 'ate',
+        'alism'   => 'al',
+        'aliti'   => 'al',
+        'ousli'   => 'ous',
+        'iviti'   => 'ive',
+        'fulli'   => 'ful',
+        'ogist'   => 'og',
+        'enci'    => 'ence',
+        'anci'    => 'ance',
+        'abli'    => 'able',
+        'izer'    => 'ize',
+        'ator'    => 'ate',
+        'alli'    => 'al',
+        'bli'     => 'ble',
+        'ogi'     => 'og',
+        'li'      => '',
+    );
+
+    /**
+     * Step 3: suffixes (longest first) and their replacement
+     * @var array<string, string>
+     */
+    private static $step3Suffixes = array(
+        'ational' => 'ate',
+        'tional'  => 'tion',
+        'alize'   => 'al',
+        'icate'   => 'ic',
+        'iciti'   => 'ic',
+        'ative'   => '',
+        'ical'    => 'ic',
+        'ness'    => '',
+        'ful'     => '',
+    );
+
+    /**
      * {@inheritdoc}
      */
     public function stem($word)
     {
-        if (mb_strlen($word, 'UTF-8') < 3) {
+        if (preg_match('//u', $word) !== 1) {
             return $word;
         }
 
         $this->word = mb_strtolower($word, 'UTF-8');
 
         // exceptions
-        if (null !== ($word = $this->exception1())) {
-            return $word;
+        if (isset(self::$exceptions1[$this->word])) {
+            return self::$exceptions1[$this->word];
         }
 
-
-        // Remove initial ', if present.
-        $first = mb_substr($this->word, 0, 1, 'UTF-8');
-        if ($first == "'") {
-            $this->word = mb_substr($this->word, 1, null, 'UTF-8');
+        if (mb_strlen($this->word, 'UTF-8') < 3) {
+            return $this->word;
         }
 
-        // Set initial y, or y after a vowel, to Y
-        if ($first == 'y') {
-            $this->word = preg_replace('#^y#u', 'Y', $this->word);
-        }
-        $this->word = preg_replace('#(['.$this->plainVowels.'])y#u', '$1Y', $this->word);
+        $this->prelude();
+        $this->markRegions();
 
-        $this->r1();
-        $this->exceptionR1();
-        $this->r2();
-
-        $this->step0();
         $this->step1a();
-
-        // exceptions 2
-        if (null !== ($word = $this->exception2())) {
-            return $word;
-        }
-
         $this->step1b();
         $this->step1c();
         $this->step2();
@@ -73,521 +139,402 @@ class English extends Stem
     }
 
     /**
-     * Step 0
-     * Remove ', 's, 's'
+     * Remove initial ', if present. Then set initial y, or y after a vowel, to Y
      */
-    private function step0()
+    private function prelude()
     {
-        if ( ($position = $this->search(array("'s'", "'s", "'"))) !== false) {
-            $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
+        if (str_starts_with($this->word, "'")) {
+            $this->word = substr($this->word, 1);
+        }
+
+        $letters = $this->letters($this->word);
+        $length = count($letters);
+
+        if ($length > 0 && $letters[0] == 'y') {
+            $letters[0] = 'Y';
+        }
+        for ($i = 1; $i < $length; $i++) {
+            if ($letters[$i] == 'y' && isset($this->vowelSet[$letters[$i - 1]])) {
+                $letters[$i] = 'Y';
+            }
+        }
+
+        $this->word = implode('', $letters);
+    }
+
+    /**
+     * R1 is the region after the first non-vowel following a vowel, or the end of the word.
+     * If the word begins gener, commun, arsen, past, univers, later, emerg, organ or inter,
+     * R1 is the region after it instead.
+     * R2 is the region after the first non-vowel following a vowel in R1, or the end of the word.
+     */
+    private function markRegions()
+    {
+        $letters = $this->letters($this->word);
+        $length = count($letters);
+
+        $this->r1Index = $length;
+        $this->r2Index = $length;
+
+        $p1 = null;
+        foreach (self::$regionPrefixes as $prefix) {
+            if (str_starts_with($this->word, $prefix)) {
+                $p1 = strlen($prefix);
+                break;
+            }
+        }
+        if ($p1 === null) {
+            $p1 = $this->regionAfter($letters, 0);
+            if ($p1 === null) {
+                return;
+            }
+        }
+        $this->r1Index = $p1;
+
+        $p2 = $this->regionAfter($letters, $p1);
+        if ($p2 !== null) {
+            $this->r2Index = $p2;
         }
     }
 
+    /**
+     * Position after the first non-vowel following a vowel, starting at $start (null if there is none)
+     *
+     * @param string[] $letters
+     * @param int $start
+     *
+     * @return int|null
+     */
+    private function regionAfter(array $letters, $start)
+    {
+        $length = count($letters);
+
+        for ($i = $start; $i < $length; $i++) {
+            if (isset($this->vowelSet[$letters[$i]])) {
+                for ($j = $i + 1; $j < $length; $j++) {
+                    if (!isset($this->vowelSet[$letters[$j]])) {
+                        return $j + 1;
+                    }
+                }
+
+                return null;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Step 1a
+     * '   's   's'
+     *      remove (if present)
+     * Then search for the longest among the following suffixes, and perform the action indicated.
+     * sses
+     *      replace by ss
+     * ied+   ies*
+     *      replace by i if preceded by more than one letter, otherwise by ie (so ties -> tie, cries -> cri)
+     * s
+     *      delete if the preceding word part contains a vowel not immediately before the s
+     *      (so gas and this retain the s, gaps and kiwis lose it)
+     * us+   ss
+     *      do nothing
+     */
     private function step1a()
     {
-        // sses
-        //      replace by ss
-        if ( ($position = $this->search(array('sses'))) !== false) {
-            $this->word = preg_replace('#(sses)$#u', 'ss', $this->word);
-            return true;
+        if (($position = $this->search(array("'s'", "'s", "'"))) !== false) {
+            $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
         }
 
-        // ied+   ies*
-        //      replace by i if preceded by more than one letter, otherwise by ie (so ties -> tie, cries -> cri)
-        if ( ($position = $this->search(array('ied', 'ies'))) !== false) {
-            if ($position > 1) {
-                $this->word = preg_replace('#(ied|ies)$#u', 'i', $this->word);
-
-            } else {
-                $this->word = preg_replace('#(ied|ies)$#u', 'ie', $this->word);
-            }
-            return true;
+        if (($position = $this->search(array('sses', 'ied', 'ies', 'ss', 'us', 's'))) === false) {
+            return;
         }
+        $suffix = mb_substr($this->word, $position, null, 'UTF-8');
+        $before = mb_substr($this->word, 0, $position, 'UTF-8');
 
-        // us+   ss
-        //  do nothing
-        if ( ($position = $this->search(array('us', 'ss'))) !== false) {
-            return true;
-        }
+        switch ($suffix) {
+            case 'sses':
+                $this->word = $before . 'ss';
+                break;
 
-        // s
-        //      delete if the preceding word part contains a vowel not immediately before the s (so gas and this retain the s, gaps and kiwis lose it)
-        if ( ($position = $this->search(array('s'))) !== false) {
-            for ($i=0; $i<$position-1; $i++) {
-                $letter = mb_substr($this->word, $i, 1, 'UTF-8');
+            case 'ied':
+            case 'ies':
+                $this->word = $before . ($position > 1 ? 'i' : 'ie');
+                break;
 
-                if (isset($this->vowelSet[$letter])) {
-                    $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-                    return true;
+            case 's':
+                if ($this->containsVowel(mb_substr($before, 0, -1, 'UTF-8'))) {
+                    $this->word = $before;
                 }
-            }
-            return true;
+                break;
         }
-
-        return false;
     }
 
     /**
      * Step 1b
+     * Search for the longest among the following suffixes, and perform the action indicated.
+     * eed   eedly
+     *      replace by ee if in R1 (but leave proceed, exceed and succeed (and -ly forms) unchanged)
+     * ing
+     *      if the word is a non-vowel followed by y and ing, replace ying by ie (dying -> die),
+     *      if the word is inning, outing, canning, herring, earring or evening, leave it unchanged,
+     *      otherwise handle it like ed
+     * ed   edly   ingly   ing
+     *      delete if the preceding word part contains a vowel, and after the deletion:
+     *      if the word ends at, bl or iz add e (so luxuriat -> luxuriate), or
+     *      if the word ends with a double (bb dd ff gg mm nn pp rr tt) remove the last letter
+     *      (so hopp -> hop), unless the word is a, e or o followed by the double (so add, egg, off stay), or
+     *      if the word is short (ends in a short syllable and R1 is empty), add e (so hop -> hope)
      */
     private function step1b()
     {
-        // eed   eedly+
-        //      replace by ee if in R1
-        if ( ($position = $this->search(array('eedly', 'eed'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(eedly|eed)$#u', 'ee', $this->word);
+        if (($position = $this->search(array('eedly', 'ingly', 'edly', 'eed', 'ing', 'ed'))) === false) {
+            return;
+        }
+        $suffix = mb_substr($this->word, $position, null, 'UTF-8');
+        $before = mb_substr($this->word, 0, $position, 'UTF-8');
+
+        if ($suffix == 'eed' || $suffix == 'eedly') {
+            if ($this->inR1($position) && !in_array($before, array('proc', 'exc', 'succ'), true)) {
+                $this->word = $before . 'ee';
             }
-            return true;
+            return;
         }
 
-        // ed   edly+   ing   ingly+
-        //      delete if the preceding word part contains a vowel, and after the deletion:
-        //      if the word ends at, bl or iz add e (so luxuriat -> luxuriate), or
-        //      if the word ends with a double remove the last letter (so hopp -> hop), or
-        //      if the word is short, add e (so hop -> hope)
-        if ( ($position = $this->search(array('edly', 'ingly', 'ed', 'ing'))) !== false) {
-            for ($i=0; $i<$position; $i++) {
-                $letter = mb_substr($this->word, $i, 1, 'UTF-8');
-
-                if (isset($this->vowelSet[$letter])) {
-                    $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-
-                    if ($this->search(array('at', 'bl', 'iz')) !== false) {
-                        $this->word .= 'e';
-
-                    } elseif ( ($position2 = $this->search(self::$doubles)) !== false) {
-                        $this->word = mb_substr($this->word, 0, ($position2+1), 'UTF-8');
-
-                    } elseif ($this->isShort()) {
-                        $this->word .= 'e';
-                    }
-
-                    return true;
-                }
+        if ($suffix == 'ing') {
+            // dying -> die, lying -> lie, tying -> tie, vying -> vie
+            $letters = $this->letters($before);
+            if (count($letters) == 2 && $letters[1] == 'y' && !isset($this->vowelSet[$letters[0]])) {
+                $this->word = $letters[0] . 'ie';
+                return;
             }
-            return true;
+
+            // Leave inning, outing, etc alone.
+            if (in_array($before, array('inn', 'out', 'cann', 'herr', 'earr', 'even'), true)) {
+                return;
+            }
         }
 
-        return false;
+        if (!$this->containsVowel($before)) {
+            return;
+        }
+        $this->word = $before;
+
+        if ($this->search(array('at', 'bl', 'iz')) !== false) {
+            $this->word .= 'e';
+
+        } elseif (($position2 = $this->search(self::$doubles)) !== false) {
+            $first = mb_substr($this->word, 0, 1, 'UTF-8');
+            if ($position2 != 1 || !in_array($first, array('a', 'e', 'o'), true)) {
+                $this->word = mb_substr($this->word, 0, ($position2 + 1), 'UTF-8');
+            }
+
+        } elseif ($this->isShort()) {
+            $this->word .= 'e';
+        }
     }
 
     /**
-     * Step 1c: *
+     * Step 1c
+     * replace suffix y or Y by i if preceded by a non-vowel
+     * which is not the first letter of the word (so cry -> cri, by -> by, say -> say)
      */
     private function step1c()
     {
-        // replace suffix y or Y by i if preceded by a non-vowel
-        // which is not the first letter of the word (so cry -> cri, by -> by, say -> say)
-        $length = mb_strlen($this->word, 'UTF-8');
-
-        if ($length < 3) {
-            return true;
+        if (($position = $this->search(array('y', 'Y'))) === false || $position < 2) {
+            return;
         }
 
-        if ( ($position = $this->search(array('y', 'Y'))) !== false) {
-            $before = $position - 1;
-            $letter = mb_substr($this->word, $before, 1, 'UTF-8');
-
-            if (! isset($this->vowelSet[$letter])) {
-                $this->word = preg_replace('#(y|Y)$#u', 'i', $this->word);
-            }
-
-            return true;
+        $letter = mb_substr($this->word, $position - 1, 1, 'UTF-8');
+        if (!isset($this->vowelSet[$letter])) {
+            $this->word = mb_substr($this->word, 0, $position, 'UTF-8') . 'i';
         }
-
-        return false;
     }
 
     /**
      * Step 2
-     *  Search for the longest among the following suffixes, and, if found and in R1, perform the action indicated.
+     * Search for the longest among the following suffixes, and, if found and in R1, perform the action indicated.
+     * tional: replace by tion
+     * enci: replace by ence
+     * anci: replace by ance
+     * abli: replace by able
+     * entli: replace by ent
+     * izer   ization: replace by ize
+     * ational   ation   ator: replace by ate
+     * alism   aliti   alli: replace by al
+     * fulness: replace by ful
+     * ousli   ousness: replace by ous
+     * iveness   iviti: replace by ive
+     * biliti   bli+: replace by ble
+     * ogist: replace by og
+     * ogi+: replace by og if preceded by l
+     * fulli+: replace by ful
+     * lessli+: replace by less
+     * li+: delete if preceded by a valid li-ending
      */
     private function step2()
     {
-        // iveness   iviti:   replace by ive
-        if ( ($position = $this->search(array('iveness', 'iviti'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(iveness|iviti)$#u', 'ive', $this->word);
-            }
-            return true;
+        if (($position = $this->search(array_keys(self::$step2Suffixes))) === false || !$this->inR1($position)) {
+            return;
+        }
+        $suffix = mb_substr($this->word, $position, null, 'UTF-8');
+        $before = mb_substr($this->word, 0, $position, 'UTF-8');
+        $letter = mb_substr($before, -1, 1, 'UTF-8');
+
+        if ($suffix == 'ogi' && $letter != 'l') {
+            return;
+        }
+        if ($suffix == 'li' && !in_array($letter, self::$liEnding, true)) {
+            return;
         }
 
-        // ousli   ousness:   replace by ous
-        if ( ($position = $this->search(array('ousli', 'ousness'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(ousli|ousness)$#u', 'ous', $this->word);
-            }
-            return true;
-        }
-
-        // izer   ization:   replace by ize
-        if ( ($position = $this->search(array('izer', 'ization'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(izer|ization)$#u', 'ize', $this->word);
-            }
-            return true;
-        }
-
-        // ational   ation   ator:   replace by ate
-        if ( ($position = $this->search(array('ational', 'ation', 'ator'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(ational|ation|ator)$#u', 'ate', $this->word);
-            }
-            return true;
-        }
-
-        // biliti   bli+:   replace by ble
-        if ( ($position = $this->search(array('biliti', 'bli'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(biliti|bli)$#u', 'ble', $this->word);
-            }
-            return true;
-        }
-
-        // lessli+:   replace by less
-        if ( ($position = $this->search(array('lessli'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(lessli)$#u', 'less', $this->word);
-            }
-            return true;
-        }
-
-        // fulness:   replace by ful
-        if ( ($position = $this->search(array('fulness', 'fulli'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(fulness|fulli)$#u', 'ful', $this->word);
-            }
-            return true;
-        }
-
-        // tional:   replace by tion
-        if ( ($position = $this->search(array('tional'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(tional)$#u', 'tion', $this->word);
-            }
-            return true;
-        }
-
-        // alism   aliti   alli:   replace by al
-        if ( ($position = $this->search(array('alism', 'aliti', 'alli'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(alism|aliti|alli)$#u', 'al', $this->word);
-            }
-            return true;
-        }
-
-        // enci:   replace by ence
-        if ( ($position = $this->search(array('enci'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(enci)$#u', 'ence', $this->word);
-            }
-            return true;
-        }
-
-        // anci:   replace by ance
-        if ( ($position = $this->search(array('anci'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(anci)$#u', 'ance', $this->word);
-            }
-            return true;
-        }
-
-        // abli:   replace by able
-        if ( ($position = $this->search(array('abli'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(abli)$#u', 'able', $this->word);
-            }
-            return true;
-        }
-
-        // entli:   replace by ent
-        if ( ($position = $this->search(array('entli'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(entli)$#u', 'ent', $this->word);
-            }
-            return true;
-        }
-
-        // ogi+:   replace by og if preceded by l
-        if ( ($position = $this->search(array('ogi'))) !== false) {
-
-            if ($this->inR1($position)) {
-                $before = $position - 1;
-                $letter = mb_substr($this->word, $before, 1, 'UTF-8');
-
-                if ($letter == 'l') {
-                    $this->word = preg_replace('#(ogi)$#u', 'og', $this->word);
-                }
-            }
-
-            return true;
-        }
-
-        // li+:   delete if preceded by a valid li-ending
-        if ( ($position = $this->search(array('li'))) !== false) {
-
-            if ($this->inR1($position)) {
-                // a letter for you
-                $letter = mb_substr($this->word, ($position-1), 1, 'UTF-8');
-
-                if (in_array($letter, self::$liEnding)) {
-                    $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-                }
-            }
-
-            return true;
-        }
-
-        return false;
+        $this->word = $before . self::$step2Suffixes[$suffix];
     }
 
     /**
-     * Step 3:
+     * Step 3
      * Search for the longest among the following suffixes, and, if found and in R1, perform the action indicated.
+     * tional+: replace by tion
+     * ational+: replace by ate
+     * alize: replace by al
+     * icate   iciti   ical: replace by ic
+     * ful   ness: delete
+     * ative*: delete if in R2
      */
     private function step3()
     {
-        // ational+:   replace by ate
-        if ($this->searchIfInR1(array('ational')) !== false) {
-            $this->word = preg_replace('#(ational)$#u', 'ate', $this->word);
-            return true;
+        if (($position = $this->search(array_keys(self::$step3Suffixes))) === false || !$this->inR1($position)) {
+            return;
+        }
+        $suffix = mb_substr($this->word, $position, null, 'UTF-8');
+
+        if ($suffix == 'ative' && !$this->inR2($position)) {
+            return;
         }
 
-        // tional+:   replace by tion
-        if ($this->searchIfInR1(array('tional')) !== false) {
-            $this->word = preg_replace('#(tional)$#u', 'tion', $this->word);
-            return true;
-        }
-
-        // alize:   replace by al
-        if ($this->searchIfInR1(array('alize')) !== false) {
-            $this->word = preg_replace('#(alize)$#u', 'al', $this->word);
-            return true;
-        }
-
-        // icate   iciti   ical:   replace by ic
-        if ($this->searchIfInR1(array('icate', 'iciti', 'ical')) !== false) {
-            $this->word = preg_replace('#(icate|iciti|ical)$#u', 'ic', $this->word);
-            return true;
-        }
-
-        // ful   ness:   delete
-        if ( ($position = $this->searchIfInR1(array('ful', 'ness'))) !== false) {
-            $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-            return true;
-        }
-
-        // ative*:   delete if in R2
-        if ( (($position = $this->searchIfInR1(array('ative'))) !== false) && ($this->inR2($position)) )  {
-            $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-            return true;
-        }
-
-        return false;
+        $this->word = mb_substr($this->word, 0, $position, 'UTF-8') . self::$step3Suffixes[$suffix];
     }
 
     /**
      * Step 4
      * Search for the longest among the following suffixes, and, if found and in R2, perform the action indicated.
+     * al   ance   ence   er   ic   able   ible   ant   ement   ment   ent   ism   ate   iti   ous   ive   ize
+     *      delete
+     * ion
+     *      delete if preceded by s or t
      */
     private function step4()
     {
-        //    ement  ance   ence  able ible   ant  ment   ent   ism   ate   iti   ous   ive   ize al  er   ic
-        //      delete
-        if ( ($position = $this->search(array(
-            'ance', 'ence', 'ement', 'able', 'ible', 'ant', 'ment', 'ent', 'ism',
-            'ate', 'iti', 'ous', 'ive', 'ize', 'al', 'er', 'ic'))) !== false) {
+        $position = $this->search(array(
+            'ement', 'ance', 'ence', 'able', 'ible', 'ment', 'ant', 'ent', 'ism',
+            'ate', 'iti', 'ous', 'ive', 'ize', 'ion', 'al', 'er', 'ic'));
 
-            if ($this->inR2($position)) {
-                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-            }
-            return true;
+        if ($position === false || !$this->inR2($position)) {
+            return;
         }
 
-        // ion
-        //      delete if preceded by s or t
-        if ( ($position = $this->searchIfInR2(array('ion'))) !== false) {
-            $before = $position - 1;
-            $letter = mb_substr($this->word, $before, 1, 'UTF-8');
-
-            if ($letter == 's' || $letter == 't') {
-                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
+        if (str_ends_with($this->word, 'ion')) {
+            $letter = mb_substr($this->word, $position - 1, 1, 'UTF-8');
+            if ($letter != 's' && $letter != 't') {
+                return;
             }
-
-            return true;
         }
 
-        return false;
+        $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
     }
 
     /**
-     * Step 5: *
-     * Search for the the following suffixes, and, if found, perform the action indicated.
+     * Step 5
+     * Search for the following suffixes, and, if found, perform the action indicated.
+     * e
+     *      delete if in R2, or in R1 and not preceded by a short syllable
+     * l
+     *      delete if in R2 and preceded by l
      */
     private function step5()
     {
-        // e
-        //      delete if in R2, or in R1 and not preceded by a short syllable
-        if ( ($position = $this->search(array('e'))) !== false) {
-            if ($this->inR2($position)) {
-                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
+        if (($position = $this->search(array('e', 'l'))) === false) {
+            return;
+        }
+        $before = mb_substr($this->word, 0, $position, 'UTF-8');
 
-            } elseif ($this->inR1($position)) {
-                if ( (! $this->searchShortSyllabe(-4, 3)) && (! $this->searchShortSyllabe(-3, 2)) ) {
-                    $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-                }
+        if (str_ends_with($this->word, 'e')) {
+            if ($this->inR2($position) || ($this->inR1($position) && !$this->endsWithShortSyllable($before))) {
+                $this->word = $before;
             }
-
-            return true;
+            return;
         }
 
-        // l
-        //      delete if in R2 and preceded by l
-        if ( ($position = $this->searchIfInR2(array('l'))) !== false) {
-            $before = $position - 1;
-            $letter = mb_substr($this->word, $before, 1, 'UTF-8');
-
-            if ($letter == 'l') {
-                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-            }
-
-            return true;
+        if ($this->inR2($position) && str_ends_with($before, 'l')) {
+            $this->word = $before;
         }
-
-        return false;
     }
 
+    /**
+     * Finally, turn any remaining Y letters in the word back into lower case.
+     */
     private function finish()
     {
         $this->word = str_replace('Y', 'y', $this->word);
     }
 
-    private function exceptionR1()
-    {
-        if (str_starts_with($this->word, 'gener')) {
-            $this->r1 = mb_substr($this->word, 5, null, 'UTF-8');
-            $this->r1Index = 5;
-
-        } elseif (str_starts_with($this->word, 'commun')) {
-            $this->r1 = mb_substr($this->word, 6, null, 'UTF-8');
-            $this->r1Index = 6;
-
-        } elseif (str_starts_with($this->word, 'arsen')) {
-            $this->r1 = mb_substr($this->word, 5, null, 'UTF-8');
-            $this->r1Index = 5;
-        }
-    }
-
     /**
-     *  1/ Stem certain special words as follows,
-     *  2/ If one of the following is found, leave it invariant,
-     */
-    private function exception1()
-    {
-        $exceptions = array(
-            'skis'   => 'ski',
-            'skies'  => 'sky',
-            'dying'  => 'die',
-            'lying'  => 'lie',
-            'tying'  => 'tie',
-            'idly'   => 'idl',
-            'gently' => 'gentl',
-            'ugly'   => 'ugli',
-            'early'  => 'earli',
-            'only'   => 'onli',
-            'singly' => 'singl',
-            // invariants
-            'sky'    => 'sky',
-            'news'   => 'news',
-            'howe'   => 'howe',
-            'atlas'  => 'atlas',
-            'cosmos' => 'cosmos',
-            'bias'   => 'bias',
-            'andes'  => 'andes'
-        );
-
-        if (isset($exceptions[$this->word])) {
-            return $exceptions[$this->word];
-        }
-
-        return null;
-    }
-
-    /**
-     * Following step 1a, leave the following invariant,
-     */
-    private function exception2()
-    {
-        $exceptions = array(
-            'inning' => 'inning',
-            'outing' => 'outing',
-            'canning' => 'canning',
-            'herring' => 'herring',
-            'earring' => 'earring',
-            'proceed' => 'proceed',
-            'exceed'  => 'exceed',
-            'succeed' => 'succeed'
-        );
-
-        if (isset($exceptions[$this->word])) {
-            return $exceptions[$this->word];
-        }
-
-        return null;
-    }
-
-    /**
-     *  A word is called short if it ends in a short syllable, and if R1 is null.
-     *  Note : R1 not really null, but the word at this state must be smaller than r1 index
+     * @param string $string
      *
-     *  @return boolean
+     * @return bool
+     */
+    private function containsVowel($string)
+    {
+        foreach ($this->letters($string) as $letter) {
+            if (isset($this->vowelSet[$letter])) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * A word is called short if it ends in a short syllable, and if R1 is null.
+     *
+     * @return bool
      */
     private function isShort()
     {
-        $length = mb_strlen($this->word, 'UTF-8');
-        return ( ($this->searchShortSyllabe(-3, 3) || $this->searchShortSyllabe(-2, 2)) && ($length == $this->r1Index) );
+        return mb_strlen($this->word, 'UTF-8') == $this->r1Index && $this->endsWithShortSyllable($this->word);
     }
 
     /**
-     * Define a short syllable in a word as either (a) a vowel followed by a non-vowel other than w, x or Y and preceded by a non-vowel,
-     *  or * (b) a vowel at the beginning of the word followed by a non-vowel.
+     * Define a short syllable in a word as either (a) a vowel followed by a non-vowel other than w, x or Y
+     * and preceded by a non-vowel, or (b) a vowel at the beginning of the word followed by a non-vowel,
+     * or (c) past.
      *
-     *  So rap, trap, entrap end with a short syllable, and ow, on, at are classed as short syllables.
-     *  But uproot, bestow, disturb do not end with a short syllable.
+     * So rap, trap, entrap end with a short syllable, and ow, on, at are classed as short syllables.
+     * But uproot, bestow, disturb do not end with a short syllable.
+     *
+     * @param string $string
+     *
+     * @return bool
      */
-    private function searchShortSyllabe($from, $nbLetters)
+    private function endsWithShortSyllable($string)
     {
-        $length = mb_strlen($this->word, 'UTF-8');
+        $letters = $this->letters($string);
+        $length = count($letters);
 
-        if ($from < 0) {
-            $from = $length + $from;
-        }
-        if ($from < 0) {
-            $from = 0;
+        if ($length < 2 || isset($this->vowelSet[$letters[$length - 1]]) || !isset($this->vowelSet[$letters[$length - 2]])) {
+            return str_ends_with($string, 'past');
         }
 
-        // (a) is just for beginning of the word
-        if ( ($nbLetters == 2) && ($from != 0) ) {
-            return false;
+        // (b)
+        if ($length == 2) {
+            return true;
         }
 
-        $first = mb_substr($this->word, $from, 1, 'UTF-8');
-        $second = mb_substr($this->word, ($from+1), 1, 'UTF-8');
-
-        if ($nbLetters == 2) {
-            if ( (isset($this->vowelSet[$first])) && (!isset($this->vowelSet[$second])) ) {
-                return true;
-            }
+        // (a)
+        if (!isset($this->vowelSet[$letters[$length - 3]])
+            && !in_array($letters[$length - 1], array('w', 'x', 'Y'), true)) {
+            return true;
         }
 
-        $third = mb_substr($this->word, ($from+2), 1, 'UTF-8');
-
-        if ( (!isset($this->vowelSet[$first])) && (isset($this->vowelSet[$second]))
-            && !isset($this->vowelSet[$third]) && !in_array($third, array('x', 'Y', 'w'), true)) {
-                return true;
-            }
-
-        return false;
+        return str_ends_with($string, 'past');
     }
 }
