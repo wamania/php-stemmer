@@ -2,6 +2,7 @@
 
 namespace Wamania\Snowball;
 
+use Wamania\Snowball\Stemmer\Arabic;
 use Wamania\Snowball\Stemmer\Catalan;
 use Wamania\Snowball\Stemmer\Danish;
 use Wamania\Snowball\Stemmer\Dutch;
@@ -21,6 +22,7 @@ use Wamania\Snowball\Stemmer\Swedish;
 class StemmerFactory
 {
     const LANGS = [
+        Arabic::class     => ['ar', 'ara', 'arabic'],
         Catalan::class    => ['ca', 'cat', 'catalan'],
         Danish::class     => ['da', 'dan', 'danish'],
         Dutch::class      => ['nl', 'dut', 'nld', 'dutch'],
