@@ -6,94 +6,101 @@
  */
 namespace Wamania\Snowball\Stemmer;
 
-use Joomla\String\StringHelper;
-
 /**
- * Finnish Snowball Stemmer.
+ * Finnish stemmer.
  *
- * @link http://snowball.tartarus.org/algorithms/finnish/stemmer.html
- * @author msaari
+ * Port of the Snowball finnish stemming algorithm (Snowball 3.1.0,
+ * https://snowballstem.org/).
+ *
+ * The Snowball algorithms are licensed under the BSD 3-Clause license, see NOTICE.
  */
 class Finnish extends Stem
 {
     /**
-     * All swedish vowels
+     * All finnish vowels
      */
     protected static $vowels = array('a', 'e', 'i', 'o', 'u', 'y', 'ä', 'ö');
 
     protected static $consonants = array('b', 'c', 'd', 'f', 'g', 'h', 'j',
     'k', 'l', 'm', 'n', 'p', 'q', 'r', 's', 't', 'v', 'w', 'x', 'z');
 
-    protected static $restrictedVowels = array('a', 'e', 'i', 'o', 'u', 'ä', 'ö');
-
     /**
-     * Long restricted vowels, ie. doubled vowels.
+     * Long vowels (LV), ie. doubled vowels.
      */
     protected static $longVowels = array('aa', 'ee', 'ii', 'oo', 'uu', 'ää', 'öö');
 
-    private $_removedInStep3 = false;
+    /**
+     * VI: a vowel followed by i, or an apostrophe.
+     */
+    protected static $vowelI = array('ai', 'ei', 'ii', 'oi', 'ui', 'äi', 'öi', "'");
+
+    /**
+     * Case endings of step 3, longest first.
+     */
+    protected static $caseEndings = array(
+        'siin', 'seen', 'tten',
+        'hän', 'hön', 'han', 'hen', 'hin', 'hon', 'hun', 'den',
+        'tta', 'ttä', 'ssa', 'ssä', 'sta', 'stä', 'lla', 'llä', 'lta', 'ltä', 'lle', 'ksi', 'ine',
+        'ta', 'tä', 'na', 'nä',
+        'a', 'ä', 'n',
+    );
 
     /**
      * {@inheritdoc}
      */
     public function stem($word)
     {
-        $this->word = StringHelper::strtolower($word);
-        $this->_removedInStep3 = false;
+        if (preg_match('//u', $word) !== 1) {
+            return $word;
+        }
 
-        // R1 and R2 are then defined in the usual way
+        $this->word = mb_strtolower($word, 'UTF-8');
+
+        // R1 and R2 are defined in the usual way; they are not recomputed
+        // when endings are removed.
         $this->r1();
         $this->r2();
 
         // Do each of steps 1, 2 3, 4, 5 and 6.
-
         $this->step1();
         $this->step2();
-        $this->step3();
+        $endingRemoved = $this->step3();
         $this->step4();
-        $this->step5();
+        $this->step5($endingRemoved);
         $this->step6();
 
         return $this->word;
     }
 
     /**
-     * Step 1
+     * Step 1: particles etc.
      *
      * Search for the longest among the following suffixes in R1, and perform
      * the action indicated.
-     *
-     * @return boolean True when something is done.
      */
     private function step1()
     {
-        // (a) kin   kaan   kään   ko   kö   han   hän   pa   pä
-        //      delete if preceded by n, t or a vowel
-        if (($position = $this->searchIfInR1(array('kaan', 'kään', 'kin', 'han', 'hän', 'ko', 'kö', 'pa', 'pä'))) !== false) {
-            $lastLetter = StringHelper::substr($this->word, ($position-1), 1);
-
-            if (in_array($lastLetter, array_merge(['t', 'n'], self::$vowels))) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
-                $this->r1();
-                $this->r2();
-            }
-
-            return true;
+        $position = $this->searchIfInR1(array('kaan', 'kään', 'kin', 'han', 'hän', 'sti', 'ko', 'kö', 'pa', 'pä'));
+        if ($position === false) {
+            return;
         }
 
-        //  sti
-        //  delete if in R2
-        if (($position = $this->searchIfInR1(array('sti'))) !== false) {
-            if ($this->inR2($position)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
-                $this->r1();
-                $this->r2();
+        if (mb_substr($this->word, $position, null, 'UTF-8') === 'sti') {
+            //  sti
+            //  delete if in R2
+            if (!$this->inR2($position)) {
+                return;
             }
-
-            return true;
+        } else {
+            // (a) kin   kaan   kään   ko   kö   han   hän   pa   pä
+            //      delete if preceded by n, t or a vowel
+            $lastLetter = mb_substr($this->word, ($position-1), 1, 'UTF-8');
+            if (!isset($this->vowelSet[$lastLetter]) && $lastLetter !== 't' && $lastLetter !== 'n') {
+                return;
+            }
         }
 
-        return false;
+        $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
     }
 
     /**
@@ -101,90 +108,63 @@ class Finnish extends Stem
      *
      * Search for the longest among the following suffixes in R1, and perform
      * the action indicated.
-     *
-     * @return boolean True when something is done.
      */
     private function step2()
     {
-        // si
-        //  delete if not preceded by k
-        if (($position = $this->searchIfInR1(array('si'))) !== false) {
-            $lastLetter = StringHelper::substr($this->word, ($position-1), 1);
-
-            if ($lastLetter !== 'k') {
-                $this->word = StringHelper::substr($this->word, 0, $position);
-                $this->r1();
-                $this->r2();
-                return true;
-            }
+        $position = $this->searchIfInR1(array('nsa', 'nsä', 'mme', 'nne', 'si', 'ni', 'an', 'än', 'en'));
+        if ($position === false) {
+            return;
         }
 
-        // ni
-        //  delete
-        if (($position = $this->searchIfInR1(array('ni'))) !== false) {
-            $this->word = StringHelper::substr($this->word, 0, $position);
-            // if preceded by kse, replace with ksi
-            if ( ($position = $this->search(array('kse'))) !== false) {
-                $this->word = preg_replace('#(kse)$#u', 'ksi', $this->word);
-            }
-            $this->r1();
-            $this->r2();
-            return true;
-        }
-
-        // nsa   nsä   mme   nne
-        //  delete
-        if (($position = $this->searchIfInR1(array('nsa', 'nsä', 'mme', 'nne'))) !== false) {
-            $this->word = StringHelper::substr($this->word, 0, $position);
-            $this->r1();
-            $this->r2();
-            return true;
-        }
-
-        // an
-        //  delete if preceded by one of   ta   ssa   sta   lla   lta   na
-        if (($position = $this->searchIfInR1(array('an'))) !== false) {
-            $word = StringHelper::substr($this->word, 0, $position);
-            $lastThreeLetters = StringHelper::substr($word, -3, 3);
-            $lastTwoLetters = StringHelper::substr($word, -2, 2);
-            if (in_array($lastThreeLetters, array('ssa', 'sta', 'lla', 'lta'), true) || in_array($lastTwoLetters, array('na', 'ta'), true)) {
-                $this->word = $word;
-                $this->r1();
-                $this->r2();
-                return true;
-            }
-        }
-
-        // än
-        // delete if preceded by one of   tä   ssä   stä   llä   ltä   nä
-        if (($position = $this->searchIfInR1(array('än'))) !== false) {
-            $word = StringHelper::substr($this->word, 0, $position);
-            $lastThreeLetters = StringHelper::substr($word, -3, 3);
-            $lastTwoLetters = StringHelper::substr($word, -2, 2);
-            if (in_array($lastThreeLetters, array('ssä', 'stä', 'llä', 'ltä'), true) || in_array($lastTwoLetters, array('nä', 'tä'), true)) {
-                $this->word = $word;
-                $this->r1();
-                $this->r2();
-                return true;
-            }
-        }
-
-        // en
-        // delete if preceded by one of   lle   ine
-        if (($position = $this->searchIfInR1(array('en'))) !== false) {
-            $word = StringHelper::substr($this->word, 0, $position);
-            if (StringHelper::strlen($this->word) > 4) {
-                $lastThreeLetters = StringHelper::substr($this->word, -5, 3);
-                if (in_array($lastThreeLetters, array('lle', 'ine'), true)) {
-                    $this->word = $word;
-                    $this->r1();
-                    $this->r2();
-                    return true;
+        switch (mb_substr($this->word, $position, null, 'UTF-8')) {
+            case 'si':
+                // si
+                //  delete if not preceded by k
+                if ($this->precededBy($position, array('k')) !== false) {
+                    return;
                 }
-            }
+                break;
+
+            case 'ni':
+                // ni
+                //  delete, and if preceded by kse, replace with ksi
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
+                if (str_ends_with($this->word, 'kse')) {
+                    $this->word = substr($this->word, 0, -1) . 'i';
+                }
+                return;
+
+            case 'an':
+                // an
+                //  delete if preceded by one of   ta   ssa   sta   lla   lta   na
+                if ($this->precededBy($position, array('ssa', 'sta', 'lla', 'lta', 'ta', 'na')) === false) {
+                    return;
+                }
+                break;
+
+            case 'än':
+                // än
+                //  delete if preceded by one of   tä   ssä   stä   llä   ltä   nä
+                if ($this->precededBy($position, array('ssä', 'stä', 'llä', 'ltä', 'tä', 'nä')) === false) {
+                    return;
+                }
+                break;
+
+            case 'en':
+                // en
+                //  delete if preceded by one of   lle   ine
+                if ($this->precededBy($position, array('lle', 'ine')) === false) {
+                    return;
+                }
+                break;
+
+            default:
+                // nsa   nsä   mme   nne
+                //  delete
+                break;
         }
 
-        return false;
+        $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
     }
 
     /**
@@ -193,114 +173,113 @@ class Finnish extends Stem
      * Search for the longest among the following suffixes in R1, and perform
      * the action indicated.
      *
-     * @return boolean True when something is done.
+     * @return boolean True when an ending was removed.
      */
     private function step3()
     {
-        // hXn
-        // delete if preceded by X, where X is a V other than u (a/han, e/hen etc)
-        foreach (self::$restrictedVowels as $vowel) {
-            if ($vowel === 'u') {
+        $position = false;
+        $suffix = '';
+        $length = mb_strlen($this->word, 'UTF-8');
+        foreach (self::$caseEndings as $ending) {
+            if (!str_ends_with($this->word, $ending)) {
                 continue;
             }
-            if (($position = $this->searchIfInR1(array('h' . $vowel . 'n'))) !== false) {
-                $lastLetter = StringHelper::substr($this->word, $position-1, 1);
-                if ($lastLetter === $vowel) {
-                    $this->word = StringHelper::substr($this->word, 0, $position);
-                    $this->_removedInStep3 = true;
-                    $this->r1();
-                    $this->r2();
+            $start = $length - mb_strlen($ending, 'UTF-8');
+            if ($start < $this->r1Index) {
+                continue;
+            }
+            // The conditions of the illative and genitive plural endings must
+            // hold inside R1; otherwise the ending falls back to n.
+            $condition = $this->caseEndingCondition($ending);
+            if ($condition !== null && $this->precededBy($start, $condition, $this->r1Index) === false) {
+                continue;
+            }
+            $position = $start;
+            $suffix = $ending;
+            break;
+        }
+
+        if ($position === false) {
+            return false;
+        }
+
+        switch ($suffix) {
+            case 'n':
+                // n
+                // delete, and if preceded by LV or ie, delete the last vowel
+                if ($this->precededBy($position, array_merge(self::$longVowels, array('ie'))) !== false) {
+                    $position--;
                 }
-                return true;
-            }
-        }
+                break;
 
-        // siin   den   tten
-        // delete if preceded by Vi
-        if (($position = $this->searchIfInR1(array('siin', 'den', 'tten'))) !== false) {
-            $lastLetter = StringHelper::substr($this->word, ($position-1), 1);
-            if ($lastLetter === 'i') {
-                $nextLastLetter = StringHelper::substr($this->word, ($position-2), 1);
-                if (in_array($nextLastLetter, self::$restrictedVowels, true)) {
-                    $this->word = StringHelper::substr($this->word, 0, $position);
-                    $this->_removedInStep3 = true;
-                    $this->r1();
-                    $this->r2();
-                    return true;
+            case 'a':
+            case 'ä':
+                // a    ä
+                // delete if preceded by cv
+                $lastLetter = mb_substr($this->word, ($position-1), 1, 'UTF-8');
+                $nextLastLetter = mb_substr($this->word, ($position-2), 1, 'UTF-8');
+                if (!isset($this->vowelSet[$lastLetter]) || !in_array($nextLastLetter, self::$consonants, true)) {
+                    return false;
                 }
-            }
+                break;
+
+            case 'tta':
+            case 'ttä':
+                // tta    ttä
+                // delete if preceded by e
+                if ($this->precededBy($position, array('e')) === false) {
+                    return false;
+                }
+                break;
+
+            default:
+                // hän (after ä or '), hön (after ö, ø or '), han (after a or '),
+                // hen (after e or '), hin (after i or '), hon (after o or '),
+                // hun (after u or '), siin, den, tten (after VI), seen (after LV)
+                // ta  tä  ssa  ssä  sta  stä  lla  llä  lta  ltä  lle  na  nä  ksi  ine
+                // delete
+                break;
         }
 
-        // seen
-        // delete if preceded by LV
-        if (($position = $this->searchIfInR1(array('seen'))) !== false) {
-            $lastLetters = StringHelper::substr($this->word, ($position-2), 2);
+        $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
 
-            if (in_array($lastLetters, self::$longVowels, true)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
-                $this->_removedInStep3 = true;
-                $this->r1();
-                $this->r2();
-                return true;
-            }
+        return true;
+    }
+
+    /**
+     * The letters one of which must precede a case ending of step 3,
+     * or null when the ending has no such condition.
+     *
+     * @param string $ending
+     *
+     * @return string[]|null
+     */
+    private function caseEndingCondition($ending)
+    {
+        switch ($ending) {
+            case 'hän':
+                return array('ä', "'");
+            case 'hön':
+                return array('ö', 'ø', "'");
+            case 'han':
+                return array('a', "'");
+            case 'hen':
+                return array('e', "'");
+            case 'hin':
+                return array('i', "'");
+            case 'hon':
+                return array('o', "'");
+            case 'hun':
+                return array('u', "'");
+            case 'siin':
+            case 'den':
+            case 'tten':
+                return self::$vowelI;
+            case 'seen':
+                return self::$longVowels;
         }
 
-        // tta    ttä
-        // delete if preceded by e
-        if (($position = $this->searchIfInR1(array('tta', 'ttä'))) !== false) {
-            $lastLetter = StringHelper::substr($this->word, ($position-1), 1);
-
-            if ($lastLetter === 'e') {
-                $this->word = StringHelper::substr($this->word, 0, $position);
-                $this->_removedInStep3 = true;
-                $this->r1();
-                $this->r2();
-                return true;
-            }
-        }
-
-        // ta  tä  ssa  ssä  sta  stä  lla  llä  lta  ltä  lle  na  nä  ksi  ine
-        // delete
-        if (($position = $this->searchIfInR1(array('ssa', 'ssä', 'sta', 'stä', 'lla', 'llä', 'lta', 'ltä', 'lle', 'ksi', 'na', 'nä', 'ine', 'ta', 'tä'))) !== false) {
-            $this->word = StringHelper::substr($this->word, 0, $position);
-            $this->_removedInStep3 = true;
-            $this->r1();
-            $this->r2();
-            return true;
-        }
-
-        // a    ä
-        // delete if preceded by cv
-        if (($position = $this->searchIfInR1(array('a', 'ä'))) !== false) {
-            $lastLetter = StringHelper::substr($this->word, ($position-1), 1);
-            $nextLastLetter = StringHelper::substr($this->word, ($position-2), 1);
-
-            if (in_array($lastLetter, self::$vowels, true) && in_array($nextLastLetter, self::$consonants, true)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
-                $this->_removedInStep3 = true;
-                $this->r1();
-                $this->r2();
-                return true;
-            }
-        }
-
-        // n
-        // delete, and if preceded by LV or ie, delete the last vowel
-        if (($position = $this->searchIfInR1(array('n'))) !== false) {
-            $lastLetters = StringHelper::substr($this->word, ($position-2), 2);
-
-            if (in_array($lastLetters, self::$longVowels, true) || $lastLetters === 'ie') {
-                $this->word = StringHelper::substr($this->word, 0, $position-1);
-            } else {
-                $this->word = StringHelper::substr($this->word, 0, $position);
-            }
-            $this->r1();
-            $this->r2();
-            $this->_removedInStep3 = true;
-            return true;
-        }
-
-        return false;
+        return null;
     }
 
     /**
@@ -308,33 +287,23 @@ class Finnish extends Stem
      *
      * Search for the longest among the following suffixes in R2, and perform
      * the action indicated
-     *
-     * @return boolean True when something is done.
      */
     private function step4()
     {
+        $position = $this->searchIfInR2(array('impi', 'impa', 'impä', 'immi', 'imma', 'immä', 'mpi', 'mpa', 'mpä', 'mmi', 'mma', 'mmä', 'eja', 'ejä'));
+        if ($position === false) {
+            return;
+        }
+
         // mpi   mpa   mpä   mmi   mma   mmä
         // delete if not preceded by po
-        if (($position = $this->searchIfInR2(array('mpi', 'mpa', 'mpä', 'mmi', 'mma', 'mmä'))) !== false) {
-            $lastLetters = StringHelper::substr($this->word, ($position-2), 2);
-            if ($lastLetters !== 'po') {
-                $this->word = StringHelper::substr($this->word, 0, $position);
-                $this->r1();
-                $this->r2();
-                return true;
-            }
+        if (mb_substr($this->word, $position, 1, 'UTF-8') === 'm' && $this->precededBy($position, array('po')) !== false) {
+            return;
         }
 
         // impi   impa   impä   immi   imma   immä   eja   ejä
         // delete
-        if (($position = $this->searchIfInR2(array('impi', 'impa', 'impä', 'immi', 'imma', 'immä', 'eja', 'ejä'))) !== false) {
-            $this->word = StringHelper::substr($this->word, 0, $position);
-            $this->r1();
-            $this->r2();
-            return true;
-        }
-
-        return false;
+        $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
     }
 
     /**
@@ -342,108 +311,117 @@ class Finnish extends Stem
      * If an ending was removed in step 3, delete a final i or j if in R1;
      * otherwise,
      * if an ending was not removed in step 3, delete a final t in R1 if it
-     * follows a vowel, and, if a t is removed, delete a final mma or imma in
-     * R2, unless the mma is preceded by po.
+     * follows a vowel in R1, and, if a t is removed, delete a final mma or
+     * imma in R2, unless the mma is preceded by po.
      *
-     * @return boolean True when something is done.
+     * @param boolean $endingRemoved
      */
-    private function step5()
+    private function step5($endingRemoved)
     {
-        if ($this->_removedInStep3) {
+        if ($endingRemoved) {
             if (($position = $this->searchIfInR1(array('i', 'j'))) !== false) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
-                $this->r1();
-                $this->r2();
-                return true;
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
             }
-        } else {
-            if (($position = $this->searchIfInR1(array('t'))) !== false) {
-                $lastLetter = StringHelper::substr($this->word, ($position-1), 1);
-                if (in_array($lastLetter, self::$vowels, true)) {
-                    $this->word = StringHelper::substr($this->word, 0, $position);
-                    $this->r1();
-                    $this->r2();
-                    if (($position2 = $this->searchIfInR2(array('imma'))) !== false) {
-                        $this->word = StringHelper::substr($this->word, 0, $position2);
-                        $this->r1();
-                        $this->r2();
-                        return true;
-                    } elseif (($position2 = $this->searchIfInR2(array('mma'))) !== false) {
-                        $lastLetters = StringHelper::substr($this->word, ($position2-2), 2);
-                        if ($lastLetters !== 'po') {
-                            $this->word = StringHelper::substr($this->word, 0, $position2);
-                            $this->r1();
-                            $this->r2();
-                            return true;
-                        }
-                    }
-                }
-            }
+
+            return;
         }
 
-        return false;
+        if (($position = $this->searchIfInR1(array('t'))) === false) {
+            return;
+        }
+        $lastLetter = mb_substr($this->word, ($position-1), 1, 'UTF-8');
+        if (!$this->inR1($position-1) || !isset($this->vowelSet[$lastLetter])) {
+            return;
+        }
+        $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
+
+        if (($position = $this->searchIfInR2(array('imma', 'mma'))) === false) {
+            return;
+        }
+        if (mb_substr($this->word, $position, 1, 'UTF-8') === 'm' && $this->precededBy($position, array('po')) !== false) {
+            return;
+        }
+        $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
     }
 
     /**
      * Step 6: tidying up
      *
      * Do in turn steps (a), (b), (c), (d), restricting all tests to the
-     * region R1.
+     * region R1, then steps (e) and (f).
      */
     private function step6()
     {
         // a) If R1 ends LV
         // delete the last letter
-        if (($position = $this->searchIfInR1(self::$longVowels)) !== false) {
-            $this->word = StringHelper::substr($this->word, 0, $position+1);
-            $this->r1();
-            $this->r2();
+        if ($this->searchIfInR1(self::$longVowels) !== false) {
+            $this->word = mb_substr($this->word, 0, -1, 'UTF-8');
         }
 
         // b) If R1 ends cX, c a consonant and X one of   a   ä   e   i,
         // delete the last letter
-        $lastLetter = StringHelper::substr($this->r1, -1, 1);
-        $secondToLastLetter = StringHelper::substr($this->r1, -2, 1);
-        if (in_array($secondToLastLetter, self::$consonants, true) && in_array($lastLetter, array('a', 'e', 'i', 'ä'))) {
-            $this->word = StringHelper::substr($this->word, 0, -1);
-            $this->r1();
-            $this->r2();
+        if (($position = $this->searchIfInR1(array('a', 'ä', 'e', 'i'))) !== false
+            && $this->inR1($position-1)
+            && in_array(mb_substr($this->word, ($position-1), 1, 'UTF-8'), self::$consonants, true)) {
+            $this->word = mb_substr($this->word, 0, -1, 'UTF-8');
         }
 
         // c) If R1 ends oj or uj
         // delete the last letter
-        $twoLastLetters = StringHelper::substr($this->r1, -2, 2);
-        if (in_array($twoLastLetters, array('oj', 'uj'))) {
-            $this->word = StringHelper::substr($this->word, 0, -1);
-            $this->r1();
-            $this->r2();
+        if ($this->searchIfInR1(array('oj', 'uj')) !== false) {
+            $this->word = mb_substr($this->word, 0, -1, 'UTF-8');
         }
 
         // d) If R1 ends jo
         // delete the last letter
-        $twoLastLetters = StringHelper::substr($this->r1, -2, 2);
-        if ($twoLastLetters === 'jo') {
-            $this->word = StringHelper::substr($this->word, 0, -1);
-            $this->r1();
-            $this->r2();
+        if ($this->searchIfInR1(array('jo')) !== false) {
+            $this->word = mb_substr($this->word, 0, -1, 'UTF-8');
         }
 
         // e) If the word ends with a double consonant followed by zero or more
         // vowels, remove the last consonant (so eläkk -> eläk,
         // aatonaatto -> aatonaato)
-        $endVowels = '';
-        for ($i = StringHelper::strlen($this->word) - 1; $i > 0; $i--) {
-            $letter = StringHelper::substr($this->word, $i, 1);
-            if (in_array($letter, self::$vowels, true)) {
-                $endVowels = $letter . $endVowels;
-            } else {
-                // check for double consonant
-                $prevLetter = StringHelper::substr($this->word, $i-1, 1);
-                if ($prevLetter === $letter) {
-                    $this->word = StringHelper::substr($this->word, 0, $i) . $endVowels;
-                }
-                break;
+        $letters = $this->letters($this->word);
+        for ($i = count($letters) - 1; $i > 0; $i--) {
+            if (isset($this->vowelSet[$letters[$i]])) {
+                continue;
+            }
+            if (in_array($letters[$i], self::$consonants, true) && $letters[$i-1] === $letters[$i]) {
+                unset($letters[$i]);
+                $this->word = implode('', $letters);
+            }
+            break;
+        }
+
+        // f) If the word ends with an apostrophe
+        // delete it
+        if (str_ends_with($this->word, "'")) {
+            $this->word = substr($this->word, 0, -1);
+        }
+    }
+
+    /**
+     * Checks whether the letters directly before $position end with one of
+     * $strings, which must not start before $limit.
+     *
+     * @param int $position
+     * @param string[] $strings
+     * @param int $limit
+     *
+     * @return string|false The matching string.
+     */
+    private function precededBy($position, $strings, $limit = 0)
+    {
+        foreach ($strings as $string) {
+            $length = mb_strlen($string, 'UTF-8');
+            if ($position - $length < $limit) {
+                continue;
+            }
+            if (mb_substr($this->word, ($position-$length), $length, 'UTF-8') === $string) {
+                return $string;
             }
         }
+
+        return false;
     }
 }
