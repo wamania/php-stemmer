@@ -9,6 +9,7 @@ use Wamania\Snowball\Stemmer\English;
 use Wamania\Snowball\Stemmer\Finnish;
 use Wamania\Snowball\Stemmer\French;
 use Wamania\Snowball\Stemmer\German;
+use Wamania\Snowball\Stemmer\Hindi;
 use Wamania\Snowball\Stemmer\Italian;
 use Wamania\Snowball\Stemmer\Norwegian;
 use Wamania\Snowball\Stemmer\Portuguese;
@@ -28,6 +29,7 @@ class StemmerFactory
         Finnish::class    => ['fi', 'fin', 'finnish'],
         French::class     => ['fr', 'fre', 'fra', 'french'],
         German::class     => ['de', 'deu', 'ger', 'german'],
+        Hindi::class      => ['hi', 'hin', 'hindi'],
         Italian::class    => ['it', 'ita', 'italian'],
         Norwegian::class  => ['no', 'nor', 'norwegian'],
         Portuguese::class => ['pt', 'por', 'portuguese'],
