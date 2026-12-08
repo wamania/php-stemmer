@@ -24,6 +24,7 @@ Available :
 - Portuguese
 - Romanian
 - Russian
+- Serbian (by Stefan Petković and Dragan Ivanović)
 - Spanish
 - Swedish
 
