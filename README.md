@@ -12,6 +12,7 @@ Accept only UTF-8
 Languages
 ------------
 Available : 
+- Arabic (by Assem Chelli and Abdelkrim Aries)
 - Catalan (by Orestes Sanchez Benavente orestes@estotienearreglo.es)
 - Danish
 - Dutch
