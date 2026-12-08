@@ -2,8 +2,6 @@
 
 namespace Wamania\Snowball\Stemmer;
 
-use Joomla\String\StringHelper;
-
 /**
  *
  * @link http://snowball.tartarus.org/algorithms/romanian/stemmer.html
@@ -22,9 +20,7 @@ class Romanian extends Stem
      */
     public function stem($word)
     {
-        $this->word = StringHelper::strtolower($word);
-
-        $this->plainVowels = implode('', self::$vowels);
+        $this->word = mb_strtolower($word, 'UTF-8');
 
         //  First, i and u between vowels are put into upper case (so that they are treated as consonants).
         $this->word = preg_replace('#(['.$this->plainVowels.'])u(['.$this->plainVowels.'])#u', '$1U$2', $this->word);
@@ -68,7 +64,7 @@ class Romanian extends Stem
         //      delete
         if ( ($position = $this->search(array('ul', 'ului'))) !== false) {
             if ($this->inR1($position)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
             }
             return true;
         }
@@ -104,7 +100,7 @@ class Romanian extends Stem
         //      replace with i if not preceded by ab
         if ( ($position = $this->search(array('ile'))) !== false) {
             if ($this->inR1($position)) {
-                $before = StringHelper::substr($this->word, ($position-2), 2);
+                $before = mb_substr($this->word, ($position-2), 2, 'UTF-8');
 
                 if ($before != 'ab') {
                     $this->word = preg_replace('#(ile)$#u', 'i', $this->word);
@@ -221,7 +217,7 @@ class Romanian extends Stem
             'at', 'os', 'iv', 'ut', 'it', 'ic'
         ))) !== false) {
             if ($this->inR2($position)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
             }
             return true;
         }
@@ -231,9 +227,9 @@ class Romanian extends Stem
         if ( ($position = $this->search(array('iune', 'iuni'))) !== false) {
             if ($this->inR2($position)) {
                 $before = $position - 1;
-                $letter = StringHelper::substr($this->word, $before, 1);
+                $letter = mb_substr($this->word, $before, 1, 'UTF-8');
                 if ($letter == 'ţ') {
-                    $this->word = StringHelper::substr($this->word, 0, $position);
+                    $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
                     $this->word = preg_replace('#(ţ)$#u', 't', $this->word);
                 }
             }
@@ -277,10 +273,10 @@ class Romanian extends Stem
             if ($this->inRv($position)) {
                 $before = $position - 1;
                 if ($this->inRv($before)) {
-                    $letter = StringHelper::substr($this->word, $before, 1);
+                    $letter = mb_substr($this->word, $before, 1, 'UTF-8');
 
-                    if ( (!in_array($letter, self::$vowels)) || ($letter == 'u') ) {
-                        $this->word = StringHelper::substr($this->word, 0, $position);
+                    if ( (!isset($this->vowelSet[$letter])) || ($letter == 'u') ) {
+                        $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
                     }
                 }
             }
@@ -296,7 +292,7 @@ class Romanian extends Stem
             'aţi', 'eţi', 'iţi', 'âţi', 'sei', 'se', 'ăm', 'âm', 'em', 'im'
         ))) !== false) {
             if ($this->inRv($position)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
             }
             return true;
         }
@@ -312,7 +308,7 @@ class Romanian extends Stem
         // Search for the longest among the suffixes "a   e   i   ie   ă " and, if it is in RV, delete it.
         if ( ($position = $this->search(array('a', 'ie', 'e', 'i', 'ă'))) !== false) {
             if ($this->inRv($position)) {
-                $this->word = StringHelper::substr($this->word, 0, $position);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
             }
         }
 
