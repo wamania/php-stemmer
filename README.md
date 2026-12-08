@@ -20,6 +20,7 @@ Available :
 - French
 - German
 - Italian
+- Nepali (by Ingroj Shrestha, Oleg Bartunov and Shreeya Singh Dhakal)
 - Norwegian
 - Portuguese
 - Romanian
