@@ -58,6 +58,12 @@ is licensed under the Creative Commons Attribution-ShareAlike 3.0 license
 Source: snowball-data catalan/voc.txt and catalan/output.txt, from the
 Catalan Wikipedia (https://ca.wikipedia.org/) and its contributors.
 
+test/files/sr.txt (Serbian) is derived from the srWaC Serbian web corpus
+(http://nlp.ffzg.hr/resources/corpora/srwac/) and is licensed under the Creative
+Commons Attribution-ShareAlike 4.0 license (CC BY-SA 4.0,
+https://creativecommons.org/licenses/by-sa/4.0/).
+Source: snowball-data serbian/voc.txt and serbian/output.txt.
+
 All other files in test/files/ are licensed under the following license:
 
 Copyright (c) 2001, Dr Martin Porter
