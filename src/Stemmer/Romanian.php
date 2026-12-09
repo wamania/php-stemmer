@@ -3,10 +3,12 @@
 namespace Wamania\Snowball\Stemmer;
 
 /**
+ * Romanian stemmer.
  *
- * @link http://snowball.tartarus.org/algorithms/romanian/stemmer.html
- * @author wamania
+ * Port of the Snowball romanian stemming algorithm (Snowball 3.1.0,
+ * https://snowballstem.org/).
  *
+ * The Snowball algorithms are licensed under the BSD 3-Clause license, see NOTICE.
  */
 class Romanian extends Stem
 {
@@ -20,11 +22,14 @@ class Romanian extends Stem
      */
     public function stem($word)
     {
+        if (preg_match('//u', $word) !== 1) {
+            return $word;
+        }
+
         $this->word = mb_strtolower($word, 'UTF-8');
 
-        //  First, i and u between vowels are put into upper case (so that they are treated as consonants).
-        $this->word = preg_replace('#(['.$this->plainVowels.'])u(['.$this->plainVowels.'])#u', '$1U$2', $this->word);
-        $this->word = preg_replace('#(['.$this->plainVowels.'])i(['.$this->plainVowels.'])#u', '$1I$2', $this->word);
+        $this->norm();
+        $this->prelude();
 
         $this->rv();
         $this->r1();
@@ -32,18 +37,18 @@ class Romanian extends Stem
 
         $this->step0();
 
-        $word1 = $this->word;
-        $word2 = $this->word;
+        // Step 1 is repeated until no replacement occurs, step 3 is only done
+        // if no suffix was removed either by step 1 or step 2.
+        $standardSuffixRemoved = false;
+        while ($this->step1()) {
+            $standardSuffixRemoved = true;
+        }
 
-        do {
-            $word1 = $this->word;
-            $this->step1();
-        } while ($this->word != $word1);
+        if ($this->step2()) {
+            $standardSuffixRemoved = true;
+        }
 
-        $this->step2();
-
-        // Do step 3 if no suffix was removed either by step 1 or step 2.
-        if ($word2 == $this->word) {
+        if (!$standardSuffixRemoved) {
             $this->step3();
         }
 
@@ -51,6 +56,46 @@ class Romanian extends Stem
         $this->finish();
 
         return $this->word;
+    }
+
+    /**
+     * Normalize the old cedilla forms ş and ţ to the correct comma-below forms ș and ț.
+     */
+    private function norm()
+    {
+        $this->word = str_replace(array('ş', 'ţ'), array('ș', 'ț'), $this->word);
+    }
+
+    /**
+     * First, i and u between vowels are put into upper case (so that they are treated as consonants).
+     * The word is scanned once from left to right, so the leftmost candidate wins
+     * when a vowel neighbours two candidates.
+     */
+    private function prelude()
+    {
+        $letters = $this->letters($this->word);
+        $length = count($letters);
+        $changed = false;
+
+        $i = 0;
+        while ($i + 2 < $length) {
+            $letter = $letters[$i + 1];
+            if (
+                ($letter === 'u' || $letter === 'i')
+                && isset($this->vowelSet[$letters[$i]])
+                && isset($this->vowelSet[$letters[$i + 2]])
+            ) {
+                $letters[$i + 1] = ($letter === 'u') ? 'U' : 'I';
+                $changed = true;
+                $i += 2;
+            } else {
+                $i++;
+            }
+        }
+
+        if ($changed) {
+            $this->word = implode('', $letters);
+        }
     }
 
     /**
@@ -62,7 +107,7 @@ class Romanian extends Stem
     {
         // ul   ului
         //      delete
-        if ( ($position = $this->search(array('ul', 'ului'))) !== false) {
+        if ( ($position = $this->search(array('ului', 'ul'))) !== false) {
             if ($this->inR1($position)) {
                 $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
             }
@@ -73,25 +118,25 @@ class Romanian extends Stem
         //      replace with a
         if ( ($position = $this->search(array('aua'))) !== false) {
             if ($this->inR1($position)) {
-                $this->word = preg_replace('#(aua)$#u', 'a', $this->word);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8') . 'a';
             }
             return true;
         }
 
         // ea   ele   elor
         //      replace with e
-        if ( ($position = $this->search(array('ea', 'ele', 'elor'))) !== false) {
+        if ( ($position = $this->search(array('elor', 'ele', 'ea'))) !== false) {
             if ($this->inR1($position)) {
-                $this->word = preg_replace('#(ea|ele|elor)$#u', 'e', $this->word);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8') . 'e';
             }
             return true;
         }
 
         // ii   iua   iei   iile   iilor   ilor
         //      replace with i
-        if ( ($position = $this->search(array('ii', 'iua', 'iei', 'iile', 'iilor', 'ilor'))) !== false) {
+        if ( ($position = $this->search(array('iilor', 'iile', 'ilor', 'iua', 'iei', 'ii'))) !== false) {
             if ($this->inR1($position)) {
-                $this->word = preg_replace('#(ii|iua|iei|iile|iilor|ilor)$#u', 'i', $this->word);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8') . 'i';
             }
             return true;
         }
@@ -100,10 +145,10 @@ class Romanian extends Stem
         //      replace with i if not preceded by ab
         if ( ($position = $this->search(array('ile'))) !== false) {
             if ($this->inR1($position)) {
-                $before = mb_substr($this->word, ($position-2), 2, 'UTF-8');
+                $before = ($position >= 2) ? mb_substr($this->word, ($position - 2), 2, 'UTF-8') : '';
 
-                if ($before != 'ab') {
-                    $this->word = preg_replace('#(ile)$#u', 'i', $this->word);
+                if ($before !== 'ab') {
+                    $this->word = mb_substr($this->word, 0, $position, 'UTF-8') . 'i';
                 }
             }
             return true;
@@ -111,18 +156,18 @@ class Romanian extends Stem
 
         // atei
         //      replace with at
-        if ( ($position = $this->search(array('atei'))) != false) {
+        if ( ($position = $this->search(array('atei'))) !== false) {
             if ($this->inR1($position)) {
-                $this->word = preg_replace('#(atei)$#u', 'at', $this->word);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8') . 'at';
             }
             return true;
         }
 
-        // aţie   aţia
-        //      replace with aţi
-        if ( ($position = $this->search(array('aţie', 'aţia'))) !== false) {
+        // ație   ația
+        //      replace with ați
+        if ( ($position = $this->search(array('ație', 'ația'))) !== false) {
             if ($this->inR1($position)) {
-                $this->word = preg_replace('#(aţie|aţia)$#u', 'aţi', $this->word);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8') . 'ați';
             }
             return true;
         }
@@ -134,115 +179,118 @@ class Romanian extends Stem
      * Step 1: Reduction of combining suffixes
      * Search for the longest among the following suffixes, and, if it is in R1, preform the replacement action indicated.
      * Then repeat this step until no replacement occurs.
-     * @return boolean
+     * @return boolean true if a replacement was done
      */
     private function step1()
     {
-        // abilitate   abilitati   abilităi   abilităţi
+        // abilitate   abilitati   abilităi   abilități
         //      replace with abil
-        if ( ($position = $this->search(array('abilitate', 'abilitati', 'abilităi', 'abilităţi'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(abilitate|abilitati|abilităi|abilităţi)$#u', 'abil', $this->word);
-            }
-            return true;
+        if ( ($position = $this->search(array('abilitate', 'abilitati', 'abilități', 'abilităi'))) !== false) {
+            return $this->replaceIfInR1($position, 'abil');
         }
 
         // ibilitate
         //      replace with ibil
         if ( ($position = $this->search(array('ibilitate'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(ibilitate)$#u', 'ibil', $this->word);
-            }
-            return true;
+            return $this->replaceIfInR1($position, 'ibil');
         }
 
-        // ivitate   ivitati   ivităi   ivităţi
+        // ivitate   ivitati   ivităi   ivități
         //      replace with iv
-        if ( ($position = $this->search(array('ivitate', 'ivitati', 'ivităi', 'ivităţi'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(ivitate|ivitati|ivităi|ivităţi)$#u', 'iv', $this->word);
-            }
-            return true;
+        if ( ($position = $this->search(array('ivitate', 'ivitati', 'ivități', 'ivităi'))) !== false) {
+            return $this->replaceIfInR1($position, 'iv');
         }
 
-        // icitate   icitati   icităi   icităţi   icator   icatori   iciv   iciva   icive   icivi   icivă   ical   icala   icale   icali   icală
+        // icitate   icitati   icităi   icități   icator   icatori   iciv   iciva   icive   icivi   icivă   ical   icala   icale   icali   icală
         //      replace with ic
         if ( ($position = $this->search(array(
-            'icitate', 'icitati', 'icităi', 'icităţi', 'icatori', 'icator', 'iciva',
+            'icitate', 'icitati', 'icități', 'icatori', 'icităi', 'icator', 'iciva',
             'icive', 'icivi', 'icivă', 'icala', 'icale', 'icali', 'icală', 'iciv', 'ical'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(icitate|icitati|icităi|icităţi|icator|icatori|iciva|icive|icivi|icivă|icala|icale|icali|icală|ical|iciv)$#u', 'ic', $this->word);
-            }
-            return true;
+            return $this->replaceIfInR1($position, 'ic');
         }
 
-        // ativ   ativa   ative   ativi   ativă   aţiune   atoare   ator   atori   ătoare   ător   ători
+        // ativ   ativa   ative   ativi   ativă   ațiune   atoare   ator   atori   ătoare   ător   ători
         //      replace with at
-        if ( ($position = $this->search(array('ativa', 'ative', 'ativi', 'ativă', 'ativ', 'aţiune', 'atoare', 'atori', 'ătoare', 'ători', 'ător', 'ator'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(ativa|ative|ativi|ativă|ativ|aţiune|atoare|atori|ătoare|ători|ător|ator)$#u', 'at', $this->word);
-            }
-            return true;
+        if ( ($position = $this->search(array(
+            'ațiune', 'atoare', 'ătoare', 'ativa', 'ative', 'ativi', 'ativă', 'atori', 'ători',
+            'ativ', 'ator', 'ător'))) !== false) {
+            return $this->replaceIfInR1($position, 'at');
         }
 
-        // itiv   itiva   itive   itivi   itivă   iţiune   itoare   itor   itori
+        // itiv   itiva   itive   itivi   itivă   ițiune   itoare   itor   itori
         //      replace with it
-        if ( ($position = $this->search(array('itiva', 'itive', 'itivi', 'itivă', 'itiv', 'iţiune', 'itoare', 'itori', 'itor'))) !== false) {
-            if ($this->inR1($position)) {
-                $this->word = preg_replace('#(itiva|itive|itivi|itivă|itiv|iţiune|itoare|itori|itor)$#u', 'it', $this->word);
-            }
-            return true;
+        if ( ($position = $this->search(array(
+            'ițiune', 'itoare', 'itiva', 'itive', 'itivi', 'itivă', 'itori', 'itiv', 'itor'))) !== false) {
+            return $this->replaceIfInR1($position, 'it');
         }
 
         return false;
     }
 
     /**
+     * Replaces the suffix starting at $position by $replacement, if it is in R1.
+     * @param int $position
+     * @param string $replacement
+     * @return boolean true if the suffix was replaced
+     */
+    private function replaceIfInR1($position, $replacement)
+    {
+        if (!$this->inR1($position)) {
+            return false;
+        }
+
+        $this->word = mb_substr($this->word, 0, $position, 'UTF-8') . $replacement;
+
+        return true;
+    }
+
+    /**
      * Step 2: Removal of 'standard' suffixes
      * Search for the longest among the following suffixes, and, if it is in R2, perform the action indicated.
-     * @return boolean
+     * @return boolean true if a suffix was removed (or replaced)
      */
     private function step2()
     {
-        // atori   itate   itati, ităţi, abila   abile   abili   abilă, ibila   ibile   ibili   ibilă
-        // anta, ante, anti, antă, ator, ibil, oasa   oasă   oase, ităi, abil
-        // osi   oşi   ant   ici   ică iva   ive   ivi   ivă ata   ată   ati   ate, ata   ată   ati   ate uta   ută   uti   ute, ita   ită   iti   ite  ica   ice
-        // at, os, iv, ut, it, ic
+        // at   ata   ată   ati   ate   ut   uta   ută   uti   ute   it   ita   ită   iti   ite
+        // ic   ica   ice   ici   ică   abil   abila   abile   abili   abilă   ibil   ibila   ibile   ibili   ibilă
+        // oasa   oasă   oase   os   osi   oși   ant   anta   ante   anti   antă   ator   atori
+        // itate   itati   ităi   ități   iv   iva   ive   ivi   ivă
         //      delete
         if ( ($position = $this->search(array(
-            'atori', 'itate', 'itati', 'ităţi', 'abila', 'abile', 'abili', 'abilă', 'ibila', 'ibile', 'ibili', 'ibilă',
-            'anta', 'ante', 'anti', 'antă', 'ator', 'ibil', 'oasa', 'oasă', 'oase', 'ităi', 'abil',
-            'osi', 'oşi', 'ant', 'ici', 'ică', 'iva', 'ive', 'ivi', 'ivă', 'ata', 'ată', 'ati', 'ate', 'ata', 'ată',
-            'ati', 'ate', 'uta', 'ută', 'uti', 'ute', 'ita', 'ită', 'iti', 'ite', 'ica', 'ice',
-            'at', 'os', 'iv', 'ut', 'it', 'ic'
+            'abila', 'abile', 'abili', 'abilă', 'ibila', 'ibile', 'ibili', 'ibilă', 'atori', 'itate', 'itati', 'ități',
+            'abil', 'ibil', 'oasa', 'oasă', 'oase', 'anta', 'ante', 'anti', 'antă', 'ator', 'ităi',
+            'ata', 'ată', 'ati', 'ate', 'uta', 'ută', 'uti', 'ute', 'ita', 'ită', 'iti', 'ite',
+            'ica', 'ice', 'ici', 'ică', 'osi', 'oși', 'ant', 'iva', 'ive', 'ivi', 'ivă',
+            'at', 'ut', 'it', 'ic', 'os', 'iv'
         ))) !== false) {
             if ($this->inR2($position)) {
                 $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
+                return true;
             }
-            return true;
+            return false;
         }
 
         // iune   iuni
-        //      delete if preceded by ţ, and replace the ţ by t.
+        //      delete if preceded by ț, and replace the ț by t.
         if ( ($position = $this->search(array('iune', 'iuni'))) !== false) {
-            if ($this->inR2($position)) {
+            if ($this->inR2($position) && $position >= 1) {
                 $before = $position - 1;
-                $letter = mb_substr($this->word, $before, 1, 'UTF-8');
-                if ($letter == 'ţ') {
-                    $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-                    $this->word = preg_replace('#(ţ)$#u', 't', $this->word);
+                if (mb_substr($this->word, $before, 1, 'UTF-8') === 'ț') {
+                    $this->word = mb_substr($this->word, 0, $before, 'UTF-8') . 't';
+                    return true;
                 }
             }
-            return true;
+            return false;
         }
 
-        // ism   isme   ist   ista   iste   isti   istă   işti
+        // ism   isme   ist   ista   iste   isti   istă   iști
         //      replace with ist
-        if ( ($position = $this->search(array('isme', 'ism', 'ista', 'iste', 'isti', 'istă', 'işti', 'ist'))) !== false) {
+        if ( ($position = $this->search(array('isme', 'ista', 'iste', 'isti', 'istă', 'iști', 'ism', 'ist'))) !== false) {
             if ($this->inR2($position)) {
-                $this->word = preg_replace('#(isme|ism|ista|iste|isti|istă|işti|ist)$#u', 'ist', $this->word);
+                $this->word = mb_substr($this->word, 0, $position, 'UTF-8') . 'ist';
+                return true;
             }
-            return true;
+            return false;
         }
 
         return false;
@@ -251,49 +299,45 @@ class Romanian extends Stem
     /**
      * Step 3: Removal of verb suffixes
      * Do step 3 if no suffix was removed either by step 1 or step 2.
+     * Search for the longest among the following suffixes in RV, and perform the action indicated.
      * @return boolean
      */
     private function step3()
     {
-        // are   ere   ire   âre   ind   ând   indu   ându   eze   ească   ez   ezi   ează   esc   eşti
-        // eşte   ăsc   ăşti   ăşte   am   ai   au   eam   eai   ea   eaţi   eau   iam   iai   ia   iaţi
-        // iau   ui   aşi   arăm   arăţi   ară   uşi   urăm   urăţi   ură   işi   irăm   irăţi   iră   âi
-        // âşi   ârăm   ârăţi   âră   asem   aseşi   ase   aserăm   aserăţi   aseră   isem   iseşi   ise
-        // iserăm   iserăţi   iseră   âsem   âseşi   âse   âserăm   âserăţi   âseră   usem   useşi   use   userăm   userăţi   useră
+        // are   ere   ire   âre   ind   ând   indu   ându   eze   ească   ez   ezi   ează   esc   ești
+        // ește   ăsc   ăști   ăște   am   ai   au   eam   eai   ea   eați   eau   iam   iai   ia   iați
+        // iau   ui   ași   arăm   arăți   ară   uși   urăm   urăți   ură   iși   irăm   irăți   iră   âi
+        // âși   ârăm   ârăți   âră   asem   aseși   ase   aserăm   aserăți   aseră   isem   iseși   ise
+        // iserăm   iserăți   iseră   âsem   âseși   âse   âserăm   âserăți   âseră   usem   useși   use   userăm   userăți   useră
         //      delete if preceded in RV by a consonant or u
         if ( ($position = $this->searchIfInRv(array(
-            'userăţi', 'iserăţi', 'âserăţi', 'aserăţi',
-            'userăm', 'iserăm', 'âserăm', 'aserăm',
-            'iseră', 'âseşi', 'useră', 'âseră', 'useşi', 'iseşi', 'aseră', 'aseşi', 'ârăţi', 'irăţi', 'urăţi', 'arăţi', 'ească',
-            'usem', 'âsem', 'isem', 'asem', 'ârăm', 'urăm', 'irăm', 'arăm', 'iaţi', 'eaţi', 'ăşte', 'ăşti', 'eşte', 'eşti', 'ează', 'ându', 'indu',
-            'âse', 'use', 'ise', 'ase', 'âră', 'iră', 'işi', 'ură', 'uşi', 'ară', 'aşi', 'âşi', 'iau', 'iai', 'iam', 'eau', 'eai', 'eam', 'ăsc',
-            'are', 'ere', 'ire', 'âre', 'ind', 'ând', 'eze', 'ezi', 'esc',
-            'âi', 'ui', 'ia', 'ea', 'au', 'ai', 'am', 'ez'
+            'aserăți', 'iserăți', 'âserăți', 'userăți',
+            'aserăm', 'iserăm', 'âserăm', 'userăm',
+            'ească', 'arăți', 'urăți', 'irăți', 'ârăți', 'aseși', 'aseră', 'iseși', 'iseră', 'âseși', 'âseră', 'useși', 'useră',
+            'indu', 'ându', 'ează', 'ești', 'ește', 'ăști', 'ăște', 'eați', 'iați', 'arăm', 'urăm', 'irăm', 'ârăm',
+            'asem', 'isem', 'âsem', 'usem',
+            'are', 'ere', 'ire', 'âre', 'ind', 'ând', 'eze', 'ezi', 'esc', 'ăsc', 'eam', 'eai', 'eau', 'iam', 'iai', 'iau',
+            'ași', 'ară', 'uși', 'ură', 'iși', 'iră', 'âși', 'âră', 'ase', 'ise', 'âse', 'use',
+            'ez', 'am', 'ai', 'au', 'ea', 'ia', 'ui', 'âi'
         ))) !== false) {
-            if ($this->inRv($position)) {
-                $before = $position - 1;
-                if ($this->inRv($before)) {
-                    $letter = mb_substr($this->word, $before, 1, 'UTF-8');
+            $before = $position - 1;
+            if ($this->inRv($before)) {
+                $letter = mb_substr($this->word, $before, 1, 'UTF-8');
 
-                    if ( (!isset($this->vowelSet[$letter])) || ($letter == 'u') ) {
-                        $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-                    }
+                if ( (!isset($this->vowelSet[$letter])) || ($letter === 'u') ) {
+                    $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
                 }
             }
             return true;
         }
 
-
-
-        // ăm   aţi   em   eţi   im   iţi   âm   âţi   seşi   serăm   serăţi   seră   sei   se   sesem   seseşi   sese   seserăm   seserăţi   seseră
+        // ăm   ați   em   eți   im   iți   âm   âți   seși   serăm   serăți   seră   sei   se   sesem   seseși   sese   seserăm   seserăți   seseră
         //      delete
         if ( ($position = $this->searchIfInRv(array(
-            'seserăm', 'seserăţi', 'seseră', 'seseşi', 'sesem', 'serăţi', 'serăm', 'seşi', 'sese', 'seră',
-            'aţi', 'eţi', 'iţi', 'âţi', 'sei', 'se', 'ăm', 'âm', 'em', 'im'
+            'seserăți', 'seserăm', 'serăți', 'seseră', 'seseși', 'serăm', 'sesem', 'seși', 'seră', 'sese',
+            'ați', 'eți', 'iți', 'âți', 'sei', 'ăm', 'em', 'im', 'âm', 'se'
         ))) !== false) {
-            if ($this->inRv($position)) {
-                $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
-            }
+            $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
             return true;
         }
 
@@ -306,7 +350,7 @@ class Romanian extends Stem
     private function step4()
     {
         // Search for the longest among the suffixes "a   e   i   ie   ă " and, if it is in RV, delete it.
-        if ( ($position = $this->search(array('a', 'ie', 'e', 'i', 'ă'))) !== false) {
+        if ( ($position = $this->search(array('ie', 'a', 'e', 'i', 'ă'))) !== false) {
             if ($this->inRv($position)) {
                 $this->word = mb_substr($this->word, 0, $position, 'UTF-8');
             }
